@@ -1,0 +1,22 @@
+name: Verificare
+
+# Rulează la fiecare Pull Request. Un PR cu erori de sintaxă nu poate fi unit.
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  verificare:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ia codul
+        uses: actions/checkout@v4
+
+      - name: Verifică sintaxa PHP
+        run: find wp-content -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Verifică fișierele JSON
+        run: |
+          find wp-content config -name '*.json' -o -name '*.geojson' | while read -r f; do
+            python3 -m json.tool "$f" > /dev/null || { echo "JSON invalid: $f"; exit 1; }
+          done
