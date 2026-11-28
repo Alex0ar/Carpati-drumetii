@@ -1,0 +1,52 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"palette": [
+				{ "slug": "base", "name": "Alb zăpadă", "color": "#F7F7F4" },
+				{ "slug": "contrast", "name": "Text închis", "color": "#1C2321" },
+				{ "slug": "accent-1", "name": "Verde munte", "color": "#2E5E4E" },
+				{ "slug": "accent-2", "name": "Portocaliu marcaj", "color": "#C8551F" },
+				{ "slug": "accent-3", "name": "Verde închis", "color": "#1F4237" },
+				{ "slug": "accent-4", "name": "Gri piatră", "color": "#5F6B6D" },
+				{ "slug": "accent-5", "name": "Verde pal", "color": "#E7EEEA" },
+				{ "slug": "accent-6", "name": "Gri linie", "color": "#D5DAD8" }
+			]
+		},
+		"layout": {
+			"contentSize": "720px",
+			"wideSize": "1200px"
+		},
+		"typography": {
+			"fluid": true
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var:preset|color|base",
+			"text": "var:preset|color|contrast"
+		},
+		"elements": {
+			"link": {
+				"color": { "text": "var:preset|color|accent-1" },
+				":hover": { "color": { "text": "var:preset|color|accent-3" } }
+			},
+			"button": {
+				"color": {
+					"background": "var:preset|color|accent-2",
+					"text": "var:preset|color|base"
+				},
+				":hover": {
+					"color": {
+						"background": "var:preset|color|accent-3",
+						"text": "var:preset|color|base"
+					}
+				}
+			}
+		}
+	}
+}

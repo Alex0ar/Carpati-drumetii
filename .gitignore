@@ -1,0 +1,27 @@
+# Sistem de operare și editoare
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Dependențe și build
+node_modules/
+vendor/
+
+# Secrete și configurări locale: nu intră niciodată în repo
+.env
+.env.*
+wp-config.php
+*.sql
+*.sql.gz
+
+# Fișiere mari: stau în Google Drive, nu în git
+*.psd
+*.psb
+*.xcf
+*.zip
+*.wpress
+
+# Starea deploy-ului FTP (se ține pe server)
+.ftp-deploy-sync-state.json

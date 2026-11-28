@@ -1,0 +1,15 @@
+/*
+Theme Name: Trasee Child
+Template: twentytwentyfive
+Description: Temă copil pentru proiectul TIOV: ghid de drumeții în Carpați. Culorile, fonturile și spațierea se setează în theme.json.
+Version: 0.1.0
+Requires at least: 6.7
+Requires PHP: 7.4
+Text Domain: trasee-child
+*/
+
+/*
+ * Responsabil: P1.
+ * Aici intră doar ce nu se poate face din theme.json.
+ * Culorile se iau din paletă: var(--wp--preset--color--accent-1) etc.
+ */

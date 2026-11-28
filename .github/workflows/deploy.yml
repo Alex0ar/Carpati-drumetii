@@ -1,0 +1,32 @@
+name: Deploy pe InfinityFree
+
+# Rulează la fiecare push pe main (adică după merge-ul unui PR)
+# și manual, din tab-ul Actions.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Două deploy-uri nu rulează în același timp.
+concurrency:
+  group: deploy-productie
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ia codul
+        uses: actions/checkout@v4
+
+      - name: Verifică sintaxa PHP
+        run: find wp-content -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Urcă wp-content prin FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./wp-content/
+          server-dir: /htdocs/wp-content/
