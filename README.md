@@ -2,7 +2,8 @@
 
 Acest repo conține codul site-ului: tema copil `trasee-child` și pluginul `trasee-core`. Conținutul (pagini, trasee, imagini, setări) **nu** stă aici. El se face direct pe site-ul WordPress online, comun pentru toată echipa.
 
-Planul complet și fișele fiecărui membru sunt în documentul de echipă: https://claude.ai/artifact/VWSThAGTFHC4SXGATFpuKu
+- **Site:** https://carpati-drumetii.infinityfree.me
+- **Planul complet și fișele fiecărui membru:** documentul de echipă, https://claude.ai/artifact/VWSThAGTFHC4SXGATFpuKu
 
 ---
 
