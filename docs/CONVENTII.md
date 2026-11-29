@@ -13,9 +13,9 @@ Aceleași nume peste tot: în WordPress, în cod și în Drive. Dacă vrei să s
 
 ## Git
 
-- Branch: `feature/pX-ce-face`, de exemplu `feature/p4-catalog-filtre`. Pentru reparații: `fix/pX-ce-repara`.
+- Se urcă direct pe `main`, după `git pull --rebase`. Fiecare push ajunge pe site în 1–2 minute.
 - Commit: imperativ, în română, o idee pe commit: „Adaugă filtrul pe dificultate”.
-- Un PR = un singur lucru, cât mai mic. Nimeni nu face push direct pe `main`.
+- Dacă folosești totuși un branch (opțional, pentru schimbări mari): `feature/pX-ce-face`, de exemplu `feature/p4-catalog-filtre`. Pentru reparații: `fix/pX-ce-repara`.
 
 ## Tipul de conținut Traseu (Secure Custom Fields, P4)
 
