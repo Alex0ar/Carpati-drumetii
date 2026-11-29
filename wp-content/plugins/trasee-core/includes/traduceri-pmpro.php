@@ -58,6 +58,18 @@ function trasee_traduceri_pmpro() {
 
 		// Confirmare.
 		'Membership Confirmation'                               => 'Confirmare abonament',
+		'Your current membership level of %s will be removed when you complete your purchase.' => 'Abonamentul tău actual, %s, va fi înlocuit după finalizarea plății.',
+		'Below are details about your membership account and a receipt for your initial membership order. A welcome email with a copy of your initial membership order has been sent to %s.' => 'Mai jos găsești detaliile abonamentului și chitanța plății. Ți-am trimis și un email de bun venit, cu o copie a comenzii, la %s.',
+		'Order #%s'                                             => 'Comanda #%s',
+		'Order date'                                            => 'Data comenzii',
+		'Pay to'                                                => 'Plătit către',
+		'Bill to'                                               => 'Facturat către',
+		'%1$s paid on %2$s'                                     => '%1$s plătit pe %2$s',
+		'%1$s for order #%2$s'                                  => '%1$s, comanda #%2$s',
+		'Print or Save as PDF'                                  => 'Tipărește sau salvează ca PDF',
+		'&larr; View All Orders'                                => '&larr; Vezi toate plățile',
+		'View All Orders &rarr;'                                => 'Vezi toate plățile &rarr;',
+		'Total'                                                 => 'Total',
 		'Thank you for becoming a member!'                      => 'Mulțumim că te-ai abonat!',
 		'Thank you for your membership to %s. Your %s membership is now active.' => 'Mulțumim pentru abonamentul la %s. Abonamentul tău %s este acum activ.',
 		'Thank you for your membership to %1$s. Your %2$s membership will be activated once the payment has been completed.' => 'Mulțumim pentru abonamentul la %1$s. Abonamentul tău %2$s se activează imediat ce plata e finalizată.',
