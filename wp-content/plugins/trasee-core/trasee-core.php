@@ -25,6 +25,7 @@ define( 'TRASEE_CORE_URL', plugin_dir_url( __FILE__ ) );
 require_once TRASEE_CORE_DIR . 'includes/helpers.php';
 require_once TRASEE_CORE_DIR . 'includes/assets.php';
 require_once TRASEE_CORE_DIR . 'includes/gpx-upload.php';
+require_once TRASEE_CORE_DIR . 'includes/traduceri-pmpro.php';      // P2.
 
 // Shortcode-uri, câte unul pe fișier.
 require_once TRASEE_CORE_DIR . 'includes/shortcode-harta-traseu.php';       // P3.
