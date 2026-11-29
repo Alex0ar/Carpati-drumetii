@@ -61,7 +61,7 @@ function trasee_url_fisier( $nume, $post_id = null ) {
  * @return int[]
  */
 function trasee_niveluri_platite() {
-	return apply_filters( 'trasee_niveluri_platite', array( 1, 2, 3 ) );
+	return apply_filters( 'trasee_niveluri_platite', array( 2, 3, 4 ) );
 }
 
 /**

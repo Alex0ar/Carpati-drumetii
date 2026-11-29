@@ -43,15 +43,15 @@ Aceleași nume peste tot: în WordPress, în cod și în Drive. Dacă vrei să s
 
 ## Niveluri Paid Memberships Pro (P2)
 
-Le creați **în ordinea asta**, ca ID-urile să se potrivească cu codul (`trasee_niveluri_platite()` din `includes/helpers.php`):
+Pe site, ID-urile sunt cele de mai jos și sunt trecute în codul din `trasee_niveluri_platite()` (`includes/helpers.php`). Dacă se schimbă, se schimbă în ambele locuri:
 
 | ID | Nivel | Preț | Tip |
 |---|---|---|---|
-| 1 | Drumeț Lunar | 19 lei/lună | recurent |
-| 2 | Drumeț Anual | 149 lei/an | recurent |
-| 3 | Pas de weekend | 9 lei | plată unică, expiră după 3 zile |
+| 2 | Drumeț Lunar | 19 lei/lună | recurent |
+| 3 | Drumeț Anual | 149 lei/an | recurent |
+| 4 | Pas de weekend | 9 lei | plată unică, expiră după 3 zile |
 
-„Cont gratuit” e înregistrarea obișnuită în WordPress. Dacă îl faceți nivel PMPro, creați-l **după** cele trei de mai sus.
+„Cont gratuit” are ID-ul 1 (nivelul „Free” creat la instalare, redenumit). Nu e nivel plătit, deci nu apare în `trasee_niveluri_platite()`.
 
 ## Pagini și slug-uri
 
