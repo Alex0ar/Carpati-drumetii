@@ -41,7 +41,7 @@
 
 ## Tehnic
 
-- [ ] Un PR de test pe `main` pornește deploy-ul, iar schimbarea apare pe site
+- [ ] Un push de test pe `main` pornește deploy-ul, iar schimbarea apare pe site
 - [ ] Nu apar mesaje „[shortcode] în lucru” pentru vizitatori
 - [ ] Backup-ul final UpdraftPlus e descărcat și pus în Drive
 

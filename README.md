@@ -12,7 +12,7 @@ Acest repo conține codul site-ului: tema copil `trasee-child` și pluginul `tra
 ```
 .github/
   workflows/deploy.yml        # la push pe main urcă wp-content/ pe InfinityFree prin FTP
-  workflows/verificare.yml    # la fiecare PR verifică sintaxa PHP și JSON
+  workflows/verificare.yml    # la PR-uri (opționale) verifică sintaxa PHP și JSON
   pull_request_template.md
 wp-content/
   themes/trasee-child/        # tema copil a Twenty Twenty-Five (P1, P4 pentru single-traseu)
@@ -43,29 +43,30 @@ Dacă ai nevoie să schimbi un fișier comun, de exemplu `assets/css/trasee-core
 
 ## Fluxul de lucru
 
+Fiecare urcă direct pe `main`. Nu e nevoie de Pull Request sau de aprobare.
+
 1. **Iei ultima versiune de pe `main`:**
    ```bash
    git checkout main
    git pull
    ```
-2. **Faci un branch nou pentru task:**
-   ```bash
-   git checkout -b feature/p3-harta-traseu
-   ```
-3. **Lucrezi și testezi local**, pe site-ul din Local (vezi mai jos).
-4. **Faci commit și urci branch-ul:**
+2. **Lucrezi și testezi local**, pe site-ul din Local (vezi mai jos).
+3. **Faci commit și urci pe `main`:**
    ```bash
    git add wp-content/plugins/trasee-core/includes/shortcode-harta-traseu.php
    git commit -m "Adaugă harta traseului cu OpenTopoMap"
-   git push -u origin feature/p3-harta-traseu
+   git pull --rebase
+   git push
    ```
-5. **Deschizi un Pull Request** pe GitHub, către `main`. Completezi șablonul.
-6. **Review:** P1 și încă un coleg se uită pe cod. Corectezi ce îți cer, cu commit-uri noi pe același branch.
-7. **Merge:** după aprobare, faci merge pe `main`. GitHub Action urcă automat `wp-content/` pe site în 1–2 minute.
-8. **Verifici pe site-ul online** că schimbarea a apărut.
+   `git pull --rebase` aduce întâi ce au urcat colegii între timp. Dacă `git push` dă eroare („rejected”), înseamnă că cineva a urcat chiar atunci: dai din nou `git pull --rebase`, apoi `git push`.
+4. **GitHub Action urcă automat** `wp-content/` pe site în 1–2 minute. Urmărești în tab-ul **Actions** că a reușit.
+5. **Verifici pe site-ul online** că schimbarea a apărut.
+
+**Opțional, pentru schimbări mari sau când vrei o părere:** lucrezi pe un branch (`git checkout -b feature/p3-harta-traseu`), îl urci și deschizi un Pull Request. Verificarea `verificare` rulează pe PR, un coleg se uită pe cod, apoi faci merge.
 
 **Reguli**
-- Nu se face push direct pe `main`. Branch-ul e protejat.
+- Fiecare push pe `main` ajunge pe site imediat, fără review. Urcă doar ce ai testat local.
+- Dacă deploy-ul eșuează la verificarea PHP, nimic nu se urcă pe site. Repari eroarea și urci din nou.
 - Nu se pun în repo parole, chei Stripe, `wp-config.php`, baze de date sau imagini mari. Imaginile și PSD-urile stau în Google Drive.
 - Pe site-ul online **nu se folosește Site Editor-ul** pentru șabloane sau stiluri. Ele vin din tema din repo, altfel baza de date suprascrie fișierele.
 - Mesajele de commit se scriu la imperativ, în română: „Adaugă filtrul pe masiv”, „Repară profilul pe mobil”.
@@ -111,12 +112,14 @@ Dacă ai nevoie să schimbi un fișier comun, de exemplu `assets/css/trasee-core
    - `FTP_SERVER` (de ex. `ftpupload.net`)
    - `FTP_USERNAME`
    - `FTP_PASSWORD`
-3. Settings → Branches → **Add branch protection rule** pentru `main`:
-   - „Require a pull request before merging”
-   - minimum 1 aprobare
-   - „Require status checks to pass”: verificarea din `verificare.yml`
-4. Faci un PR de test, îl unești și verifici în tab-ul **Actions** că deploy-ul a reușit.
+3. Adaugi colegii ca colaboratori (Settings → Collaborators), ca să poată urca pe `main`. Branch-ul `main` nu e protejat.
+4. Urci un commit de test pe `main` și verifici în tab-ul **Actions** că deploy-ul a reușit.
 
 Deploy-ul urcă doar fișierele din `wp-content/` din repo, în `/htdocs/wp-content/` pe server. Nu atinge `uploads/`, alte pluginuri sau baza de date. Prima rulare urcă tot. Următoarele urcă doar ce s-a schimbat.
 
-Dacă un deploy strică site-ul: pe GitHub faci **Revert** la PR-ul respectiv și unești revert-ul. Deploy-ul pornește din nou cu versiunea bună.
+Dacă un deploy strică site-ul, anulezi commit-ul vinovat și urci anularea. Deploy-ul pornește din nou cu versiunea bună:
+```bash
+git revert <id-ul-commitului>
+git push
+```
+Id-ul îl găsești cu `git log --oneline`.
