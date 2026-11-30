@@ -2,7 +2,7 @@
 Theme Name: Trasee Child
 Template: twentytwentyfive
 Description: Temă copil pentru proiectul TIOV: ghid de drumeții în Carpați. Culorile, fonturile și spațierea se setează în theme.json.
-Version: 0.1.0
+Version: 0.2.0
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: trasee-child
@@ -13,3 +13,160 @@ Text Domain: trasee-child
  * Aici intră doar ce nu se poate face din theme.json.
  * Culorile se iau din paletă: var(--wp--preset--color--accent-1) etc.
  */
+
+/* ---------- Header ---------- */
+
+/* Header-ul rămâne sus la scroll. Sub bara de admin, coboară cât ea. */
+.wp-site-blocks > header.wp-block-template-part {
+	position: sticky;
+	top: var(--wp-admin--admin-bar--height, 0px);
+	z-index: 50;
+}
+
+.trasee-header {
+	border-bottom: 1px solid var(--wp--preset--color--accent-6);
+}
+
+/* Semnul din fața numelui: munte cu zăpadă și soare portocaliu. */
+.trasee-logo a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45em;
+	white-space: nowrap;
+}
+
+.trasee-logo a::before {
+	content: "";
+	flex: none;
+	width: 1.5em;
+	height: 1.15em;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Ccircle cx='25' cy='6' r='3.2' fill='%23C2511F'/%3E%3Cpath d='M1 23 12 5l6.5 9.5L22.5 9 31 23z' fill='%232F5D4A'/%3E%3Cpath d='m12 5 3.4 5-1.9-.9-1.5 1.4-1.5-1.4-1.9.9z' fill='%23F7F5EF'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* Meniul: pe ecrane înguste și pe tabletă (sub 1100 px) apare ca hamburger. */
+@media (min-width: 600px) and (max-width: 1099px) {
+	.trasee-meniu .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: flex;
+	}
+
+	.trasee-meniu .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+		display: none;
+	}
+}
+
+/* „Acasă” și „Abonament” apar doar în meniul deschis de pe telefon. */
+.trasee-meniu .trasee-doar-mobil {
+	display: none;
+}
+
+.trasee-meniu .is-menu-open .trasee-doar-mobil {
+	display: flex;
+}
+
+/* Meniul deschis: link-uri mari, ușor de atins cu degetul (min. 44 px). */
+.trasee-meniu .is-menu-open .wp-block-navigation__responsive-container-content {
+	font-size: var(--wp--preset--font-size--medium);
+	gap: 0.25rem;
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation-item__content {
+	min-height: 44px;
+	display: flex;
+	align-items: center;
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__submenu-container {
+	padding-left: 1rem !important;
+	border-left: 2px solid var(--wp--preset--color--accent-6);
+}
+
+/* Submeniurile pe desktop: card cu colțuri rotunjite. */
+.trasee-meniu:not(.is-menu-open) .wp-block-navigation__submenu-container {
+	border: 1px solid var(--wp--preset--color--accent-6) !important;
+	border-radius: 8px;
+	padding: 0.4rem 0;
+	box-shadow: 0 8px 24px rgba(30, 42, 36, 0.12);
+	min-width: 230px !important;
+}
+
+.trasee-meniu .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+	padding: 0.55rem 1rem !important;
+}
+
+/* Hamburgerul: zonă de atingere de 44 px. */
+.trasee-meniu .wp-block-navigation__responsive-container-open,
+.trasee-meniu .wp-block-navigation__responsive-container-close {
+	min-width: 44px;
+	min-height: 44px;
+	justify-content: center;
+	align-items: center;
+}
+
+.trasee-header-buton .wp-block-button__link {
+	white-space: nowrap;
+}
+
+/* Pe telefoanele mici butonul lasă loc numelui; „Abonament” rămâne în meniu. */
+@media (max-width: 479px) {
+	.trasee-header-buton {
+		display: none;
+	}
+}
+
+/* ---------- Elemente comune ---------- */
+
+/* Butonul „contur” (stilul Outline din editor). */
+.wp-block-button.is-style-outline > .wp-block-button__link {
+	border: 2px solid currentColor;
+	background: transparent;
+	color: inherit;
+}
+
+.wp-block-button.is-style-outline > .wp-block-button__link:hover {
+	background: rgba(255, 255, 255, 0.12);
+	color: inherit;
+}
+
+/* Contur vizibil la navigarea cu tastatura. */
+:where(a, button, input, select, textarea, summary):focus-visible {
+	outline: 3px solid var(--wp--preset--color--accent-2);
+	outline-offset: 2px;
+}
+
+/* Cardurile din patterns (Card traseu, Avantaj). */
+.trasee-card {
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.trasee-card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 10px 28px rgba(30, 42, 36, 0.1);
+}
+
+/* Eticheta mică de deasupra titlurilor („BUCEGI · DIFICIL”). */
+.trasee-eticheta {
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	font-weight: 600;
+}
+
+/* Callout atenționare: bara portocalie din stânga. */
+.trasee-callout {
+	border-left: 4px solid var(--wp--preset--color--accent-2);
+}
+
+/* Imaginile nu ies niciodată din ecran. */
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.trasee-card {
+		transition: none;
+	}
+
+	.trasee-card:hover {
+		transform: none;
+	}
+}
