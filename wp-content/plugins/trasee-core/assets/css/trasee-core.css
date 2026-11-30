@@ -21,3 +21,166 @@
 	min-height: 320px;
 	border-radius: 8px;
 }
+
+/* Fișa tehnică a traseului (P4). */
+.trasee-fisa {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0;
+	margin: 1.5rem 0;
+	padding: 1rem 1.5rem;
+	border: 1px solid var(--wp--preset--color--accent-4, #5f6b6d);
+	border-radius: 12px;
+	font-size: 1rem;
+}
+
+.trasee-fisa dt,
+.trasee-fisa dd {
+	margin: 0;
+	padding: 0.75rem 0;
+	border-bottom: 1px solid rgba(95, 107, 109, 0.2);
+	overflow-wrap: anywhere;
+}
+
+.trasee-fisa dt {
+	font-weight: 600;
+	color: var(--wp--preset--color--accent-4, #5f6b6d);
+	padding-right: 1rem;
+}
+
+.trasee-fisa dd {
+	text-align: right;
+	font-weight: 500;
+}
+
+.trasee-fisa dt:nth-last-child(2),
+.trasee-fisa dd:last-child {
+	border-bottom: none;
+}
+
+/* Adaptarea fișei tehnice pentru telefon. */
+@media (max-width: 600px) {
+	.trasee-fisa {
+		grid-template-columns: 1fr 1fr;
+		padding: 0.75rem 1rem;
+		font-size: 0.9rem;
+	}
+}
+
+/* Catalogul de trasee (P4). */
+.trasee-catalog {
+	width: 100%;
+	margin: 1.5rem 0;
+}
+
+/* Filtrele catalogului. */
+.trasee-filtre {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1rem;
+	margin-bottom: 1.5rem;
+}
+
+.trasee-filtre label {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	font-size: 0.95rem;
+	font-weight: 600;
+}
+
+.trasee-filtre select {
+	width: 100%;
+	padding: 0.75rem;
+	border: 1px solid var(--wp--preset--color--accent-4, #5f6b6d);
+	border-radius: 8px;
+	background: var(--wp--preset--color--base, #f5f3ed);
+	color: var(--wp--preset--color--contrast, #1d2922);
+	font-family: inherit;
+	font-size: 0.9rem;
+	cursor: pointer;
+}
+
+/* Numărul traseelor afișate. */
+.trasee-rezultate {
+	margin: 1rem 0;
+	font-size: 0.95rem;
+	color: var(--wp--preset--color--accent-4, #5f6b6d);
+}
+
+/* Grila de trasee. */
+.trasee-grila {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.5rem;
+}
+
+/* Cardul unui traseu. */
+.trasee-card {
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var(--wp--preset--color--accent-4, #5f6b6d);
+	border-radius: 12px;
+	overflow: hidden;
+	background: var(--wp--preset--color--base, #f5f3ed);
+}
+
+/* Ascunderea cardurilor care nu respectă filtrele. */
+.trasee-card[hidden] {
+	display: none;
+}
+
+/* Imaginea reprezentativă. */
+.trasee-card-imagine {
+	display: block;
+}
+
+.trasee-card-imagine img {
+	display: block;
+	width: 100%;
+	height: 200px;
+	object-fit: cover;
+}
+
+/* Informațiile traseului. */
+.trasee-card-continut {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	padding: 1.25rem;
+	overflow-wrap: anywhere;
+}
+
+.trasee-card-continut h3 {
+	margin: 0 0 1rem;
+	font-size: 1.3rem;
+}
+
+.trasee-card-continut h3 a {
+	text-decoration: none;
+}
+
+.trasee-card-continut p {
+	margin: 0.3rem 0;
+	font-size: 0.95rem;
+}
+
+/* Linkul către pagina individuală. */
+.trasee-card-link {
+	display: block;
+	margin-top: auto;
+	padding-top: 1rem;
+	font-size: 0.95rem;
+	font-weight: 600;
+}
+
+/* Adaptarea catalogului pentru telefon. */
+@media (max-width: 600px) {
+	.trasee-filtre {
+		grid-template-columns: 1fr;
+	}
+
+	.trasee-grila {
+		grid-template-columns: 1fr;
+	}
+}
