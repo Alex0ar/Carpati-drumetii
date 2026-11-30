@@ -3,7 +3,7 @@
  * Title: Înainte/după
  * Slug: trasee-child/inainte-dupa
  * Categories: trasee, gallery
- * Description: Pereche de imagini pentru Making-of: originalul și varianta prelucrată, cu autorul și tehnicile folosite. Pe telefon imaginile stau una sub alta.
+ * Description: Pereche de imagini pentru o comparație: originalul și varianta prelucrată, cu autorul și tehnicile folosite. Pe telefon imaginile stau una sub alta.
  *
  * @package trasee-child
  */

@@ -38,6 +38,8 @@ Enunțul cere minimum 10 imagini prelucrate, cu tehnicile de la seminar (liquify
 | P5 | Flat-lay cu echipament | Echipament & sfaturi | clone/heal, color pop |
 | P5 | Ceață pe munte | Siguranță & Salvamont | split toning, **liquify** creativ |
 
-## Making-of
+## Unde apar
 
-Pe pagina **Despre noi & Making-of** (P1) fiecare imagine apare în pattern-ul „Înainte/după”: originalul, varianta finală și tehnicile folosite, într-o frază. Fiecare membru îi trimite lui P1 perechea lui și fraza până la M2 (13 dec).
+Fiecare imagine apare pe pagina din tabel, ca imagine reală a site-ului (hero, fundal de secțiune sau ilustrație). Site-ul nu are pagină de Making-of: dovada prelucrării rămâne în Drive (originalul, PSD-ul cu straturi și captura panoului History), pentru predare.
+
+Pattern-ul „Înainte/după” rămâne în temă, dacă vreți totuși să arătați o comparație pe vreo pagină.

@@ -37,7 +37,7 @@
 
 - [ ] 10 imagini prelucrate, toate în WebP și cu text alternativ
 - [ ] Originalul și PSD-ul fiecăreia sunt în Drive
-- [ ] Cele 10 perechi înainte/după sunt pe Making-of
+- [ ] Cele 10 imagini prelucrate apar pe paginile lor (vezi `docs/GHID-IMAGINI.md`)
 
 ## Tehnic
 

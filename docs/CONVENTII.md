@@ -58,7 +58,7 @@ Pe site, ID-urile sunt cele de mai jos și sunt trecute în codul din `trasee_ni
 | Pagină | Slug | Resp. |
 |---|---|---|
 | Acasă | pagina principală | P1 |
-| Despre noi & Making-of | `/despre-noi/` | P1 |
+| Despre noi | `/despre-noi/` | P1 |
 | Contact | `/contact/` | P1 |
 | Abonament & Prețuri | `/abonament/` | P2 |
 | Jurnal de ture | `/jurnal/` | P2 |
