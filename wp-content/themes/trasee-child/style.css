@@ -23,6 +23,13 @@ Text Domain: trasee-child
 	z-index: 50;
 }
 
+/* Sub 600 px bara de admin nu stă fixă, deci header-ul se lipește de marginea de sus. */
+@media (max-width: 600px) {
+	.wp-site-blocks > header.wp-block-template-part {
+		top: 0;
+	}
+}
+
 .trasee-header {
 	border-bottom: 1px solid var(--wp--preset--color--accent-6);
 }
@@ -63,10 +70,19 @@ Text Domain: trasee-child
 	display: flex;
 }
 
-/* Meniul deschis: link-uri mari, ușor de atins cu degetul (min. 44 px). */
-.trasee-meniu .is-menu-open .wp-block-navigation__responsive-container-content {
-	font-size: var(--wp--preset--font-size--medium);
-	gap: 0.25rem;
+/* Meniul deschis: aliniat la stânga, link-uri mari, ușor de atins cu degetul (min. 44 px). */
+.trasee-meniu .wp-block-navigation__responsive-container.is-menu-open {
+	--navigation-layout-justification-setting: flex-start;
+	--navigation-layout-justify: flex-start;
+	--navigation-layout-align: flex-start;
+	padding-left: var(--wp--preset--spacing--40);
+	padding-right: var(--wp--preset--spacing--40);
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__container > .wp-block-navigation-item {
+	font-family: var(--wp--preset--font-family--fraunces);
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 600;
 }
 
 .trasee-meniu .is-menu-open .wp-block-navigation-item__content {
@@ -76,12 +92,15 @@ Text Domain: trasee-child
 }
 
 .trasee-meniu .is-menu-open .wp-block-navigation__submenu-container {
+	font-family: var(--wp--preset--font-family--inter);
+	font-size: var(--wp--preset--font-size--medium);
+	font-weight: 400;
 	padding-left: 1rem !important;
-	border-left: 2px solid var(--wp--preset--color--accent-6);
+	border-left: 2px solid var(--wp--preset--color--accent-6) !important;
 }
 
 /* Submeniurile pe desktop: card cu colțuri rotunjite. */
-.trasee-meniu:not(.is-menu-open) .wp-block-navigation__submenu-container {
+.trasee-meniu .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__submenu-container {
 	border: 1px solid var(--wp--preset--color--accent-6) !important;
 	border-radius: 8px;
 	padding: 0.4rem 0;
