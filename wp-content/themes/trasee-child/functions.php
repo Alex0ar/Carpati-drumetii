@@ -20,7 +20,8 @@ function trasee_child_stiluri() {
 		'trasee-child',
 		get_stylesheet_uri(),
 		array(),
-		wp_get_theme()->get( 'Version' )
+		// Versiunea e data ultimei modificări: după fiecare deploy browserul ia fișierul nou.
+		(string) filemtime( get_stylesheet_directory() . '/style.css' )
 	);
 }
 add_action( 'wp_enqueue_scripts', 'trasee_child_stiluri' );
