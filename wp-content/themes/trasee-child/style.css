@@ -55,11 +55,11 @@ Text Domain: trasee-child
 }
 
 /* „Acasă” și „Abonament” apar doar în meniul deschis de pe telefon. */
-.trasee-meniu .trasee-doar-mobil {
+.trasee-meniu li.wp-block-navigation-item.trasee-doar-mobil {
 	display: none;
 }
 
-.trasee-meniu .is-menu-open .trasee-doar-mobil {
+.trasee-meniu .is-menu-open li.wp-block-navigation-item.trasee-doar-mobil {
 	display: flex;
 }
 
@@ -108,7 +108,7 @@ Text Domain: trasee-child
 
 /* Pe telefoanele mici butonul lasă loc numelui; „Abonament” rămâne în meniu. */
 @media (max-width: 479px) {
-	.trasee-header-buton {
+	.wp-block-buttons.trasee-header-buton {
 		display: none;
 	}
 }
