@@ -71,10 +71,14 @@ Text Domain: trasee-child
 }
 
 /* Meniul deschis: aliniat la stânga, link-uri mari, ușor de atins cu degetul (min. 44 px). */
-.trasee-meniu .wp-block-navigation__responsive-container.is-menu-open {
+.trasee-meniu .wp-block-navigation__responsive-container.is-menu-open,
+.trasee-meniu .is-menu-open .wp-block-navigation__container {
 	--navigation-layout-justification-setting: flex-start;
 	--navigation-layout-justify: flex-start;
 	--navigation-layout-align: flex-start;
+}
+
+.trasee-meniu .wp-block-navigation__responsive-container.is-menu-open {
 	padding-left: var(--wp--preset--spacing--40);
 	padding-right: var(--wp--preset--spacing--40);
 }
