@@ -45,4 +45,23 @@
 - [ ] Nu apar mesaje „[shortcode] în lucru” pentru vizitatori
 - [ ] Backup-ul final UpdraftPlus e descărcat și pus în Drive
 
-<!-- TODO P5: adaugă verificările de SEO (titluri, descrieri), de accesibilitate și de viteză. -->
+## Planificator de tură
+
+- [ ] 10 km și 600 m urcare afișează 3 h de mers și 30 min pentru pauze.
+- [ ] Câmpurile obligatorii goale și valorile negative sunt respinse.
+- [ ] Bifele se păstrează după reîncărcarea paginii.
+- [ ] Cu JavaScript dezactivat, formula și lista rămân disponibile.
+
+## Accesibilitate
+
+- [ ] Navigarea cu Tab ajunge la meniu, câmpuri, bife și butoane, cu focus vizibil.
+- [ ] Câmpurile au etichete, iar cititorul de ecran anunță rezultatul planificatorului.
+- [ ] Titlurile sunt ierarhizate, iar textul și controalele au contrast suficient.
+
+## SEO și performanță
+
+- [ ] Fiecare pagină publică are un titlu distinct și o descriere relevantă în Slim SEO.
+- [ ] URL-urile canonice și sitemapul includ paginile destinate indexării.
+- [ ] Linkurile interne se deschid fără erori 404, inclusiv cele din meniu și subsol.
+- [ ] Lighthouse pe mobil este rulat pentru Acasă, Planificator și o fișă de traseu. Se notează URL-ul, scorurile și problemele de remediat.
+- [ ] Verificăm greutatea imaginilor, încărcarea de resurse inutile și deplasările de conținut la încărcare.
