@@ -32,28 +32,64 @@ if ( ! defined( 'ABSPATH' ) ) {
 function trasee_sc_harta_toate( $atts ) {
 	$atts = shortcode_atts( array( 'inaltime' => 520 ), $atts, 'harta_toate' );
 
-	/*
-	 * TODO P3: înlocuiește return-ul de jos cu implementarea. Un punct de plecare:
-	 *
-	 * $date = array();
-	 * foreach ( get_posts( array( 'post_type' => 'traseu', 'numberposts' => -1 ) ) as $t ) {
-	 *     $masive = wp_get_post_terms( $t->ID, 'masiv', array( 'fields' => 'slugs' ) );
-	 *     $date[] = array(
-	 *         'titlu' => get_the_title( $t ),
-	 *         'url'   => get_permalink( $t ),
-	 *         'lat'   => (float) trasee_camp( 'start_lat', $t->ID ),
-	 *         'lng'   => (float) trasee_camp( 'start_lng', $t->ID ),
-	 *         'masiv' => $masive ? $masive[0] : '',
-	 *     );
-	 * }
-	 * trasee_core_incarca_harta();
-	 * return sprintf(
-	 *     '<div class="trasee-harta-toate" data-trasee="%1$s" data-cabane="%2$s" style="height:%3$dpx"></div>',
-	 *     esc_attr( wp_json_encode( $date ) ),
-	 *     esc_url( TRASEE_CORE_URL . 'data/cabane.geojson' ),
-	 *     absint( $atts['inaltime'] )
-	 * );
-	 */
-	return trasee_in_lucru( 'harta_toate', 'P3' );
+	$trasee = array();
+	$masive = array();
+
+	$postari = get_posts(
+		array(
+			'post_type'   => 'traseu',
+			'post_status' => 'publish',
+			'numberposts' => -1,
+			'orderby'     => 'title',
+			'order'       => 'ASC',
+		)
+	);
+
+	foreach ( $postari as $postare ) {
+		$lat = trasee_camp( 'start_lat', $postare->ID );
+		$lng = trasee_camp( 'start_lng', $postare->ID );
+
+		// Fără coordonate nu avem unde pune markerul.
+		if ( ! is_numeric( $lat ) || ! is_numeric( $lng ) ) {
+			continue;
+		}
+
+		$termeni = get_the_terms( $postare->ID, 'masiv' );
+		$masiv   = ( $termeni && ! is_wp_error( $termeni ) ) ? $termeni[0] : null;
+
+		if ( $masiv ) {
+			$masive[ $masiv->slug ] = html_entity_decode( $masiv->name, ENT_QUOTES, 'UTF-8' );
+		}
+
+		$trasee[] = array(
+			'titlu'     => html_entity_decode( get_the_title( $postare ), ENT_QUOTES, 'UTF-8' ),
+			'url'       => get_permalink( $postare ),
+			'lat'       => (float) $lat,
+			'lng'       => (float) $lng,
+			'masiv'     => $masiv ? $masiv->slug : '',
+			'masivNume' => $masiv ? $masive[ $masiv->slug ] : '',
+		);
+	}
+
+	asort( $masive );
+
+	$optiuni = '<option value="">Toate masivele</option>';
+	foreach ( $masive as $slug => $nume ) {
+		$optiuni .= sprintf( '<option value="%1$s">%2$s</option>', esc_attr( $slug ), esc_html( $nume ) );
+	}
+
+	trasee_core_incarca_harta();
+
+	$id = wp_unique_id( 'trasee-filtru-masiv-' );
+
+	// Fără rânduri noi în HTML, ca wpautop să nu adauge paragrafe.
+	return sprintf(
+		'<div class="trasee-harta-bloc"><p class="trasee-harta-filtru"><label for="%1$s">Masiv</label> <select id="%1$s">%2$s</select> <span class="trasee-harta-numar" aria-live="polite"></span></p><div class="trasee-harta-toate" data-trasee="%3$s" data-cabane="%4$s" style="height:%5$dpx"></div><p class="trasee-harta-indiciu">Mută și mărește harta cu două degete.</p></div>',
+		esc_attr( $id ),
+		$optiuni,
+		esc_attr( wp_json_encode( $trasee ) ),
+		esc_url( add_query_arg( 'v', (string) filemtime( TRASEE_CORE_DIR . 'data/cabane.geojson' ), TRASEE_CORE_URL . 'data/cabane.geojson' ) ),
+		max( 320, absint( $atts['inaltime'] ) )
+	);
 }
 add_shortcode( 'harta_toate', 'trasee_sc_harta_toate' );

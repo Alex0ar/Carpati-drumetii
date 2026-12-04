@@ -24,10 +24,13 @@ function trasee_core_inregistreaza_resurse() {
 	wp_register_style( 'leaflet', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', array(), '1.9.4' );
 	wp_register_script( 'leaflet', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js', array(), '1.9.4', true );
 
-	// TODO P3: înregistrează aici @raruto/leaflet-elevation (CSS + JS), cu versiunea exactă de pe npm,
-	// și adaug-o ca dependență pentru 'trasee-harta'.
+	// Profilul altitudinal (P3). Îl încarcă doar [harta_traseu].
+	$profil = 'https://unpkg.com/@raruto/leaflet-elevation@3.0.2/dist/';
+	wp_register_style( 'leaflet-elevation', $profil . 'leaflet-elevation.min.css', array( 'leaflet' ), null );
+	wp_register_script( 'leaflet-elevation', $profil . 'leaflet-elevation.min.js', array( 'leaflet' ), null, true );
 
-	wp_register_script( 'trasee-harta', TRASEE_CORE_URL . 'assets/js/harta.js', array( 'leaflet' ), $v, true );
+	wp_register_style( 'trasee-harta', TRASEE_CORE_URL . 'assets/css/harta.css', array( 'leaflet' ), (string) filemtime( TRASEE_CORE_DIR . 'assets/css/harta.css' ) );
+	wp_register_script( 'trasee-harta', TRASEE_CORE_URL . 'assets/js/harta.js', array( 'leaflet' ), (string) filemtime( TRASEE_CORE_DIR . 'assets/js/harta.js' ), true );
 	wp_register_script( 'trasee-catalog', TRASEE_CORE_URL . 'assets/js/catalog.js', array(), $v, true );
 	wp_register_script( 'trasee-planificator', TRASEE_CORE_URL . 'assets/js/planificator.js', array(), $v, true );
 
@@ -48,5 +51,6 @@ add_action( 'wp_enqueue_scripts', 'trasee_core_stiluri_comune' );
  */
 function trasee_core_incarca_harta() {
 	wp_enqueue_style( 'leaflet' );
+	wp_enqueue_style( 'trasee-harta' );
 	wp_enqueue_script( 'trasee-harta' );
 }
