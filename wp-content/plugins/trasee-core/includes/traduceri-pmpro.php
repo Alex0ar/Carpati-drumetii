@@ -1,37 +1,16 @@
 <?php
-/**
- * Traducerea în română a textelor Paid Memberships Pro care se văd pe site.
- *
- * Responsabil: P2.
- *
- * Traducerea oficială ro_RO a PMPro e incompletă: mesajul pentru conținutul premium,
- * pagina de plată și pagina de cont rămâneau în engleză. Aici traducem doar textele
- * de pe site (nu din panoul de administrare), cu formularea exactă din PMPro 3.9.3.
- *
- * Dacă după o actualizare PMPro un text reapare în engleză, înseamnă că s-a schimbat
- * formularea originală: o cauți în paid-memberships-pro.pot și o corectezi aici.
- *
- * @package trasee-core
- */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Textele traduse: textul original din PMPro => traducerea.
- * Păstrează exact marcajele %s, %1$s, %d și HTML-ul din original.
- *
- * @return array<string, string>
- */
 function trasee_traduceri_pmpro() {
 	return array(
-		// Conținut premium (paywall).
+
 		'Membership Required'                                   => 'Conținut pentru abonați',
 		' You must be a member to access this content.'         => ' Acest conținut e disponibil doar pentru abonații Drumeț.',
 		'View Membership Levels'                                => 'Vezi abonamentele',
 
-		// Pagina de plată (checkout).
 		'Membership Checkout'                                   => 'Plată abonament',
 		'Membership Information'                                => 'Abonamentul ales',
 		'You have selected the %s membership level.'            => 'Ai ales abonamentul %s.',
@@ -56,7 +35,6 @@ function trasee_traduceri_pmpro() {
 		'Apply discount code'                                   => 'Aplică codul de reducere',
 		'Apply'                                                 => 'Aplică',
 
-		// Confirmare.
 		'Membership Confirmation'                               => 'Confirmare abonament',
 		'Your current membership level of %s will be removed when you complete your purchase.' => 'Abonamentul tău actual, %s, va fi înlocuit după finalizarea plății.',
 		'Below are details about your membership account and a receipt for your initial membership order. A welcome email with a copy of your initial membership order has been sent to %s.' => 'Mai jos găsești detaliile abonamentului și chitanța plății. Ți-am trimis și un email de bun venit, cu o copie a comenzii, la %s.',
@@ -74,7 +52,6 @@ function trasee_traduceri_pmpro() {
 		'Thank you for your membership to %s. Your %s membership is now active.' => 'Mulțumim pentru abonamentul la %s. Abonamentul tău %s este acum activ.',
 		'Thank you for your membership to %1$s. Your %2$s membership will be activated once the payment has been completed.' => 'Mulțumim pentru abonamentul la %1$s. Abonamentul tău %2$s se activează imediat ce plata e finalizată.',
 
-		// Contul meu.
 		'Membership Account'                                    => 'Contul meu',
 		'Change Password'                                       => 'Schimbă parola',
 		'Edit Profile'                                          => 'Editează profilul',
@@ -95,11 +72,9 @@ function trasee_traduceri_pmpro() {
 		'Billing Information'                                   => 'Date de facturare',
 		'Update Billing Information'                            => 'Actualizează datele de facturare',
 
-		// Anulare (întrebările de confirmare sunt la plural, mai jos).
 		'Cancel Membership'                                     => 'Anulează abonamentul',
 		'Your membership has been cancelled.'                   => 'Abonamentul tău a fost anulat.',
 
-		// Profil.
 		'Your Profile'                                          => 'Profilul tău',
 		'First Name'                                            => 'Prenume',
 		'Last Name'                                             => 'Nume',
@@ -107,19 +82,12 @@ function trasee_traduceri_pmpro() {
 		'Update Profile'                                        => 'Actualizează profilul',
 		'Site administrators must use the WordPress dashboard to update their email address.' => 'Administratorii își schimbă adresa de email din panoul WordPress.',
 
-		// Autentificare.
 		'Log In'                                                => 'Autentificare',
 		'Username or Email Address'                             => 'Nume de utilizator sau email',
 		'Lost Password?'                                        => 'Ai uitat parola?',
 	);
 }
 
-/**
- * Textele cu formă de singular și plural (_n în PMPro):
- * singularul original => array( traducerea la singular, traducerea la plural ).
- *
- * @return array<string, string[]>
- */
 function trasee_traduceri_pmpro_plural() {
 	return array(
 		'Are you sure you want to cancel your membership?'    => array( 'Sigur vrei să anulezi abonamentul?', 'Sigur vrei să anulezi toate abonamentele?' ),
@@ -129,14 +97,6 @@ function trasee_traduceri_pmpro_plural() {
 	);
 }
 
-/**
- * Înlocuiește textele PMPro cu traducerea noastră, doar pe site.
- *
- * @param string $traducere Textul tradus de WordPress (sau originalul, dacă lipsește traducerea).
- * @param string $text      Textul original.
- * @param string $domeniu   Domeniul de traducere.
- * @return string
- */
 function trasee_traduce_pmpro( $traducere, $text, $domeniu ) {
 	if ( 'paid-memberships-pro' !== $domeniu || is_admin() ) {
 		return $traducere;
@@ -151,16 +111,6 @@ function trasee_traduce_pmpro( $traducere, $text, $domeniu ) {
 }
 add_filter( 'gettext', 'trasee_traduce_pmpro', 10, 3 );
 
-/**
- * La fel, pentru textele cu singular și plural.
- *
- * @param string $traducere Textul tradus de WordPress.
- * @param string $singular  Originalul la singular.
- * @param string $plural    Originalul la plural.
- * @param int    $numar     Numărul care alege forma.
- * @param string $domeniu   Domeniul de traducere.
- * @return string
- */
 function trasee_traduce_pmpro_plural( $traducere, $singular, $plural, $numar, $domeniu ) {
 	if ( 'paid-memberships-pro' !== $domeniu || is_admin() ) {
 		return $traducere;
