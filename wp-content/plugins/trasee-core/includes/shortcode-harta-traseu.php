@@ -31,20 +31,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 function trasee_sc_harta_traseu( $atts ) {
 	$atts = shortcode_atts( array( 'inaltime' => 420 ), $atts, 'harta_traseu' );
 
-	/*
-	 * TODO P3: înlocuiește return-ul de jos cu implementarea. Un punct de plecare:
-	 *
-	 * $gpx = trasee_url_fisier( 'gpx_public' );
-	 * if ( ! $gpx ) {
-	 *     return '';
-	 * }
-	 * trasee_core_incarca_harta();
-	 * return sprintf(
-	 *     '<div class="trasee-harta" data-gpx="%1$s" style="height:%2$dpx"></div>',
-	 *     esc_url( $gpx ),
-	 *     absint( $atts['inaltime'] )
-	 * );
-	 */
-	return trasee_in_lucru( 'harta_traseu', 'P3' );
+	// Doar GPX-ul public. Cel complet e pentru abonați și nu ajunge niciodată aici.
+	$gpx = trasee_url_fisier( 'gpx_public' );
+	if ( ! $gpx ) {
+		return trasee_in_lucru( 'harta_traseu: lipsește gpx_public', 'P3' );
+	}
+
+	trasee_core_incarca_harta();
+	wp_enqueue_style( 'leaflet-elevation' );
+	wp_enqueue_script( 'leaflet-elevation' );
+
+	$id = wp_unique_id( 'trasee-profil-' );
+
+	// Fără rânduri noi în HTML: blocul de shortcode din șablon trece prin wpautop.
+	return sprintf(
+		'<div class="trasee-harta-bloc"><div class="trasee-harta" data-gpx="%1$s" data-profil="%2$s" style="height:%3$dpx"></div><p class="trasee-harta-indiciu">Mută și mărește harta cu două degete.</p><div class="trasee-profil" id="%2$s"></div></div>',
+		esc_url( set_url_scheme( $gpx ) ),
+		esc_attr( $id ),
+		max( 240, absint( $atts['inaltime'] ) )
+	);
 }
 add_shortcode( 'harta_traseu', 'trasee_sc_harta_traseu' );

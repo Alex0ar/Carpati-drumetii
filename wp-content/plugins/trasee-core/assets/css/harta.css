@@ -1,0 +1,101 @@
+/*
+ * Stilurile hărților: [harta_traseu] și [harta_toate].
+ * Responsabil: P3. Culorile vin din paleta temei.
+ */
+
+.trasee-harta-bloc {
+	margin: 1.5rem 0;
+}
+
+/* Hărțile stau sub meniul site-ului. */
+.trasee-harta,
+.trasee-harta-toate {
+	position: relative;
+	z-index: 0;
+}
+
+.trasee-harta-indiciu {
+	display: none;
+	margin: 0.4rem 0 0;
+	font-size: 0.875rem;
+	color: var(--wp--preset--color--accent-4);
+}
+
+@media (pointer: coarse) {
+	.trasee-harta-indiciu {
+		display: block;
+	}
+}
+
+.trasee-harta-mesaj {
+	margin: 0.5rem 0;
+	color: var(--wp--preset--color--accent-4);
+}
+
+/* Atribuirea rămâne vizibilă și se rupe pe rânduri pe ecrane înguste. */
+.trasee-harta-bloc .leaflet-control-attribution {
+	font-size: 0.6875rem;
+	line-height: 1.4;
+	white-space: normal;
+	text-align: right;
+}
+
+.trasee-harta-filtru {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.trasee-harta-filtru label {
+	font-weight: 600;
+}
+
+.trasee-harta-filtru select {
+	min-height: 44px;
+	padding: 0.5rem 0.75rem;
+	border: 1px solid var(--wp--preset--color--accent-4);
+	border-radius: 8px;
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	font: inherit;
+}
+
+.trasee-harta-numar {
+	font-size: 0.875rem;
+	color: var(--wp--preset--color--accent-4);
+}
+
+/* Profilul altitudinal. */
+.trasee-profil {
+	max-width: 100%;
+	margin-top: 0.75rem;
+	overflow: hidden;
+}
+
+.trasee-profil svg {
+	max-width: 100%;
+	touch-action: pan-y;
+}
+
+.trasee-profil .elevation-control.trasee-theme .area {
+	fill: var(--wp--preset--color--accent-1);
+	stroke: var(--wp--preset--color--accent-3);
+}
+
+.trasee-profil .elevation-summary {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.25rem 1rem;
+	font-size: 0.875rem;
+}
+
+/* Pe pagină rămân doar lungimea, altitudinea maximă, urcarea și coborârea. */
+.trasee-profil .elevation-summary .minele,
+.trasee-profil .elevation-summary .avgele,
+.trasee-profil .elevation-summary .minslope,
+.trasee-profil .elevation-summary .maxslope,
+.trasee-profil .elevation-summary .avgslope {
+	display: none;
+}
