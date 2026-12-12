@@ -14,7 +14,7 @@
 	var TRASEE_MARCATE = 'https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png';
 	var ATRIBUIRE = '© OpenStreetMap contributors, SRTM | © OpenTopoMap (CC-BY-SA) | © waymarkedtrails.org';
 	var CENTRU_CARPATI = [ 45.7, 25.0 ];
-	var CULORI_TRASEE = [ '#D81B60', '#1E55D6', '#7B1FA2', '#D84300', '#00737F', '#A31515', '#3F2B96', '#8A5A00', '#B0008E', '#00508A', '#5D4037', '#222222' ];
+	var CULORI_TRASEE = [ '#D81B60', '#222222', '#00737F', '#D84300', '#5D4037', '#B0008E', '#8A5A00', '#A31515', '#00508A', '#7B1FA2', '#3F2B96', '#1E55D6' ];
 
 	var TRADUCERI = {
 		'Altitude': 'Altitudine',
