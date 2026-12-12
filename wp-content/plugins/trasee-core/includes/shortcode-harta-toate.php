@@ -66,6 +66,7 @@ function trasee_sc_harta_toate( $atts ) {
 			'url'       => get_permalink( $postare ),
 			'lat'       => (float) $lat,
 			'lng'       => (float) $lng,
+			'gpx'       => set_url_scheme( trasee_url_fisier( 'gpx_public', $postare->ID ) ),
 			'masiv'     => $masiv ? $masiv->slug : '',
 			'masivNume' => $masiv ? $masive[ $masiv->slug ] : '',
 		);

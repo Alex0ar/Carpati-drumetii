@@ -14,6 +14,7 @@
 	var TRASEE_MARCATE = 'https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png';
 	var ATRIBUIRE = '© OpenStreetMap contributors, SRTM | © OpenTopoMap (CC-BY-SA) | © waymarkedtrails.org';
 	var CENTRU_CARPATI = [ 45.7, 25.0 ];
+	var CULORI_TRASEE = [ '#D81B60', '#1E55D6', '#7B1FA2', '#D84300', '#00737F', '#A31515', '#3F2B96', '#8A5A00', '#B0008E', '#00508A', '#5D4037', '#222222' ];
 
 	var TRADUCERI = {
 		'Altitude': 'Altitudine',
@@ -66,6 +67,76 @@
 		return harta;
 	}
 
+	function descarcaGpx( url ) {
+		return fetch( url )
+			.then( function ( raspuns ) {
+				if ( ! raspuns.ok ) {
+					throw new Error( raspuns.status );
+				}
+				return raspuns.text();
+			} )
+			.then( function ( text ) {
+				if ( text.indexOf( '<gpx' ) === -1 ) {
+					throw new Error( 'nu e GPX' );
+				}
+				return text;
+			} );
+	}
+
+	function citesteGpx( text ) {
+		var xml = new DOMParser().parseFromString( text, 'application/xml' );
+
+		function pozitie( nod ) {
+			return [ parseFloat( nod.getAttribute( 'lat' ) ), parseFloat( nod.getAttribute( 'lon' ) ) ];
+		}
+
+		function valida( p ) {
+			return isFinite( p[0] ) && isFinite( p[1] );
+		}
+
+		function camp( nod, nume ) {
+			var gasit = nod.getElementsByTagNameNS( '*', nume )[0];
+			return gasit ? gasit.textContent.trim() : '';
+		}
+
+		function noduri( parinte, nume ) {
+			return Array.prototype.slice.call( parinte.getElementsByTagNameNS( '*', nume ) );
+		}
+
+		return {
+			linii: noduri( xml, 'trkseg' ).map( function ( segment ) {
+				return noduri( segment, 'trkpt' ).map( pozitie ).filter( valida );
+			} ).filter( function ( linie ) {
+				return linie.length > 1;
+			} ),
+			puncte: noduri( xml, 'wpt' ).map( function ( nod ) {
+				return {
+					pozitie: pozitie( nod ),
+					nume: camp( nod, 'name' ),
+					descriere: camp( nod, 'desc' ),
+					altitudine: parseFloat( camp( nod, 'ele' ) )
+				};
+			} ).filter( function ( punct ) {
+				return punct.nume && valida( punct.pozitie );
+			} )
+		};
+	}
+
+	function adaugaPuncte( puncte, strat ) {
+		puncte.forEach( function ( punct ) {
+			L.marker( punct.pozitie, {
+				title: punct.nume,
+				alt: punct.nume,
+				icon: L.divIcon( { className: 'trasee-punct', iconSize: [ 18, 18 ], popupAnchor: [ 0, -9 ] } )
+			} )
+				.bindPopup( popup( punct.nume, [
+					isFinite( punct.altitudine ) ? 'Altitudine: ' + Math.round( punct.altitudine ) + ' m' : '',
+					punct.descriere
+				] ) )
+				.addTo( strat );
+		} );
+	}
+
 	function hartaTraseu( el ) {
 		var harta = creeazaHarta( el );
 		var linie = culoare( 'accent-2', '#C2511F' );
@@ -107,18 +178,10 @@
 		} ).addTo( harta );
 
 		// Descărcăm noi fișierul, ca să putem anunța o eroare.
-		fetch( el.dataset.gpx )
-			.then( function ( raspuns ) {
-				if ( ! raspuns.ok ) {
-					throw new Error( raspuns.status );
-				}
-				return raspuns.text();
-			} )
+		descarcaGpx( el.dataset.gpx )
 			.then( function ( text ) {
-				if ( text.indexOf( '<gpx' ) === -1 ) {
-					throw new Error( 'nu e GPX' );
-				}
 				profil.load( text );
+				adaugaPuncte( citesteGpx( text ).puncte, harta );
 			} )
 			.catch( eroare );
 	}
@@ -155,21 +218,63 @@
 		var stratCabane = L.layerGroup().addTo( harta );
 		var control = L.control.layers( null, { 'Trasee': stratTrasee }, { collapsed: false } ).addTo( harta );
 
+		var legenda = document.createElement( 'ul' );
+
+		legenda.className = 'trasee-harta-legenda';
+		el.parentNode.insertBefore( legenda, el.nextSibling );
+
+		trasee.forEach( function ( t, i ) {
+			t.culoare = CULORI_TRASEE[ i % CULORI_TRASEE.length ];
+			t.linii = [];
+		} );
+
+		function adaugaInLegenda( t ) {
+			var rand = document.createElement( 'li' );
+			var semn = document.createElement( 'span' );
+			var a = document.createElement( 'a' );
+			semn.className = 'trasee-harta-culoare';
+			semn.style.backgroundColor = t.culoare;
+			semn.setAttribute( 'aria-hidden', 'true' );
+			a.href = t.url;
+			a.textContent = t.titlu;
+			rand.appendChild( semn );
+			rand.appendChild( a );
+			legenda.appendChild( rand );
+		}
+
 		function arataTrasee() {
 			var limite = [];
+			var afisate = 0;
 			stratTrasee.clearLayers();
+			legenda.textContent = '';
 
 			trasee.forEach( function ( t ) {
 				if ( filtru.value && t.masiv !== filtru.value ) {
 					return;
 				}
+
+				function detalii() {
+					return popup( t.titlu, [ t.masivNume ], { url: t.url, text: 'Vezi traseul' } );
+				}
+
+				t.linii.forEach( function ( linie ) {
+					L.polyline( linie, { color: '#FFFFFF', weight: 8, opacity: 0.85, interactive: false } ).addTo( stratTrasee );
+					L.polyline( linie, { color: t.culoare, weight: 5, opacity: 1 } )
+						.bindTooltip( t.titlu, { sticky: true } )
+						.bindPopup( detalii )
+						.addTo( stratTrasee );
+					limite = limite.concat( linie );
+				} );
+
 				L.marker( [ t.lat, t.lng ], { title: t.titlu, alt: t.titlu } )
-					.bindPopup( popup( t.titlu, [ t.masivNume ], { url: t.url, text: 'Vezi traseul' } ) )
+					.bindPopup( detalii )
 					.addTo( stratTrasee );
 				limite.push( [ t.lat, t.lng ] );
+				adaugaInLegenda( t );
+				afisate++;
 			} );
 
-			numar.textContent = limite.length === 1 ? '1 traseu' : limite.length + ' trasee';
+			numar.textContent = afisate === 1 ? '1 traseu' : afisate + ' trasee';
 
 			if ( limite.length ) {
 				harta.fitBounds( limite, { padding: [ 40, 40 ], maxZoom: 13 } );
@@ -180,6 +285,25 @@
 
 		filtru.addEventListener( 'change', arataTrasee );
 		arataTrasee();
+
+		Promise.all( trasee.map( function ( t ) {
+			if ( ! t.gpx ) {
+				return true;
+			}
+			return descarcaGpx( t.gpx )
+				.then( function ( text ) {
+					t.linii = citesteGpx( text ).linii;
+					return true;
+				} )
+				.catch( function () {
+					return false;
+				} );
+		} ) ).then( function ( rezultate ) {
+			arataTrasee();
+			if ( rezultate.indexOf( false ) !== -1 ) {
+				mesaj( el, 'Linia unor trasee nu a putut fi încărcată. Reîncarcă pagina.' );
+			}
+		} );
 
 		// Cabanele vin dintr-un fișier static (export Overpass Turbo), fără cereri live.
 		fetch( el.dataset.cabane )
