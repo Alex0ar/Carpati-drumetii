@@ -52,15 +52,15 @@ function trasee_sc_planificator_tura() {
 			<p>Calculul folosește distanța și urcarea totală. Ia în calcul separat terenul, coborârea, vremea și ritmul grupului.</p>
 			<p>
 				<label for="<?php echo esc_attr( $id . '-km' ); ?>">Distanța (km)</label><br>
-				<input id="<?php echo esc_attr( $id . '-km' ); ?>" name="distanta" type="number" min="0.1" step="any" required style="box-sizing:border-box;min-height:44px;max-width:100%">
+				<input id="<?php echo esc_attr( $id . '-km' ); ?>" name="distanta" type="number" min="0.1" step="any" required style="box-sizing:border-box;min-height:44px;max-width:100%;font-family:inherit">
 			</p>
 			<p>
 				<label for="<?php echo esc_attr( $id . '-urcare' ); ?>">Urcarea totală (m)</label><br>
-				<input id="<?php echo esc_attr( $id . '-urcare' ); ?>" name="urcare" type="number" min="0" step="any" required style="box-sizing:border-box;min-height:44px;max-width:100%">
+				<input id="<?php echo esc_attr( $id . '-urcare' ); ?>" name="urcare" type="number" min="0" step="any" required style="box-sizing:border-box;min-height:44px;max-width:100%;font-family:inherit">
 			</p>
 			<p>
 				<label for="<?php echo esc_attr( $id . '-coborare' ); ?>">Coborârea totală (m, opțional)</label><br>
-				<input id="<?php echo esc_attr( $id . '-coborare' ); ?>" name="coborare" type="number" min="0" step="any" style="box-sizing:border-box;min-height:44px;max-width:100%">
+				<input id="<?php echo esc_attr( $id . '-coborare' ); ?>" name="coborare" type="number" min="0" step="any" style="box-sizing:border-box;min-height:44px;max-width:100%;font-family:inherit">
 			</p>
 			<button type="submit" class="wp-element-button" style="min-height:44px">Calculează durata</button>
 			<p><output aria-live="polite"></output></p>
