@@ -193,3 +193,9 @@ img {
 		transform: none;
 	}
 }
+
+/* Link-urile din benzile cu fotografie (de ex. autorul pozei): albe, subliniate. */
+.wp-block-cover a:not(.wp-element-button) {
+	color: inherit;
+	text-decoration: underline;
+}
