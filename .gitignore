@@ -25,3 +25,6 @@ wp-config.php
 
 # Starea deploy-ului FTP (se ține pe server)
 .ftp-deploy-sync-state.json
+
+# Fișiere pentru Drive (nu intră în repo)
+drive-p1/
