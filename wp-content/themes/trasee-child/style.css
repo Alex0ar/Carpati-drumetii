@@ -2567,3 +2567,8 @@ main .pmpro_levels_table tr#pmpro_level-3 .pmpro_btn {
 .trasee-header .trasee-header-buton .wp-block-button__link {
 	padding-block: 0.5em;
 }
+
+/* Butonul Complianz pentru cookies nu stă peste meniul deschis. */
+body:has(.trasee-meniu .is-menu-open) .cmplz-manage-consent {
+	display: none !important;
+}
