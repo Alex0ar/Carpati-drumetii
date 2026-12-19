@@ -1803,3 +1803,275 @@ main .trasee-card figure.wp-block-image img,
 .wp-block-navigation__responsive-container button:focus-visible {
 	opacity: 0.7;
 }
+
+/* ---------- Fără chenar la click (P1) ---------- */
+
+/* Niciun dreptunghi în jurul textului apăsat. Cu tastatura, linkul ales se subliniază cu nisipiu. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus,
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible,
+.trasee-3d-profil:focus-within {
+	outline: none !important;
+}
+
+a:focus-visible {
+	text-decoration: underline !important;
+	text-decoration-color: var(--trasee-nisip) !important;
+	text-decoration-thickness: 3px !important;
+}
+
+:where(input, select, textarea):focus {
+	border-color: var(--trasee-nisip) !important;
+}
+
+/* ---------- Fișa tehnică a traseului: fiecare câmp în cutia lui (P1) ---------- */
+
+dl.trasee-fisa.trasee-fisa {
+	display: grid !important;
+	grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)) !important;
+	gap: 12px !important;
+	margin-block: clamp(28px, 4vw, 52px) !important;
+	padding: 0 !important;
+	border: 0 !important;
+}
+
+dl.trasee-fisa.trasee-fisa > div {
+	display: flex !important;
+	flex-direction: column !important;
+	justify-content: flex-start !important;
+	gap: 6px;
+	padding: 16px 18px;
+	border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+	border-radius: 14px;
+	background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+dl.trasee-fisa.trasee-fisa dt,
+dl.trasee-fisa.trasee-fisa dd {
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	text-align: left !important;
+}
+
+dl.trasee-fisa.trasee-fisa dt {
+	order: 0;
+	opacity: 0.7;
+	font-size: 0.78rem !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+dl.trasee-fisa.trasee-fisa dd {
+	order: 1;
+	font-size: clamp(1.1rem, 1.8vw, 1.45rem) !important;
+	font-weight: 700 !important;
+	line-height: 1.2;
+}
+
+/* ---------- Meniul „Traseu” (P1): opțiunile sunt opriri pe o potecă ---------- */
+
+.trasee-meniu .wp-block-navigation__responsive-container.is-menu-open,
+.trasee-meniu .wp-block-navigation__responsive-container.is-menu-open[data-poza] {
+	background: linear-gradient(90deg, rgb(12 21 28 / 0.95) 0%, rgb(12 21 28 / 0.86) 55%, rgb(12 21 28 / 0.62)), url("assets/images/meniu-relief.webp") 50% 50% / cover, #0C151C !important;
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__responsive-container-content::before {
+	content: "Alege-ți drumul";
+	display: block;
+	margin-bottom: clamp(18px, 3svh, 34px);
+	color: var(--trasee-nisip);
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.3em;
+	text-transform: uppercase;
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__container {
+	position: relative;
+	grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr) !important;
+	grid-template-rows: none !important;
+	gap: 0 clamp(32px, 5vw, 80px) !important;
+	counter-reset: oprire;
+}
+
+/* Poteca punctată care leagă opririle. */
+.trasee-meniu .is-menu-open .wp-block-navigation__container::before {
+	content: "";
+	grid-column: 1;
+	grid-row: 1 / 8;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M2.6 7.1 C6.9 9.5 21.9 16.7 28.6 21.4 C35.3 26.2 45.6 31.0 42.6 35.7 C39.6 40.5 12.3 45.2 10.6 50.0 C8.9 54.8 26.9 59.5 32.6 64.3 C38.3 69.0 46.9 73.8 44.6 78.6 C42.3 83.3 22.9 90.5 18.6 92.9' fill='none' stroke='%23D2A567' stroke-width='3' stroke-dasharray='2 10' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
+	pointer-events: none;
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__container::after {
+	content: "Urgențe pe munte: 112 · 0SALVAMONT";
+	grid-column: 1 / -1;
+	grid-row: 9;
+	margin-top: clamp(24px, 4svh, 44px);
+	color: #9FB0BB;
+	font-size: 0.9rem;
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__container > li:not(.has-child) {
+	position: relative;
+	z-index: 1;
+	display: flex !important;
+	align-items: center;
+	gap: 18px;
+	grid-column: 1 !important;
+	counter-increment: oprire;
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__container > li:nth-child(1) { grid-row: 1; margin-left: 0; }
+.trasee-meniu .is-menu-open .wp-block-navigation__container > li:nth-child(2) { grid-row: 2; margin-left: 26%; }
+.trasee-meniu .is-menu-open .wp-block-navigation__container > li:nth-child(3) { grid-row: 3; margin-left: 40%; }
+.trasee-meniu .is-menu-open .wp-block-navigation__container > li:nth-child(4) { grid-row: 4; margin-left: 8%; }
+.trasee-meniu .is-menu-open .wp-block-navigation__container > li:nth-child(5) { grid-row: 5; margin-left: 30%; }
+.trasee-meniu .is-menu-open .wp-block-navigation__container > li:nth-child(6) { grid-row: 6; margin-left: 42%; }
+.trasee-meniu .is-menu-open .wp-block-navigation__container > li:nth-child(7) { grid-row: 7; margin-left: 16%; }
+
+/* Numărul opririi: un cerc pe potecă. Primul e roșu, pagina curentă e nisipie. */
+.trasee-meniu .is-menu-open .wp-block-navigation__container > li:not(.has-child)::before {
+	content: counter(oprire, decimal-leading-zero);
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border: 2px solid var(--trasee-nisip);
+	border-radius: 50%;
+	background: #0C151C;
+	color: #FFFFFF;
+	font-size: 0.8rem;
+	font-weight: 700;
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__container > li:nth-child(1)::before {
+	border-color: var(--trasee-rosu);
+	background: var(--trasee-rosu);
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__container > li:not(.has-child):has(> a[aria-current="page"])::before {
+	border-color: var(--trasee-nisip);
+	background: var(--trasee-nisip);
+	color: #0C151C;
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__container > li:not(.has-child) > .wp-block-navigation-item__content {
+	font-size: clamp(1.7rem, min(3.4vw, 6.2svh), 3rem) !important;
+	line-height: 1.25;
+}
+
+/* „Abonament & Prețuri”: buton alb în coloana din dreapta, nu oprire pe potecă. */
+.trasee-meniu .is-menu-open .wp-block-navigation__container > li:nth-child(8) {
+	grid-column: 2 !important;
+	grid-row: 6 / span 2;
+	align-self: center !important;
+	margin-left: 0;
+	counter-increment: none;
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__container > li:nth-child(8)::before {
+	display: none;
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__container > li:nth-child(8) > a.wp-block-navigation-item__content {
+	justify-content: space-between;
+	width: 100%;
+	min-height: 56px;
+	padding: 0 26px !important;
+	border-radius: 99px;
+	background: #FFFFFF;
+	color: #0C151C !important;
+	font-size: 1rem !important;
+	font-weight: 700;
+	letter-spacing: 0;
+	white-space: nowrap;
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__container > li:nth-child(8) > a.wp-block-navigation-item__content::after {
+	content: "de la 9 lei →";
+	margin-left: 16px;
+	font-weight: 600;
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__container > li:nth-child(8) > a:hover {
+	transform: none !important;
+	background: var(--trasee-nisip);
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__container > li.has-child {
+	grid-column: 2 !important;
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__container > li.has-child:nth-child(9) {
+	grid-row: 1 / span 4 !important;
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__container > li.has-child:nth-child(10) {
+	grid-row: 5 / span 1 !important;
+	margin-top: 8px;
+}
+
+.trasee-meniu .is-menu-open li.has-child:nth-child(10) .wp-block-navigation__submenu-container {
+	flex-direction: row !important;
+	flex-wrap: wrap;
+	gap: 0 22px !important;
+}
+
+@media (max-width: 899px) {
+	.trasee-meniu .is-menu-open .wp-block-navigation__container {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+		gap: 0 20px !important;
+	}
+
+	/* Pe telefon poteca e o linie punctată verticală, iar opririle stau una sub alta. */
+	.trasee-meniu .is-menu-open .wp-block-navigation__container::before {
+		grid-column: 1 / -1;
+		width: 0;
+		margin: 22px 0 22px 21px;
+		border-left: 2px dashed var(--trasee-nisip);
+		background: none;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li:not(.has-child) {
+		grid-column: 1 / -1 !important;
+		margin-left: 0 !important;
+		gap: 16px;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li:not(.has-child) > .wp-block-navigation-item__content {
+		font-size: clamp(1.5rem, 7vw, 2rem) !important;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li:nth-child(8) {
+		grid-column: 1 / -1 !important;
+		grid-row: 8;
+		margin-top: 22px;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li.has-child:nth-child(9) {
+		grid-column: 1 !important;
+		grid-row: 9 !important;
+		margin-top: 22px;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li.has-child:nth-child(10) {
+		grid-column: 2 !important;
+		grid-row: 9 !important;
+		margin-top: 22px;
+	}
+
+	.trasee-meniu .is-menu-open li.has-child:nth-child(10) .wp-block-navigation__submenu-container {
+		flex-direction: column !important;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container::after {
+		grid-row: 10;
+	}
+}
+
+.trasee-header {
+	transition: background-color 0.25s, box-shadow 0.25s;
+}

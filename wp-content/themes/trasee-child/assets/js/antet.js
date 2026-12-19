@@ -11,7 +11,8 @@
 
 	function deruleaza() {
 		asteapta = false;
-		antet.classList.toggle( 'trasee-antet-transparent', !! erou && erou.getBoundingClientRect().bottom > antet.offsetHeight + 8 );
+		// Antetul e transparent doar sus de tot; după 20 px de scroll primește fundal, ca textele să nu se suprapună.
+		antet.classList.toggle( 'trasee-antet-transparent', !! erou && window.scrollY < 20 );
 	}
 
 	window.addEventListener( 'scroll', function () {
