@@ -2470,8 +2470,13 @@ main .pmpro_levels_table :is(th, td)::before {
 	content: none !important;
 }
 
-main .pmpro_levels_table td {
+main .pmpro_levels_table :is(th, td) {
+	display: block !important;
+	grid-template-columns: none !important;
 	width: auto !important;
+}
+
+main .pmpro_levels_table td {
 	font-size: 1rem;
 	line-height: 1.5;
 }

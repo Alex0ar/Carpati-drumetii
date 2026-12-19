@@ -77,12 +77,14 @@
 	}
 
 	// 4. Abonamente: PMPro scrie „now.” la plata unică; textul apare în română.
-	document.querySelectorAll( '.pmpro_levels_table td' ).forEach( function ( td ) {
-		td.childNodes.forEach( function ( n ) {
-			if ( 3 === n.nodeType && /\bnow\./.test( n.nodeValue ) ) {
+	document.querySelectorAll( '.pmpro_levels_table' ).forEach( function ( tabel ) {
+		var w = document.createTreeWalker( tabel, NodeFilter.SHOW_TEXT );
+		var n;
+		while ( ( n = w.nextNode() ) ) {
+			if ( /\bnow\./.test( n.nodeValue ) ) {
 				n.nodeValue = n.nodeValue.replace( /\s*\bnow\./, ', plată unică.' );
 			}
-		} );
+		}
 	} );
 
 	// 5. „Citește și”: nu arăta articolul pe care îl citești deja.
