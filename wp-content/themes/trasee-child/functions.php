@@ -84,10 +84,14 @@ function trasee_child_clase( $clase ) {
 add_filter( 'body_class', 'trasee_child_clase' );
 
 function trasee_child_preincarca_font() {
-	printf(
-		'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
-		esc_url( get_theme_file_uri( 'assets/fonts/mona-sans-latin-wght-normal.woff2' ) )
-	);
+	// Ambele fișiere Mona Sans: al doilea are ă, ș, ț. Fără el, pe hostingul lent literele
+	// românești apăreau o clipă cu fontul sistemului (Segoe UI pe Windows), în mijlocul cuvintelor.
+	foreach ( array( 'mona-sans-latin-wght-normal.woff2', 'mona-sans-latin-ext-wght-normal.woff2' ) as $fisier ) {
+		printf(
+			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+			esc_url( get_theme_file_uri( 'assets/fonts/' . $fisier ) )
+		);
+	}
 }
 add_action( 'wp_head', 'trasee_child_preincarca_font', 1 );
 

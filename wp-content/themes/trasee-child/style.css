@@ -1465,7 +1465,8 @@ main .trasee-catalog .trasee-card-link,
 }
 
 .pagina-abonament main .entry-content > .wp-block-columns + .wp-block-columns > :first-child > .has-background {
-	background: linear-gradient(rgb(12 21 28 / 0.72), rgb(12 21 28 / 0.9)), var(--p-creasta) !important;
+	/* Fotografia cardului Anual: aceeași ca în secțiunea „Abonament & Prețuri” de mai jos. */
+	background: var(--abonament-strat), var(--abonament-3) !important;
 	color: #FFFFFF;
 }
 
@@ -2923,5 +2924,199 @@ main .trasee-card:has(.trasee-echipa-sarcini) > p:not(.trasee-eticheta) {
 	main .trasee-catalog .trasee-filtre select {
 		padding: 0 0.6rem;
 		font-size: 0.88rem;
+	}
+}
+
+/* ---------- Fontul: câmpurile și butoanele preiau Mona Sans (P1) ---------- */
+:where(input, select, option, textarea, button) {
+	font-family: inherit;
+}
+
+/* ---------- Abonament & Prețuri: fiecare card cu fotografia lui (P1) ----------
+ * Cardurile se recunosc după nivelul PMPro din butonul lor (pmpro_level=1…4),
+ * aceleași ID-uri ca pe /membership-levels/. Conținutul și linkurile rămân cele din pagină. */
+
+body {
+	--abonament-strat: linear-gradient(180deg, rgb(12 21 28 / 0.5) 0%, rgb(12 21 28 / 0.62) 45%, rgb(12 21 28 / 0.94) 100%);
+	--abonament-1: var(--p-bucura);
+	--abonament-2: var(--p-pelegii);
+	--abonament-3: var(--p-masive);
+	--abonament-4: var(--p-cabana);
+}
+
+.pagina-abonament main .wp-block-column > .has-background:has(a[href*="pmpro_level="]),
+main .pmpro_levels_table tr.pmpro_level {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	min-height: clamp(400px, 38vw, 520px);
+	border-radius: var(--trasee-raza);
+	box-shadow: 0 18px 40px -24px rgb(12 21 28 / 0.55);
+	color: #FFFFFF !important;
+	transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s;
+}
+
+.pagina-abonament main .wp-block-column > .has-background:has(a[href*="pmpro_level=1"]),
+main .pmpro_levels_table tr#pmpro_level-1 { background: var(--abonament-strat), var(--abonament-1) !important; }
+
+.pagina-abonament main .wp-block-column > .has-background:has(a[href*="pmpro_level=2"]),
+main .pmpro_levels_table tr#pmpro_level-2 { background: var(--abonament-strat), var(--abonament-2) !important; }
+
+.pagina-abonament main .wp-block-column > .has-background:has(a[href*="pmpro_level=3"]),
+main .pmpro_levels_table tr#pmpro_level-3 { background: var(--abonament-strat), var(--abonament-3) !important; }
+
+.pagina-abonament main .wp-block-column > .has-background:has(a[href*="pmpro_level=4"]),
+main .pmpro_levels_table tr#pmpro_level-4 { background: var(--abonament-strat), var(--abonament-4) !important; }
+
+@media (hover: hover) {
+	.pagina-abonament main .wp-block-column > .has-background:has(a[href*="pmpro_level="]):hover,
+	main .pmpro_levels_table tr.pmpro_level:hover {
+		transform: translateY(-4px);
+		box-shadow: 0 26px 50px -24px rgb(12 21 28 / 0.65);
+	}
+}
+
+/* Textul de pe poză: alb, cu o umbră fină pentru citire. */
+.pagina-abonament main .wp-block-column > .has-background:has(a[href*="pmpro_level="]) :is(h3, p, li, strong, em),
+main .pmpro_levels_table tr.pmpro_level :is(th, td, p, strong) {
+	color: #FFFFFF !important;
+	text-shadow: 0 1px 12px rgb(12 21 28 / 0.45);
+}
+
+.pagina-abonament main .wp-block-column > .has-background:has(a[href*="pmpro_level="]) em {
+	color: #E7D3B3 !important;
+	font-style: normal;
+}
+
+.pagina-abonament main .wp-block-column > .has-background:has(a[href*="pmpro_level="]) li {
+	color: #E8EDF0 !important;
+}
+
+.pagina-abonament main .wp-block-column > .has-background:has(a[href*="pmpro_level="]) ul {
+	padding-top: 14px;
+	border-top: 1px solid rgb(255 255 255 / 0.22);
+}
+
+/* Butoanele: albe, jos, pe toată lățimea cardului. */
+.pagina-abonament main .wp-block-column > .has-background:has(a[href*="pmpro_level="]) .wp-block-buttons {
+	width: 100%;
+	margin-top: auto;
+}
+
+.pagina-abonament main .wp-block-column > .has-background:has(a[href*="pmpro_level="]) .wp-block-button {
+	width: 100%;
+}
+
+.pagina-abonament main .wp-block-column > .has-background:has(a[href*="pmpro_level="]) .wp-block-button__link,
+main .pmpro_levels_table tr.pmpro_level .pmpro_btn {
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
+	border: 0 !important;
+	background: #FFFFFF !important;
+	color: #0C151C !important;
+	text-align: center;
+	text-shadow: none;
+	transition: background 0.2s;
+}
+
+.pagina-abonament main .wp-block-column > .has-background:has(a[href*="pmpro_level="]) .wp-block-button__link:hover,
+main .pmpro_levels_table tr.pmpro_level .pmpro_btn:hover {
+	background: #E7D3B3 !important;
+}
+
+/* Anual rămâne cel mai vizibil: chenar nisipiu, eticheta „Recomandat”, buton nisipiu. */
+.pagina-abonament main .wp-block-column > .has-background:has(a[href*="pmpro_level=3"]),
+main .pmpro_levels_table tr#pmpro_level-3 {
+	box-shadow: inset 0 0 0 3px var(--trasee-nisip, #D2A567), 0 26px 50px -22px rgb(12 21 28 / 0.7);
+}
+
+.pagina-abonament main .wp-block-column > .has-background:has(a[href*="pmpro_level=3"])::before,
+main .pmpro_levels_table tr#pmpro_level-3::before {
+	content: "Recomandat";
+	align-self: flex-start;
+	order: -1;
+	margin-bottom: 6px;
+	padding: 6px 14px;
+	border-radius: 99px;
+	background: var(--trasee-nisip, #D2A567);
+	color: #0C151C;
+	font-size: 0.75rem;
+	font-weight: 800;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	text-shadow: none;
+}
+
+.pagina-abonament main .wp-block-column > .has-background:has(a[href*="pmpro_level=3"]) .wp-block-button__link,
+main .pmpro_levels_table tr#pmpro_level-3 .pmpro_btn {
+	background: var(--trasee-nisip, #D2A567) !important;
+}
+
+.pagina-abonament main .wp-block-column > .has-background:has(a[href*="pmpro_level=3"]) .wp-block-button__link:hover,
+main .pmpro_levels_table tr#pmpro_level-3 .pmpro_btn:hover {
+	background: #FFFFFF !important;
+}
+
+/* /membership-levels/: cardurile din tabelul PMPro, mai aerisite, prețul mare. */
+main .pmpro_levels_table tbody {
+	grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+	gap: 20px;
+}
+
+main .pmpro_levels_table tr.pmpro_level {
+	justify-content: flex-start;
+	gap: 14px;
+	min-height: clamp(360px, 30vw, 440px);
+	padding: clamp(24px, 2.6vw, 32px);
+}
+
+main .pmpro_levels_table tr.pmpro_level th {
+	font-size: clamp(1.4rem, 2vw, 1.7rem);
+	letter-spacing: -0.02em;
+}
+
+main .pmpro_levels_table tr.pmpro_level .pmpro_level-price strong {
+	font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+	font-weight: 800;
+	letter-spacing: -0.03em;
+	line-height: 1.1;
+}
+
+main .pmpro_levels_table tr.pmpro_level .pmpro_level-price {
+	color: #E8EDF0 !important;
+}
+
+@media (max-width: 781px) {
+	.pagina-abonament main .wp-block-column > .has-background:has(a[href*="pmpro_level="]),
+	main .pmpro_levels_table tr.pmpro_level {
+		min-height: 360px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pagina-abonament main .wp-block-column > .has-background:has(a[href*="pmpro_level="]),
+	main .pmpro_levels_table tr.pmpro_level {
+		transition: none;
+	}
+}
+
+/* PMPro pune font-weight 400 pe titlurile nivelurilor; textul butoanelor stă la mijloc. */
+main .pmpro_levels_table tr.pmpro_level th {
+	font-weight: 800 !important;
+}
+
+.pagina-abonament main .wp-block-column > .has-background:has(a[href*="pmpro_level="]) .wp-block-button__link,
+main .pmpro_levels_table tr.pmpro_level .pmpro_btn {
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	min-height: 52px;
+}
+
+@media (max-width: 781px) {
+	/* Pe /membership-levels/ cardurile au doar titlu și preț: pe telefon nu trebuie să fie înalte. */
+	main .pmpro_levels_table tr.pmpro_level {
+		min-height: 260px;
 	}
 }
