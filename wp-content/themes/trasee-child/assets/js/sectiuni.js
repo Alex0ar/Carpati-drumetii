@@ -76,7 +76,16 @@
 		actualizeaza();
 	}
 
-	// 4. „Citește și”: nu arăta articolul pe care îl citești deja.
+	// 4. Abonamente: PMPro scrie „now.” la plata unică; textul apare în română.
+	document.querySelectorAll( '.pmpro_levels_table td' ).forEach( function ( td ) {
+		td.childNodes.forEach( function ( n ) {
+			if ( 3 === n.nodeType && /\bnow\./.test( n.nodeValue ) ) {
+				n.nodeValue = n.nodeValue.replace( /\s*\bnow\./, ', plată unică.' );
+			}
+		} );
+	} );
+
+	// 5. „Citește și”: nu arăta articolul pe care îl citești deja.
 	document.querySelectorAll( '.trasee-citeste .wp-block-post' ).forEach( function ( articol ) {
 		var link = articol.querySelector( 'a[href]' );
 		if ( link && link.pathname === location.pathname ) {
