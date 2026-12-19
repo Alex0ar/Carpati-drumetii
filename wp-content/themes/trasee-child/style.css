@@ -2499,3 +2499,71 @@ main .pmpro_levels_table tr#pmpro_level-3 .pmpro_btn {
 	background: #FFFFFF !important;
 	color: #0C151C !important;
 }
+
+/* ---------- Meniul încape într-un singur ecran (P1) ---------- */
+/* Rândurile nu se mai egalizează după cel mai înalt element din dreapta; textul se micșorează după înălțimea ecranului. */
+@media (min-width: 900px) {
+	.trasee-meniu .is-menu-open .wp-block-navigation__responsive-dialog {
+		padding-top: 16px;
+		padding-bottom: 24px;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__responsive-container-content::before {
+		margin-bottom: clamp(10px, 2svh, 28px);
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container {
+		grid-template-rows: repeat(7, auto) !important;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li:not(.has-child) {
+		padding-block: clamp(0px, 1.2svh, 14px);
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li:not(.has-child)::before {
+		width: clamp(34px, 6svh, 44px);
+		height: clamp(34px, 6svh, 44px);
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li:not(.has-child) > .wp-block-navigation-item__content {
+		min-height: 0;
+		font-size: clamp(1.4rem, min(3.4vw, 5.4svh), 3rem) !important;
+		line-height: 1.15;
+	}
+
+	.trasee-meniu .is-menu-open li.has-child > button.wp-block-navigation-item__content {
+		min-height: clamp(30px, 5svh, 48px);
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+		min-height: clamp(30px, 5.2svh, 44px);
+		font-size: clamp(1rem, 2.6svh, 1.25rem) !important;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li.has-child:nth-child(10) {
+		grid-row: 5 / span 2 !important;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li:nth-child(8) {
+		grid-row: 7;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container::after {
+		grid-row: 8;
+		margin-top: clamp(12px, 2.5svh, 36px);
+	}
+}
+
+/* ---------- Bara de sus, puțin mai joasă (P1) ---------- */
+:root {
+	--trasee-antet: 62px;
+}
+
+.trasee-header.trasee-header {
+	padding-top: 8px !important;
+	padding-bottom: 8px !important;
+}
+
+.trasee-header .trasee-header-buton .wp-block-button__link {
+	padding-block: 0.5em;
+}

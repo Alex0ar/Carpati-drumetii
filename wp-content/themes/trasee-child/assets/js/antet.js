@@ -11,8 +11,10 @@
 
 	function deruleaza() {
 		asteapta = false;
-		// Antetul e transparent doar sus de tot; după 20 px de scroll primește fundal, ca textele să nu se suprapună.
-		antet.classList.toggle( 'trasee-antet-transparent', !! erou && window.scrollY < 20 );
+		// Antetul e transparent doar sus. Pe pagina principală primește fundal după o jumătate de ecran de scroll,
+		// pe celelalte pagini după 20 px, ca textele să nu se suprapună.
+		var prag = document.body.classList.contains( 'home' ) ? window.innerHeight / 2 : 20;
+		antet.classList.toggle( 'trasee-antet-transparent', !! erou && window.scrollY < prag );
 	}
 
 	window.addEventListener( 'scroll', function () {
