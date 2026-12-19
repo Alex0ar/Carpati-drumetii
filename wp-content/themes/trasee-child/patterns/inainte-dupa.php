@@ -32,3 +32,4 @@
 <p class="has-small-font-size"><strong>Autor:</strong> P1 · <strong>Tehnici:</strong> curbe, înlocuirea cerului, gradare de culoare.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
+

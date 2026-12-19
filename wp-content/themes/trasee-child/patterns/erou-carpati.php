@@ -24,3 +24,4 @@ $trasee_poze  = get_theme_file_uri( 'assets/images/' );
 	</div>
 </section>
 <!-- /wp:html -->
+

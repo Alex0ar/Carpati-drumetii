@@ -211,3 +211,4 @@ function trasee_sc_catalog_trasee( $atts ) {
 }
 
 add_shortcode( 'catalog_trasee', 'trasee_sc_catalog_trasee' );
+

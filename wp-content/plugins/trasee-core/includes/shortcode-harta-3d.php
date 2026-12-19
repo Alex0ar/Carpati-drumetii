@@ -141,3 +141,4 @@ function trasee_sc_harta_3d( $atts = array() ) {
 	);
 }
 add_shortcode( 'harta_3d', 'trasee_sc_harta_3d' );
+

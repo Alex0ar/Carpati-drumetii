@@ -56,3 +56,4 @@ function trasee_core_incarca_harta() {
 	wp_enqueue_style( 'trasee-harta' );
 	wp_enqueue_script( 'trasee-harta' );
 }
+

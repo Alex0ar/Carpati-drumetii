@@ -94,3 +94,4 @@ function trasee_sc_harta_toate( $atts ) {
 	);
 }
 add_shortcode( 'harta_toate', 'trasee_sc_harta_toate' );
+

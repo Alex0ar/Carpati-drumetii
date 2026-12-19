@@ -87,3 +87,4 @@ function trasee_sc_planificator_tura() {
 	return ob_get_clean();
 }
 add_shortcode( 'planificator_tura', 'trasee_sc_planificator_tura' );
+

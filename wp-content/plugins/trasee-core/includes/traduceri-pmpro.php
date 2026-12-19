@@ -123,3 +123,4 @@ function trasee_traduce_pmpro_plural( $traducere, $singular, $plural, $numar, $d
 	return 1 === (int) $numar ? $traduceri[ $singular ][0] : $traduceri[ $singular ][1];
 }
 add_filter( 'ngettext', 'trasee_traduce_pmpro_plural', 10, 5 );
+

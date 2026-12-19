@@ -26,3 +26,4 @@
 <p class="has-small-font-size"><a href="/trasee/">Vezi traseul →</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
+

@@ -94,3 +94,4 @@ function trasee_in_lucru( $shortcode, $responsabil ) {
 		esc_html( $responsabil )
 	);
 }
+

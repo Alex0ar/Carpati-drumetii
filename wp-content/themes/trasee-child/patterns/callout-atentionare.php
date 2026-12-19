@@ -18,3 +18,4 @@
 <p>Iarna, porțiunea de creastă e expusă la vânt și la risc de avalanșă. Verifică buletinul nivologic pe meteoromania.ro înainte să pleci și ia cu tine colțari și piolet.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
+

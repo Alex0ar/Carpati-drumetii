@@ -52,3 +52,4 @@ function trasee_core_verifica_gpx( $date, $fisier, $nume, $mimes, $mime_real = f
 	return $date;
 }
 add_filter( 'wp_check_filetype_and_ext', 'trasee_core_verifica_gpx', 10, 5 );
+

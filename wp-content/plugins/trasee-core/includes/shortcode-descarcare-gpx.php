@@ -60,3 +60,4 @@ function trasee_sc_descarcare_gpx() {
 	return ob_get_clean();
 }
 add_shortcode( 'descarcare_gpx', 'trasee_sc_descarcare_gpx' );
+

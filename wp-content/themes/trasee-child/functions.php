@@ -102,3 +102,4 @@ function trasee_child_categorie_patterns() {
 	);
 }
 add_action( 'init', 'trasee_child_categorie_patterns' );
+

@@ -52,3 +52,4 @@ function trasee_sc_harta_traseu( $atts ) {
 	);
 }
 add_shortcode( 'harta_traseu', 'trasee_sc_harta_traseu' );
+
