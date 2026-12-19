@@ -2572,3 +2572,70 @@ main .pmpro_levels_table tr#pmpro_level-3 .pmpro_btn {
 body:has(.trasee-meniu .is-menu-open) .cmplz-manage-consent {
 	display: none !important;
 }
+
+/* Meniul pe telefon: compact, ca să încapă pe un ecran (P1). */
+@media (max-width: 899px) {
+	.trasee-meniu .is-menu-open .wp-block-navigation__responsive-dialog {
+		padding-top: 64px;
+		padding-bottom: 16px;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__responsive-container-content::before {
+		margin-bottom: 8px;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li:not(.has-child) {
+		padding-block: 2px;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li:not(.has-child)::before {
+		width: 32px;
+		height: 32px;
+		font-size: 0.72rem;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container::before {
+		margin: 16px 0 16px 15px;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li:not(.has-child) > .wp-block-navigation-item__content {
+		min-height: 0;
+		font-size: clamp(1.15rem, min(6.4vw, 4.4svh), 2rem) !important;
+		line-height: 1.2;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li:nth-child(8) {
+		margin-top: 14px;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li:nth-child(8) > a.wp-block-navigation-item__content {
+		min-height: 46px;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li.has-child:nth-child(9),
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li.has-child:nth-child(10) {
+		margin-top: 12px;
+	}
+
+	.trasee-meniu .is-menu-open li.has-child > button.wp-block-navigation-item__content {
+		min-height: 26px;
+	}
+
+	/* Linkurile din „Sfaturi” stau pe două coloane. */
+	.trasee-meniu .is-menu-open li.has-child:nth-child(9) .wp-block-navigation__submenu-container {
+		display: grid !important;
+		grid-template-columns: 1fr 1fr;
+		gap: 0 16px !important;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+		min-height: 34px;
+		font-size: 0.95rem !important;
+		line-height: 1.2;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container::after {
+		margin-top: 12px;
+		font-size: 0.8rem;
+	}
+}
