@@ -1,0 +1,68 @@
+{
+  "busteni-valea-cerbului-omu": [
+    {"nume": "Statuia „Ultima grenadă”", "tip": "monument", "lon": 25.53704, "lat": 45.41596, "m": 8},
+    {"nume": "Castelul Cantacuzino", "tip": "monument", "lon": 25.54292, "lat": 45.41395, "m": 502},
+    {"nume": "Poiana Coștilei", "tip": "poiana", "lon": 25.50217, "lat": 45.44112, "m": 5, "descriere": "Indicator spre Vârful Omu, bandă galbenă."},
+    {"nume": "Șaua Cerbului", "tip": "sa", "lon": 25.45362, "lat": 45.43761, "m": 518, "alt": 2308},
+    {"nume": "Cabana Omu", "tip": "cabana", "lon": 25.45618, "lat": 45.44543, "m": 27, "descriere": "Cabană lângă vârf: adăpost și ceva cald."},
+    {"nume": "Vârful Omu", "tip": "varf", "lon": 25.45633, "lat": 45.44561, "m": 10, "descriere": "Cel mai înalt punct al Bucegilor, 2.507 m."},
+    {"nume": "Vârful Bucura Dumbravă", "tip": "varf", "lon": 25.45438, "lat": 45.44317, "m": 312, "alt": 2503}
+  ],
+  "babele-sfinxul-crucea-caraiman": [
+    {"nume": "Telecabina Babele", "tip": "telecabina", "lon": 25.47305, "lat": 45.40457, "m": 206},
+    {"nume": "Cabana Babele", "tip": "cabana", "lon": 25.47191, "lat": 45.40641, "m": 13, "alt": 2200},
+    {"nume": "Babele", "tip": "stanca", "lon": 25.47158, "lat": 45.40658, "m": 12, "descriere": "Formațiuni de piatră modelate de vânt."},
+    {"nume": "Sfinxul", "tip": "stanca", "lon": 25.47021, "lat": 45.40829, "m": 3, "descriere": "Stânca în formă de chip uman, simbolul Bucegilor."},
+    {"nume": "Baba Mare", "tip": "varf", "lon": 25.46913, "lat": 45.4136, "m": 328, "alt": 2292},
+    {"nume": "Vârful Caraiman", "tip": "varf", "lon": 25.49215, "lat": 45.41572, "m": 13, "alt": 2384},
+    {"nume": "Crucea Eroilor", "tip": "monument", "lon": 25.49752, "lat": 45.41601, "m": 5, "descriere": "Monument cu priveliște spre Valea Prahovei."}
+  ],
+  "balea-cascada-valea-balii-balea-lac": [
+    {"nume": "Telecabina Bâlea Cascadă", "tip": "telecabina", "lon": 24.60731, "lat": 45.63647, "m": 52},
+    {"nume": "Cascada Bâlea", "tip": "cascada", "lon": 24.61227, "lat": 45.6264, "m": 165},
+    {"nume": "Priveliște spre Transfăgărășan", "tip": "priveliste", "lon": 24.61697, "lat": 45.60537, "m": 162},
+    {"nume": "Cabana Bâlea Lac", "tip": "cabana", "lon": 24.61813, "lat": 45.60407, "m": 73},
+    {"nume": "Lacul Bâlea", "tip": "lac", "lon": 24.61723, "lat": 45.60329, "m": 183}
+  ],
+  "balea-lac-saua-caprei-fereastra-zmeilor": [
+    {"nume": "Lacul Bâlea", "tip": "lac", "lon": 24.61723, "lat": 45.60329, "m": 183},
+    {"nume": "Șaua Caprei", "tip": "sa", "lon": 24.62339, "lat": 45.60147, "m": 10, "alt": 2315},
+    {"nume": "Iezerul Caprei", "tip": "varf", "lon": 24.62302, "lat": 45.59968, "m": 206, "alt": 2418},
+    {"nume": "Lacul Capra", "tip": "lac", "lon": 24.62771, "lat": 45.60049, "m": 80},
+    {"nume": "Monumentul Alpiniștilor", "tip": "monument", "lon": 24.62938, "lat": 45.59965, "m": 42},
+    {"nume": "Monumentul Speologilor", "tip": "monument", "lon": 24.63459, "lat": 45.59811, "m": 4},
+    {"nume": "Refugiul Fereastra Zmeilor", "tip": "cabana", "lon": 24.6504, "lat": 45.59698, "m": 364},
+    {"nume": "Fereastra Zmeilor", "tip": "sa", "lon": 24.65211, "lat": 45.60059, "m": 0}
+  ],
+  "pietrele-lacul-bucura": [
+    {"nume": "Cabana Pietrele", "tip": "cabana", "lon": 22.87772, "lat": 45.40563, "m": 10, "alt": 1480},
+    {"nume": "Cabana Gențiana", "tip": "cabana", "lon": 22.88046, "lat": 45.39275, "m": 3},
+    {"nume": "Cascada Pietrele", "tip": "cascada", "lon": 22.8808, "lat": 45.38884, "m": 13},
+    {"nume": "Bordul Tomii", "tip": "stanca", "lon": 22.87646, "lat": 45.38108, "m": 6, "alt": 1888},
+    {"nume": "Lacul Pietrele", "tip": "lac", "lon": 22.87241, "lat": 45.37503, "m": 54},
+    {"nume": "Curmătura Bucurei", "tip": "sa", "lon": 22.87366, "lat": 45.36696, "m": 16, "alt": 2206},
+    {"nume": "Lacul Bucura", "tip": "lac", "lon": 22.87494, "lat": 45.36044, "m": 227}
+  ],
+  "poiana-pelegii-lacul-bucura": [
+    {"nume": "Lacul Lia", "tip": "lac", "lon": 22.87727, "lat": 45.35251, "m": 254},
+    {"nume": "Lacul Bucura", "tip": "lac", "lon": 22.87494, "lat": 45.36044, "m": 288},
+    {"nume": "Lacul Ana", "tip": "lac", "lon": 22.869, "lat": 45.35651, "m": 616}
+  ],
+  "durau-cabana-fantanele-varful-toaca": [
+    {"nume": "Mănăstirea Durău", "tip": "monument", "lon": 25.92191, "lat": 46.99757, "m": 512},
+    {"nume": "Cabana Fântânele", "tip": "cabana", "lon": 25.94752, "lat": 46.99898, "m": 9},
+    {"nume": "Curmătura Piatra Lată", "tip": "sa", "lon": 25.95849, "lat": 46.986, "m": 4},
+    {"nume": "Cușma Dorobanțului", "tip": "stanca", "lon": 25.95897, "lat": 46.98586, "m": 40},
+    {"nume": "Panaghia", "tip": "stanca", "lon": 25.95144, "lat": 46.97914, "m": 36},
+    {"nume": "Stația Meteo Toaca", "tip": "priveliste", "lon": 25.94835, "lat": 46.97532, "m": 176},
+    {"nume": "Vârful Toaca", "tip": "varf", "lon": 25.9499, "lat": 46.97752, "m": 0, "alt": 1904}
+  ],
+  "zarnesti-fantana-lui-botorog-cabana-curmatura": [
+    {"nume": "Fântâna lui Botorog", "tip": "izvor", "lon": 25.29207, "lat": 45.53582, "m": 11},
+    {"nume": "Izvorul Viu", "tip": "izvor", "lon": 25.28066, "lat": 45.53579, "m": 11},
+    {"nume": "Șaua Zănoaga", "tip": "sa", "lon": 25.27838, "lat": 45.53686, "m": 10, "alt": 1287},
+    {"nume": "Poiana Oilor", "tip": "priveliste", "lon": 25.27493, "lat": 45.54047, "m": 39},
+    {"nume": "Piatra Mică", "tip": "varf", "lon": 25.26523, "lat": 45.55093, "m": 596, "alt": 1816},
+    {"nume": "Cabana Curmătura", "tip": "cabana", "lon": 25.25525, "lat": 45.54995, "m": 4, "alt": 1470}
+  ]
+}
