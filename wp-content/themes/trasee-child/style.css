@@ -2901,3 +2901,27 @@ main .trasee-card ul.trasee-echipa-sarcini li::before {
 	border-radius: 50%;
 	background: var(--trasee-nisip, #D2A567);
 }
+
+/* Despre noi: cardurile echipei, câte trei pe rând, ca listele de sarcini să aibă loc. */
+main .wp-block-group:has(> .trasee-card .trasee-echipa-sarcini) {
+	display: grid !important;
+	grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)) !important;
+	gap: 20px !important;
+}
+
+main .trasee-card:has(.trasee-echipa-sarcini) > p:not(.trasee-eticheta) {
+	font-size: 1rem !important;
+	line-height: 1.5;
+}
+
+/* Eticheta masivului se citește și pe cer deschis. */
+.trasee-card-etichete .trasee-card-masiv {
+	background: rgb(12 21 28 / 0.62);
+}
+
+@media (max-width: 700px) {
+	main .trasee-catalog .trasee-filtre select {
+		padding: 0 0.6rem;
+		font-size: 0.88rem;
+	}
+}
