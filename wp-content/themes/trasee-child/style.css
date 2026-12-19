@@ -701,8 +701,6 @@ main .fluentform .ff-el-form-control {
 	font-family: inherit;
 }
 
-/* ---------- Meniul pe tot ecranul ---------- */
-
 :root {
 	--trasee-antet: 76px;
 	--p-creasta: var(--trasee-creasta) 50% 30% / cover, var(--trasee-cer) 50% 20% / cover;
@@ -937,8 +935,6 @@ body {
 	}
 }
 
-/* ---------- Deschiderea paginilor ---------- */
-
 .pagina-jurnal,
 .single-post {
 	--poza: var(--p-cerb);
@@ -1003,7 +999,6 @@ body:is(.pagina-termeni, .pagina-confidentialitate, .pagina-login, .pagina-membe
 	--trasee-inalt: clamp(300px, 46svh, 460px);
 }
 
-/* Fotografia din pagina devine fundalul titlului. */
 main > .wp-block-group:has(> .entry-content > .wp-block-image:nth-child(-n+3)) > h1.wp-block-post-title {
 	background: linear-gradient(rgb(12 21 28 / 0.72), transparent 26%, transparent 42%, rgb(12 21 28 / 0.82));
 	pointer-events: none;
@@ -1081,8 +1076,6 @@ main > .wp-block-group > h1 + .entry-content > .wp-block-image:first-child + *,
 main > .wp-block-group > h1 + .wp-block-group {
 	margin-block-start: clamp(44px, 6vw, 88px) !important;
 }
-
-/* ---------- Text pe toata latimea ---------- */
 
 main > .wp-block-group > .entry-content > p:first-of-type,
 .single-traseu main > .entry-content > p:first-of-type {
@@ -1271,8 +1264,6 @@ main .trasee-descarcare-gpx h2 {
 	font-size: clamp(2.2rem, 4.6vw, 4rem);
 }
 
-/* ---------- Carduri cu fotografie ---------- */
-
 main .trasee-catalog .trasee-grila {
 	grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
 	gap: 20px;
@@ -1430,8 +1421,6 @@ main .trasee-catalog .trasee-card-link,
 	font-size: 1rem !important;
 }
 
-/* ---------- Abonamente ---------- */
-
 .pagina-abonament main .entry-content > h2 {
 	font-size: clamp(2.1rem, 4.6vw, 4rem);
 	letter-spacing: -0.03em;
@@ -1489,8 +1478,6 @@ main .trasee-catalog .trasee-card-link,
 	padding: 1.1rem 0;
 	font-size: 1.2rem;
 }
-
-/* ---------- Ture, jurnal, planificator, harta, contact ---------- */
 
 body:is(.pagina-ture-ghidate, .pagina-jurnal, .pagina-planificator, .pagina-harta, .pagina-abonament) main > .wp-block-group > .entry-content > p:first-of-type + * {
 	margin-block-start: clamp(32px, 4vw, 56px);
