@@ -40,6 +40,24 @@ function trasee_child_erou() {
 }
 add_action( 'wp_enqueue_scripts', 'trasee_child_erou' );
 
+/**
+ * Paginile interioare: benzi pe toată lățimea și imagini cu forme (assets/js/sectiuni.js).
+ * Schimbă doar afișarea, nu și conținutul paginilor.
+ */
+function trasee_child_sectiuni() {
+	if ( is_front_page() || ! is_singular() ) {
+		return;
+	}
+	wp_enqueue_script(
+		'trasee-sectiuni',
+		get_theme_file_uri( 'assets/js/sectiuni.js' ),
+		array(),
+		(string) filemtime( get_stylesheet_directory() . '/assets/js/sectiuni.js' ),
+		true
+	);
+}
+add_action( 'wp_enqueue_scripts', 'trasee_child_sectiuni' );
+
 function trasee_child_preincarca_font() {
 	printf(
 		'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",

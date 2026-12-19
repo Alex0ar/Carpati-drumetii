@@ -864,3 +864,224 @@ main .fluentform .ff-el-form-control {
 		animation: none;
 	}
 }
+
+/* ---------- Paginile interioare: benzi și imagini cu forme (P1, assets/js/sectiuni.js) ---------- */
+
+/* Banda de titlu: mai înaltă și cu titlul mai mare, ca deschiderea primei pagini. */
+main > .wp-block-group:not(.trasee-cap) > h1.wp-block-post-title {
+	min-height: clamp(300px, 50vh, 520px);
+	padding-bottom: clamp(36px, 5vw, 72px);
+	font-size: clamp(2.6rem, 6.4vw, 5.75rem);
+	line-height: 1;
+}
+
+.trasee-cu-benzi main > .wp-block-group > h1.wp-block-post-title + .entry-content {
+	margin-block-start: 0 !important;
+}
+
+body.trasee-cu-benzi main {
+	padding-bottom: 0 !important;
+}
+
+.entry-content {
+	counter-reset: banda;
+}
+
+.entry-content > .trasee-banda {
+	box-sizing: border-box;
+	margin-block: 0 !important;
+}
+
+.trasee-banda-in {
+	box-sizing: border-box;
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	gap: 32px clamp(40px, 6vw, 96px);
+	align-items: start;
+	max-width: var(--wp--style--global--wide-size, 1200px);
+	margin: 0 auto;
+	padding: clamp(64px, 9vw, 128px) var(--wp--style--root--padding-left, 24px);
+}
+
+.trasee-banda-in > *,
+.trasee-banda-cap > *,
+.trasee-banda-text > * {
+	max-width: none !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+}
+
+.trasee-banda-cap > :first-child,
+.trasee-banda-text > :first-child {
+	margin-top: 0 !important;
+}
+
+.trasee-banda-text > * + * {
+	margin-top: 1.1em !important;
+}
+
+.trasee-banda-text {
+	font-size: 1.08rem;
+	line-height: 1.7;
+}
+
+/* Titlul stă lângă text cât timp derulezi secțiunea. */
+.trasee-banda-cap {
+	position: sticky;
+	top: calc(var(--trasee-antet, 72px) + 32px);
+	display: flex;
+	flex-direction: column;
+	gap: 40px;
+}
+
+.trasee-banda h2 {
+	margin: 0;
+	font-size: clamp(2rem, 3.6vw, 3.25rem);
+	line-height: 1.05;
+	counter-increment: banda;
+}
+
+/* Numărul mic, roșu, de deasupra titlului: 01, 02, 03… */
+.trasee-banda h2::before {
+	content: counter(banda, decimal-leading-zero);
+	display: block;
+	margin-bottom: 1.1rem;
+	color: var(--trasee-rosu);
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.24em;
+}
+
+.trasee-banda--gri {
+	background: var(--wp--preset--color--accent-5);
+}
+
+.trasee-banda--inchisa {
+	background: var(--wp--preset--color--contrast);
+	color: #FFFFFF;
+}
+
+.trasee-banda--inchisa h2 {
+	color: #FFFFFF;
+}
+
+.trasee-banda--inchisa h2::before,
+.trasee-banda--inchisa a:not(.wp-element-button) {
+	color: var(--trasee-nisip);
+}
+
+.trasee-banda--inchisa .has-background {
+	color: var(--wp--preset--color--contrast);
+}
+
+/* Secțiunile cu carduri, coloane sau întrebări: titlul deasupra, conținutul pe toată lățimea. */
+.trasee-banda--lata .trasee-banda-in {
+	grid-template-columns: minmax(0, 1fr);
+	max-width: 1100px;
+}
+
+/* Începutul paginii: text mare, cu imaginea alături. */
+.trasee-banda--intro .trasee-banda-in {
+	grid-template-columns: minmax(0, 1fr);
+	max-width: 900px;
+	padding-bottom: clamp(40px, 6vw, 80px);
+}
+
+.trasee-banda--intro p {
+	font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+	font-weight: 500;
+	line-height: 1.5;
+}
+
+.trasee-banda--intro.trasee-banda--cu-imagine .trasee-banda-in {
+	grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+	align-items: center;
+	max-width: var(--wp--style--global--wide-size, 1200px);
+}
+
+.trasee-banda--cu-imagine .trasee-banda-in > :not(figure) {
+	grid-column: 1;
+}
+
+.trasee-banda--cu-imagine .trasee-banda-in > figure {
+	grid-column: 2;
+	grid-row: 1 / span 8;
+}
+
+/* Imaginile cu forme. Umbra colorată urmează forma imaginii. */
+.trasee-forma img {
+	display: block;
+	width: 100%;
+	object-fit: cover;
+}
+
+.trasee-forma--arcada img {
+	border-radius: 999px 999px var(--trasee-raza) var(--trasee-raza) !important;
+}
+
+.trasee-forma--frunza img {
+	border-radius: 38% var(--trasee-raza) 38% var(--trasee-raza) !important;
+}
+
+.trasee-forma--organica img {
+	border-radius: 42% 58% 63% 37% / 45% 38% 62% 55% !important;
+}
+
+.trasee-forma--ovala img {
+	border-radius: 50% !important;
+}
+
+.trasee-forma--umbra {
+	box-sizing: border-box;
+	padding: 0 20px 20px 0;
+}
+
+.trasee-forma--umbra img {
+	box-shadow: 20px 20px 0 var(--trasee-umbra, var(--trasee-nisip));
+}
+
+.trasee-umbra--0 {
+	--trasee-umbra: var(--trasee-nisip);
+}
+
+.trasee-umbra--1 {
+	--trasee-umbra: #9DBBCB;
+}
+
+.trasee-umbra--2 {
+	--trasee-umbra: var(--trasee-rosu);
+}
+
+.trasee-forma figcaption {
+	margin-top: 1.2em;
+}
+
+/* Catalogul de trasee: imaginea cardului în formă de arcadă. */
+.trasee-catalog .trasee-card-imagine img,
+.trasee-catalog .trasee-card:not(:has(.trasee-card-imagine))::before {
+	border-radius: 999px 999px 0 0;
+}
+
+@media (max-width: 900px) {
+	.trasee-banda-in,
+	.trasee-banda--intro.trasee-banda--cu-imagine .trasee-banda-in {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.trasee-banda-cap {
+		position: static;
+	}
+
+	.trasee-banda--cu-imagine .trasee-banda-in > figure {
+		grid-column: auto;
+		grid-row: auto;
+	}
+
+	.trasee-forma--umbra {
+		padding: 0 12px 12px 0;
+	}
+
+	.trasee-forma--umbra img {
+		box-shadow: 12px 12px 0 var(--trasee-umbra, var(--trasee-nisip));
+	}
+}
