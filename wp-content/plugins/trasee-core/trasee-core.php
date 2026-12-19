@@ -37,10 +37,3 @@ require_once TRASEE_CORE_DIR . 'includes/shortcode-fisa-traseu.php';        // P
 require_once TRASEE_CORE_DIR . 'includes/shortcode-descarcare-gpx.php';     // P2.
 require_once TRASEE_CORE_DIR . 'includes/shortcode-planificator-tura.php';  // P5.
 
-// TEMPORAR (P1): arată administratorilor mesajul unei erori fatale, ca HTML comment. Se șterge după depanare.
-register_shutdown_function( function () {
-	$e = error_get_last();
-	if ( $e && in_array( $e['type'], array( E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR ), true ) && function_exists( 'current_user_can' ) && current_user_can( 'manage_options' ) ) {
-		echo "\n<!-- TRASEE-DEBUG " . esc_html( $e['message'] . ' @ ' . $e['file'] . ':' . $e['line'] ) . " -->\n";
-	}
-} );
