@@ -1,0 +1,392 @@
+.trasee-3d {
+	--nisip: #D2A567;
+	--rosu: #F0433A;
+	--noapte: var(--wp--preset--color--contrast, #0C151C);
+	--margine: clamp(20px, 4.4vw, 72px);
+	position: relative;
+	z-index: 0;
+	height: 100svh;
+	min-height: 680px;
+	overflow: hidden;
+	background: var(--noapte);
+	color: #FFFFFF;
+	line-height: 1.5;
+}
+
+.trasee-3d-harta {
+	position: absolute;
+	inset: 0;
+	font: inherit;
+}
+
+.trasee-3d::before,
+.trasee-3d::after {
+	content: "";
+	position: absolute;
+	z-index: 1;
+	pointer-events: none;
+}
+
+.trasee-3d::before {
+	inset: 0;
+	background: linear-gradient(var(--noapte), transparent 9%, transparent 88%, rgb(12 21 28 / 0.8));
+}
+
+.trasee-3d::after {
+	inset: 0 auto 0 0;
+	width: min(46rem, 62%);
+	background: linear-gradient(90deg, rgb(12 21 28 / 0.86) 22%, transparent);
+}
+
+.trasee-3d-alegere {
+	position: absolute;
+	z-index: 2;
+	left: var(--margine);
+	top: 50%;
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+
+.trasee-3d-alegere h2 {
+	margin: 0 0 clamp(14px, 2.6vh, 28px);
+	font-size: clamp(2.1rem, 4vw, 3.6rem);
+	line-height: 1.04;
+}
+
+.trasee-3d-alegere ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.trasee-3d-alegere li {
+	position: relative;
+}
+
+.trasee-3d-alegere li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 50%;
+	width: 12px;
+	height: 12px;
+	margin-top: -6px;
+	border-radius: 50%;
+	background: var(--rosu);
+	transform: scale(0);
+	transition: transform 0.35s;
+}
+
+.trasee-3d-alegere li:has([aria-current])::before {
+	transform: none;
+}
+
+.trasee-3d-alegere a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 48px;
+	padding: 4px 0;
+	color: #C3CED5;
+	font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+	font-weight: 550;
+	letter-spacing: -0.01em;
+	line-height: 1.25;
+	text-decoration: none;
+	pointer-events: auto;
+	transition: color 0.25s, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.trasee-3d-alegere a:hover {
+	color: #FFFFFF;
+}
+
+.trasee-3d-alegere a[aria-current] {
+	color: #FFFFFF;
+	font-weight: 750;
+	transform: translateX(26px);
+}
+
+.trasee-3d a:focus-visible,
+.trasee-3d-profil:focus-within {
+	outline: 3px solid var(--nisip);
+	outline-offset: 4px;
+	border-radius: 6px;
+}
+
+.trasee-3d-fisa {
+	position: absolute;
+	z-index: 2;
+	right: var(--margine);
+	bottom: clamp(24px, 4.5vh, 48px);
+	box-sizing: border-box;
+	width: min(27rem, calc(100% - var(--margine) * 2));
+	padding: 22px 24px 24px;
+	border-radius: 22px;
+	background: rgb(12 21 28 / 0.88);
+}
+
+.trasee-3d-fisa[hidden] {
+	display: none;
+}
+
+.trasee-3d-fisa dl {
+	display: flex;
+	justify-content: space-between;
+	gap: 14px;
+	margin: 0;
+}
+
+.trasee-3d-fisa dl div {
+	display: flex;
+	flex-direction: column-reverse;
+}
+
+.trasee-3d-fisa dt {
+	color: #A9B7C0;
+	font-size: 0.95rem;
+	font-weight: 450;
+}
+
+.trasee-3d-fisa dd {
+	margin: 0;
+	font-size: 1.65rem;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.15;
+	white-space: nowrap;
+}
+
+.trasee-3d-profil {
+	position: relative;
+	height: 92px;
+	margin: 16px 0 4px;
+}
+
+.trasee-3d-profil svg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	pointer-events: none;
+}
+
+.trasee-3d-profil .arie {
+	fill: var(--nisip);
+	fill-opacity: 0.28;
+}
+
+.trasee-3d-profil .linie,
+.trasee-3d-profil .parcurs {
+	fill: none;
+	stroke: var(--nisip);
+	stroke-width: 2.5;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+
+.trasee-3d-profil .parcurs {
+	stroke: var(--rosu);
+	stroke-width: 4;
+}
+
+.trasee-3d-profil circle {
+	fill: #FFFFFF;
+	stroke: var(--rosu);
+	stroke-width: 4;
+}
+
+.trasee-3d-profil input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: ew-resize;
+	touch-action: pan-y;
+}
+
+.trasee-3d-aici {
+	min-height: 1.5em;
+	margin: 0 0 16px;
+	color: #C3CED5;
+	font-size: 0.98rem;
+}
+
+.trasee-3d .trasee-3d-fisa .wp-element-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 56px;
+	padding-block: 0;
+	background: #FFFFFF;
+	color: var(--noapte);
+}
+
+.trasee-3d .trasee-3d-fisa .wp-element-button:hover {
+	background: var(--nisip);
+}
+
+.trasee-3d-loc {
+	color: #FFFFFF;
+	font-size: 0.98rem;
+	font-weight: 700;
+	line-height: 1.2;
+	text-align: center;
+	text-shadow: 0 1px 3px #0C151C, 0 0 14px #0C151C;
+	white-space: nowrap;
+	pointer-events: none;
+}
+
+.trasee-3d-loc::after {
+	content: "";
+	display: block;
+	width: 2px;
+	height: 26px;
+	margin: 5px auto 0;
+	background: #FFFFFF;
+}
+
+.trasee-3d-om {
+	box-sizing: border-box;
+	width: 22px;
+	height: 22px;
+	border: 6px solid var(--rosu);
+	border-radius: 50%;
+	background: #FFFFFF;
+	box-shadow: 0 2px 12px rgb(0 0 0 / 0.6);
+	pointer-events: none;
+}
+
+.trasee-3d-mesaj {
+	position: absolute;
+	z-index: 1;
+	right: var(--margine);
+	top: 40%;
+	max-width: 24rem;
+	margin: 0;
+	color: #C3CED5;
+}
+
+.trasee-3d .maplibregl-ctrl-top-right {
+	top: 84px;
+	right: calc(var(--margine) - 10px);
+}
+
+.trasee-3d .maplibregl-ctrl-group {
+	border-radius: 14px;
+	overflow: hidden;
+}
+
+.trasee-3d .maplibregl-ctrl-group button {
+	width: 44px;
+	height: 44px;
+}
+
+.trasee-3d .maplibregl-ctrl-attrib {
+	color: #0C151C;
+	font-size: 0.75rem;
+}
+
+.trasee-3d .maplibregl-cooperative-gesture-screen {
+	background: rgb(12 21 28 / 0.6);
+	font: 650 1.2rem / 1.4 var(--wp--preset--font-family--mona-sans, sans-serif);
+}
+
+@media (max-width: 900px) {
+	.trasee-3d {
+		height: max(100svh, 700px);
+	}
+
+	.trasee-3d::after {
+		display: none;
+	}
+
+	.trasee-3d::before {
+		background: linear-gradient(var(--noapte) 12%, transparent 34%);
+	}
+
+	.trasee-3d-alegere {
+		left: 0;
+		right: 0;
+		top: 0;
+		padding-top: calc(var(--trasee-antet, 64px) + 16px);
+		transform: none;
+	}
+
+	.trasee-3d-alegere h2 {
+		margin-bottom: 14px;
+		padding: 0 var(--margine);
+	}
+
+	.trasee-3d-alegere ul {
+		display: flex;
+		gap: 8px;
+		overflow-x: auto;
+		padding: 4px var(--margine) 10px;
+		scrollbar-width: none;
+		pointer-events: auto;
+	}
+
+	.trasee-3d-alegere ul::-webkit-scrollbar {
+		display: none;
+	}
+
+	.trasee-3d-alegere li::before {
+		display: none;
+	}
+
+	.trasee-3d-alegere a,
+	.trasee-3d-alegere a[aria-current] {
+		padding: 0 18px;
+		border-radius: 99px;
+		background: rgb(12 21 28 / 0.85);
+		font-size: 1rem;
+		font-weight: 600;
+		white-space: nowrap;
+		transform: none;
+	}
+
+	.trasee-3d-alegere a[aria-current] {
+		background: #FFFFFF;
+		color: var(--noapte);
+	}
+
+	.trasee-3d-fisa {
+		left: 12px;
+		right: 12px;
+		bottom: 12px;
+		width: auto;
+		padding: 18px;
+	}
+
+	.trasee-3d-fisa dd {
+		font-size: 1.4rem;
+	}
+
+	.trasee-3d-profil {
+		height: 64px;
+		margin-top: 12px;
+	}
+
+	.trasee-3d-aici {
+		margin-bottom: 12px;
+	}
+
+	.trasee-3d .maplibregl-ctrl-top-right {
+		display: none;
+	}
+
+	.trasee-3d .maplibregl-ctrl-bottom-right {
+		bottom: 276px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.trasee-3d * {
+		transition: none;
+	}
+}

@@ -31,6 +31,8 @@ function trasee_core_inregistreaza_resurse() {
 
 	wp_register_style( 'trasee-harta', TRASEE_CORE_URL . 'assets/css/harta.css', array( 'leaflet' ), (string) filemtime( TRASEE_CORE_DIR . 'assets/css/harta.css' ) );
 	wp_register_script( 'trasee-harta', TRASEE_CORE_URL . 'assets/js/harta.js', array( 'leaflet' ), (string) filemtime( TRASEE_CORE_DIR . 'assets/js/harta.js' ), true );
+	wp_register_style( 'trasee-harta-3d', TRASEE_CORE_URL . 'assets/css/harta-3d.css', array(), (string) filemtime( TRASEE_CORE_DIR . 'assets/css/harta-3d.css' ) );
+	wp_register_script( 'trasee-harta-3d', TRASEE_CORE_URL . 'assets/js/harta-3d.js', array(), (string) filemtime( TRASEE_CORE_DIR . 'assets/js/harta-3d.js' ), true );
 	wp_register_script( 'trasee-catalog', TRASEE_CORE_URL . 'assets/js/catalog.js', array(), $v, true );
 	wp_register_script( 'trasee-planificator', TRASEE_CORE_URL . 'assets/js/planificator.js', array(), $v, true );
 

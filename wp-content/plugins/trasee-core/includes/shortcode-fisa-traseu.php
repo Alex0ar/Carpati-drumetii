@@ -84,8 +84,8 @@ function trasee_sc_fisa_traseu() {
 			continue;
 		}
 
-		$html .= '<dt>' . esc_html( $eticheta ) . '</dt>';
-		$html .= '<dd>' . esc_html( $valoare ) . '</dd>';
+		$html .= '<div><dt>' . esc_html( $eticheta ) . '</dt>';
+		$html .= '<dd>' . esc_html( $valoare ) . '</dd></div>';
 	}
 
 	if ( $html === '' ) {

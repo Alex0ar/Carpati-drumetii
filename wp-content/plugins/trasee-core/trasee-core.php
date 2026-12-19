@@ -31,6 +31,7 @@ require_once TRASEE_CORE_DIR . 'includes/expirare-abonamente.php';
 // Shortcode-uri, câte unul pe fișier.
 require_once TRASEE_CORE_DIR . 'includes/shortcode-harta-traseu.php';       // P3.
 require_once TRASEE_CORE_DIR . 'includes/shortcode-harta-toate.php';        // P3.
+require_once TRASEE_CORE_DIR . 'includes/shortcode-harta-3d.php';
 require_once TRASEE_CORE_DIR . 'includes/shortcode-catalog-trasee.php';     // P4.
 require_once TRASEE_CORE_DIR . 'includes/shortcode-fisa-traseu.php';        // P4.
 require_once TRASEE_CORE_DIR . 'includes/shortcode-descarcare-gpx.php';     // P2.

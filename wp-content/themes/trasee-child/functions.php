@@ -26,6 +26,28 @@ function trasee_child_stiluri() {
 }
 add_action( 'wp_enqueue_scripts', 'trasee_child_stiluri' );
 
+function trasee_child_erou() {
+	if ( ! is_front_page() ) {
+		return;
+	}
+	wp_enqueue_script(
+		'trasee-erou',
+		get_theme_file_uri( 'assets/js/erou.js' ),
+		array(),
+		(string) filemtime( get_stylesheet_directory() . '/assets/js/erou.js' ),
+		true
+	);
+}
+add_action( 'wp_enqueue_scripts', 'trasee_child_erou' );
+
+function trasee_child_preincarca_font() {
+	printf(
+		'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+		esc_url( get_theme_file_uri( 'assets/fonts/mona-sans-latin-wght-normal.woff2' ) )
+	);
+}
+add_action( 'wp_head', 'trasee_child_preincarca_font', 1 );
+
 /**
  * Categoria „Trasee” pentru patterns-urile echipei.
  * Fișierele din patterns/ se înregistrează automat.
