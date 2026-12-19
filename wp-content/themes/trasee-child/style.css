@@ -994,7 +994,7 @@ body.trasee-cu-benzi main {
 }
 
 .trasee-banda--intro.trasee-banda--cu-imagine .trasee-banda-in {
-	grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+	grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
 	align-items: center;
 	max-width: var(--wp--style--global--wide-size, 1200px);
 }
@@ -1056,6 +1056,11 @@ body.trasee-cu-benzi main {
 	margin-top: 1.2em;
 }
 
+/* Cardurile cu imagine (Cabane): imaginea în formă de arcadă. */
+main .trasee-card figure.wp-block-image img {
+	border-radius: 999px 999px var(--trasee-raza-mica) var(--trasee-raza-mica) !important;
+}
+
 /* Catalogul de trasee: imaginea cardului în formă de arcadă. */
 .trasee-catalog .trasee-card-imagine img,
 .trasee-catalog .trasee-card:not(:has(.trasee-card-imagine))::before {
@@ -1086,4 +1091,3 @@ body.trasee-cu-benzi main {
 	}
 }
 
-/* Sfârșitul fișierului. */
