@@ -2105,3 +2105,10 @@ dl.trasee-fisa.trasee-fisa dd {
 	transition: background-color 0.25s, box-shadow 0.25s;
 }
 
+
+/* Pe pagina traseului, fișa e o bandă închisă pe toată lățimea: cutiile stau aliniate cu conținutul. */
+.single-traseu main > dl.trasee-fisa.trasee-fisa {
+	box-sizing: border-box;
+	margin-block: 0 !important;
+	padding: clamp(28px, 4vw, 52px) var(--trasee-lateral, 24px) !important;
+}
