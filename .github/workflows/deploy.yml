@@ -32,3 +32,9 @@ jobs:
           server-dir: /htdocs/wp-content/
           # InfinityFree răspunde lent; la 30 s (implicit) unele fișiere ajungeau goale pe server.
           timeout: 120000
+          # InfinityFree a blocat fișierul de mai jos pe server (403, FTP 553); nu e folosit de temă.
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            themes/trasee-child/assets/images/p1-acasa-creasta-ascutit.webp
