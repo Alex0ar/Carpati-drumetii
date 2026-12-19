@@ -2112,3 +2112,358 @@ dl.trasee-fisa.trasee-fisa dd {
 	margin-block: 0 !important;
 	padding: clamp(28px, 4vw, 52px) var(--trasee-lateral, 24px) !important;
 }
+
+/* ---------- Cardurile cu imagine: toate imaginile la aceeași mărime (P1) ---------- */
+
+main .trasee-card figure.wp-block-image {
+	margin: 0;
+}
+
+main .trasee-card figure.wp-block-image img {
+	width: 100% !important;
+	height: auto !important;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+}
+
+/* ---------- Jurnal: articolul cel mai nou mare, celelalte pe carduri (P1) ---------- */
+
+.pagina-jurnal main .entry-content > .wp-block-latest-posts {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(32px, 4vw, 56px) clamp(24px, 3vw, 40px);
+	max-width: var(--wp--style--global--wide-size, 1200px) !important;
+	padding: 0;
+}
+
+.pagina-jurnal main .wp-block-latest-posts > li {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 0;
+	border: 0;
+}
+
+.pagina-jurnal main .wp-block-latest-posts > li:first-child {
+	grid-column: 1 / -1;
+	display: grid;
+	grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+	grid-template-rows: auto auto 1fr;
+	column-gap: clamp(24px, 4vw, 56px);
+	align-items: start;
+}
+
+.pagina-jurnal main .wp-block-latest-posts > li:first-child > .wp-block-latest-posts__featured-image {
+	grid-row: 1 / span 4;
+}
+
+.pagina-jurnal main .wp-block-latest-posts__featured-image {
+	margin: 0 0 8px;
+}
+
+.pagina-jurnal main .wp-block-latest-posts__featured-image img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: 999px 999px var(--trasee-raza) var(--trasee-raza);
+}
+
+.pagina-jurnal main .wp-block-latest-posts > li:first-child .wp-block-latest-posts__featured-image img {
+	aspect-ratio: 5 / 4;
+	border-radius: var(--trasee-raza) 220px var(--trasee-raza) 220px;
+}
+
+.pagina-jurnal main .wp-block-latest-posts > li:first-child .wp-block-latest-posts__post-title {
+	font-size: clamp(1.7rem, 3vw, 2.6rem);
+}
+
+/* Eticheta „Premium” pe articolele pentru abonați (o pune assets/js/sectiuni.js din „Premium:” din titlu). */
+.trasee-eticheta-premium {
+	content: "Premium";
+	display: inline-block;
+	margin-right: 10px;
+	padding: 4px 12px;
+	border-radius: 99px;
+	background: var(--trasee-nisip);
+	color: #0C151C;
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	vertical-align: middle;
+}
+
+h1 .trasee-eticheta-premium {
+	margin-right: 14px;
+	font-size: 1rem;
+}
+
+@media (max-width: 781px) {
+	.pagina-jurnal main .entry-content > .wp-block-latest-posts,
+	.pagina-jurnal main .wp-block-latest-posts > li:first-child {
+		display: flex;
+		flex-direction: column;
+	}
+}
+
+/* ---------- Articolul: imaginea și „Citește și” (P1, templates/single.html) ---------- */
+
+.trasee-articol-poza img {
+	border-radius: var(--trasee-raza);
+}
+
+.trasee-citeste .wp-block-post-template {
+	gap: clamp(24px, 3vw, 40px);
+}
+
+.trasee-citeste .wp-block-post-featured-image img {
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: 999px 999px var(--trasee-raza) var(--trasee-raza);
+}
+
+.trasee-citeste .wp-block-post-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.trasee-citeste .wp-block-post-title a:hover {
+	color: var(--wp--preset--color--accent-2);
+}
+
+/* ---------- Pași numerotați, pe carduri (liste ordonate din pagini) ---------- */
+
+main .entry-content ol.wp-block-list,
+main ol.trasee-pasi {
+	display: grid;
+	gap: 12px;
+	padding: 0 !important;
+	list-style: none;
+	counter-reset: pas;
+}
+
+main .entry-content ol.wp-block-list > li,
+main ol.trasee-pasi > li {
+	position: relative;
+	min-height: 40px;
+	margin: 0 !important;
+	padding: 18px 20px 18px 74px;
+	border-radius: 16px;
+	background: color-mix(in srgb, currentColor 6%, transparent);
+	counter-increment: pas;
+}
+
+main .entry-content ol.wp-block-list > li::before,
+main ol.trasee-pasi > li::before {
+	content: counter(pas);
+	position: absolute;
+	left: 18px;
+	top: 14px;
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background: var(--wp--preset--color--accent-2);
+	color: #FFFFFF;
+	font-weight: 800;
+}
+
+/* ---------- Siguranță: apel la 112 și Salvamont ---------- */
+
+.trasee-urgenta {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+	gap: 14px;
+	margin-block: 1.5rem 2rem !important;
+}
+
+.trasee-urgenta a {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 22px 26px;
+	border-radius: 22px;
+	background: var(--wp--preset--color--accent-2);
+	color: #FFFFFF !important;
+	text-decoration: none !important;
+	transition: transform 0.2s;
+}
+
+.trasee-urgenta a + a {
+	background: var(--wp--preset--color--contrast);
+}
+
+.trasee-urgenta a:hover {
+	transform: translateY(-2px);
+}
+
+.trasee-urgenta span {
+	opacity: 0.85;
+	font-size: 0.95rem;
+	font-weight: 500;
+}
+
+.trasee-urgenta strong {
+	font-size: clamp(2rem, 4vw, 2.8rem);
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	line-height: 1.1;
+}
+
+/* ---------- Echipament: lista de rucsac pe sezoane, cu bife ---------- */
+
+.trasee-rucsac {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+	gap: 16px;
+	margin-block: 1.5rem 2rem !important;
+}
+
+.trasee-rucsac > div {
+	padding: 22px 24px;
+	border-radius: 22px;
+	background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+.trasee-rucsac h3 {
+	margin: 0 0 12px;
+	font-size: 1.25rem;
+}
+
+.trasee-rucsac ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.trasee-rucsac label {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	min-height: 40px;
+	padding: 6px 0;
+	cursor: pointer;
+}
+
+.trasee-rucsac input {
+	flex: none;
+	width: 20px;
+	height: 20px;
+	margin: 2px 0 0;
+	accent-color: var(--wp--preset--color--accent-2);
+}
+
+.trasee-rucsac input:checked + span {
+	opacity: 0.55;
+	text-decoration: line-through;
+}
+
+.trasee-rucsac-numar {
+	grid-column: 1 / -1;
+	margin: 0;
+	font-weight: 600;
+}
+
+/* ---------- Marcaje: simbolurile mari, pe carduri ca indicatoarele ---------- */
+
+.pagina-marcaje main .entry-content p:has(> span > svg) {
+	display: grid !important;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 12px !important;
+	max-width: 560px;
+}
+
+.pagina-marcaje main .entry-content p:has(> span > svg) > span {
+	flex-direction: column;
+	justify-content: center;
+	gap: 12px !important;
+	padding: 22px 10px 16px;
+	border: 3px solid var(--wp--preset--color--contrast);
+	border-radius: 14px;
+	background: #FFFFFF;
+	color: var(--wp--preset--color--contrast);
+	font-weight: 700;
+	text-align: center;
+	box-shadow: 0 6px 0 var(--wp--preset--color--contrast);
+}
+
+.pagina-marcaje main .entry-content p:has(> span > svg) svg {
+	width: clamp(64px, 12vw, 96px);
+	height: clamp(64px, 12vw, 96px);
+}
+
+/* ---------- Pagina Abonamente (din plugin): nivelurile pe carduri ---------- */
+
+main .pmpro_levels_table thead {
+	display: none;
+}
+
+main .pmpro_level_group,
+main .pmpro_level_group > .pmpro_card_content {
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+
+main .pmpro_levels_table,
+main .pmpro_levels_table tbody {
+	display: block;
+	width: 100%;
+	border: 0;
+}
+
+main .pmpro_levels_table tbody {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+	gap: 16px;
+}
+
+main .pmpro_levels_table tr {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 26px 24px;
+	border-radius: 22px;
+	background: var(--wp--preset--color--accent-5);
+}
+
+main .pmpro_levels_table tr#pmpro_level-3 {
+	background: var(--wp--preset--color--contrast);
+	color: #FFFFFF;
+}
+
+main .pmpro_levels_table :is(th, td) {
+	display: block;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	color: inherit !important;
+	text-align: left !important;
+}
+
+main .pmpro_levels_table th {
+	font-size: 1.45rem;
+	font-weight: 800;
+}
+
+main .pmpro_levels_table .pmpro_level-price {
+	margin: 0;
+	font-size: 1.1rem;
+}
+
+main .pmpro_levels_table td:last-child {
+	margin-top: auto;
+}
+
+main .pmpro_levels_table .pmpro_btn {
+	width: 100%;
+	box-sizing: border-box;
+}
+
+main .pmpro_levels_table tr#pmpro_level-3 .pmpro_btn {
+	background: #FFFFFF !important;
+	color: #0C151C !important;
+}
