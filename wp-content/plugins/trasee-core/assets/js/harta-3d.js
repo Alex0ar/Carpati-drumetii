@@ -18,6 +18,25 @@
 	var loc = $( '.trasee-3d-harta' );
 	var lista = $( 'ul' );
 	var linkuri = Array.prototype.slice.call( lista.querySelectorAll( 'a' ) );
+	var butoane = Array.prototype.slice.call( lista.querySelectorAll( 'button' ) );
+	var unul = bloc.classList.contains( 'trasee-3d-unul' );
+	var repere = ( unul && trasee[ 0 ].repere ) || [];
+	var puncteRepere = [];
+	var reperAles = -1;
+	var vedereaLarga = null;
+	var TIPURI = {
+		varf: [ 'Vârf', 'M3 19 12 5l9 14z' ],
+		lac: [ 'Lac', 'M3 9q2.25-3 4.5 0t4.5 0 4.5 0 4.5 0M3 15.5q2.25-3 4.5 0t4.5 0 4.5 0 4.5 0' ],
+		cascada: [ 'Cascadă', 'M7 4v12M12 4v12M17 4v12M4 20h16' ],
+		cabana: [ 'Cabană', 'M4 11 12 4l8 7v9h-5v-6H9v6H4z' ],
+		sa: [ 'Șa', 'M3 6q9 16 18 0' ],
+		monument: [ 'Obiectiv turistic', 'M12 3v18M7 8h10M8 21h8' ],
+		stanca: [ 'Stâncă', 'M5 20 7 9l5-5 5 4 2 12z' ],
+		izvor: [ 'Izvor', 'M12 4q6 7 6 11a6 6 0 0 1-12 0q0-4 6-11z' ],
+		telecabina: [ 'Telecabină', 'M3 7 21 3M12 5v5M6 10h12v9H6z' ],
+		priveliste: [ 'Punct de priveliște', 'M2.5 12q9.5-12 19 0-9.5 12-19 0zM12 9.5v5' ],
+		poiana: [ 'Poiană', 'M12 21v-5M6 16 12 4l6 12z' ]
+	};
 	var fisa = $( '.trasee-3d-fisa' );
 	var svg = $( 'svg' );
 	var cursor = $( 'input' );
@@ -129,7 +148,17 @@
 		$( '.parcurs' ).setAttribute( 'd', cale( tot.slice( 0, Math.floor( pozitie ) + 1 ).concat( [ [ x, aici[ 2 ] ] ] ) ) );
 		$( 'circle' ).setAttribute( 'cx', x );
 		$( 'circle' ).setAttribute( 'cy', y( aici[ 2 ] ) );
-		$( '.trasee-3d-aici' ).textContent = 'Km ' + numar( pozitie / N * trasee[ ales ].km, 1 ) + ', la ' + numar( Math.round( aici[ 2 ] ) ) + ' m altitudine';
+		var langa = -1;
+		puncteRepere.forEach( function ( r, i ) {
+			var d = Math.abs( r.loc - pozitie );
+			if ( repere[ i ].m < 120 && d < 2 && ( langa < 0 || d < Math.abs( puncteRepere[ langa ].loc - pozitie ) ) ) {
+				langa = i;
+			}
+		} );
+		if ( reperAles >= 0 && puncteRepere[ reperAles ] && repere[ reperAles ].m < 120 && Math.abs( puncteRepere[ reperAles ].loc - pozitie ) < 2 ) {
+			langa = reperAles;
+		}
+		$( '.trasee-3d-aici' ).textContent = 'Km ' + numar( pozitie / N * trasee[ ales ].km, 1 ) + ', la ' + numar( Math.round( aici[ 2 ] ) ) + ' m altitudine' + ( langa < 0 ? '' : ', lângă ' + repere[ langa ].nume );
 	}
 
 	function mergi( p ) {
@@ -173,6 +202,109 @@
 		}
 	}
 
+	function descrie( r ) {
+		var tip = TIPURI[ r.tip ] || TIPURI.varf;
+		var text = r.descriere || tip[ 0 ] + ( r.alt ? ', ' + numar( r.alt ) + ' m' : '' ) + '.';
+		return text + ( r.m < 60 ? ' Chiar lângă potecă.' : ' La ' + numar( Math.round( r.m / 10 ) * 10 ) + ' m de potecă.' );
+	}
+
+	function semn( tip ) {
+		return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ( TIPURI[ tip ] || TIPURI.varf )[ 1 ] + '"/></svg>';
+	}
+
+	function punctFix( r ) {
+		var e = document.createElement( 'div' );
+		var text = document.createElement( 'p' );
+		var nume = document.createElement( 'strong' );
+		e.className = 'trasee-3d-reper';
+		e.innerHTML = '<span>' + semn( r.tip ) + '</span>';
+		nume.textContent = r.nume;
+		text.appendChild( nume );
+		text.appendChild( document.createTextNode( descrie( r ) ) );
+		e.appendChild( text );
+		return e;
+	}
+
+	function pregatesteRepere() {
+		var c = trasee[ 0 ].puncte;
+		puncteRepere = repere.map( function ( r, i ) {
+			var loc = 0;
+			var minim = Infinity;
+			c.forEach( function ( q, k ) {
+				var d = metri( q, [ r.lon, r.lat ] );
+				if ( d < minim ) {
+					minim = d;
+					loc = k;
+				}
+			} );
+			var e = punctFix( r );
+			e.addEventListener( 'click', function ( ev ) {
+				ev.stopPropagation();
+				arataReper( i );
+			} );
+			return {
+				loc: loc,
+				element: e,
+				marcaj: new window.maplibregl.Marker( { element: e, opacityWhenCovered: '.65' } ).setLngLat( [ r.lon, r.lat ] ).addTo( harta )
+			};
+		} );
+	}
+
+	function marcheazaReper( i ) {
+		reperAles = i;
+		butoane.forEach( function ( b, k ) {
+			b.setAttribute( 'aria-pressed', k === i ? 'true' : 'false' );
+			if ( k === i && window.innerWidth < 901 ) {
+				lista.scrollTo( { left: b.parentElement.offsetLeft - 20, behavior: linistit ? 'auto' : 'smooth' } );
+			}
+		} );
+		puncteRepere.forEach( function ( p, k ) {
+			p.element.classList.toggle( 'ales', k === i );
+		} );
+		bloc.classList.toggle( 'cu-reper', i >= 0 );
+	}
+
+	function arataReper( i ) {
+		if ( ! gata || ! puncteRepere[ i ] ) {
+			return;
+		}
+		oprit = true;
+		window.cancelAnimationFrame( cadru );
+		if ( i === reperAles ) {
+			marcheazaReper( -1 );
+			harta.flyTo( Object.assign( { duration: linistit ? 0 : 1600 }, vedereaLarga ) );
+			mergiLin( N );
+			return;
+		}
+		marcheazaReper( i );
+		var mic = window.innerWidth < 901;
+		harta.flyTo( {
+			center: [ repere[ i ].lon, repere[ i ].lat ],
+			zoom: 14,
+			pitch: 62,
+			bearing: harta.getBearing(),
+			offset: mic ? [ 0, -20 ] : [ 40, 20 ],
+			duration: linistit ? 0 : 1800
+		} );
+		mergiLin( puncteRepere[ i ].loc );
+	}
+
+	function mergiLin( tinta ) {
+		var de = pozitie;
+		var start = performance.now();
+		if ( linistit ) {
+			mergi( tinta );
+			return;
+		}
+		( function pas( t ) {
+			var k = Math.min( Math.max( ( t - start ) / 1600, 0 ), 1 );
+			mergi( de + ( tinta - de ) * k * k * ( 3 - 2 * k ) );
+			if ( k < 1 ) {
+				cadru = window.requestAnimationFrame( pas );
+			}
+		}( start ) );
+	}
+
 	function unghi( c ) {
 		var a = c[ 0 ];
 		var b = c[ N ];
@@ -190,7 +322,7 @@
 		var t = trasee[ i ];
 		var c = t.puncte;
 		var mic = window.innerWidth < 901;
-		var lateral = /curmatura/.test( t.slug );
+		var lateral = unul || /curmatura/.test( t.slug );
 		var cadruHarta = new window.maplibregl.LngLatBounds();
 		c.forEach( function ( q ) {
 			cadruHarta.extend( [ q[ 0 ], q[ 1 ] ] );
@@ -209,17 +341,23 @@
 		}
 		var vedere = {
 			center: camera.center,
-			zoom: Math.min( camera.zoom + ( mic ? -0.1 : 0.12 ), 14.2 ),
+			zoom: Math.min( camera.zoom + ( mic ? -0.1 : 0.12 ) + ( unul ? 0.35 : 0 ), 14.2 ),
 			bearing: rotire - 14,
 			pitch: lateral ? 50 : mic ? 60 : 68,
 			padding: { top: 0, bottom: 0, left: 0, right: 0 }
 		};
 
+		vedereaLarga = vedere;
 		semne.forEach( function ( m ) {
 			m.remove();
 		} );
-		semne = [ eticheta( t.start, c[ 0 ] ) ];
-		if ( t.sfarsit ) {
+		var liber = function ( q ) {
+			return ! repere.some( function ( r ) {
+				return metri( q, [ r.lon, r.lat ] ) < 200;
+			} );
+		};
+		semne = liber( c[ 0 ] ) ? [ eticheta( t.start, c[ 0 ] ) ] : [];
+		if ( t.sfarsit && liber( c[ N ] ) ) {
 			semne.push( eticheta( t.sfarsit, c[ N ] ) );
 		}
 		harta.getSource( 'intreg' ).setData( linie( plat( c ) ) );
@@ -302,7 +440,9 @@
 	}
 
 	function asazaSemnele() {
-		semne.concat( om ).forEach( function ( m ) {
+		semne.concat( om, puncteRepere.map( function ( p ) {
+			return p.marcaj;
+		} ) ).forEach( function ( m ) {
 			if ( m ) {
 				m.setLngLat( m.getLngLat() );
 			}
@@ -351,7 +491,7 @@
 	function construieste() {
 		harta = new window.maplibregl.Map( {
 			container: loc,
-			center: [ 25.47, 45.43 ],
+			center: unul && trasee[ 0 ].puncte ? plat( trasee[ 0 ].puncte )[ N / 2 ] : [ 25.47, 45.43 ],
 			zoom: 11,
 			pitch: 60,
 			maxPitch: 75,
@@ -387,7 +527,10 @@
 				surse.classList.remove( 'maplibregl-compact-show' );
 				surse.removeAttribute( 'open' );
 			}
-			alege( ales, true );
+			if ( repere.length && trasee[ 0 ].puncte ) {
+				pregatesteRepere();
+			}
+			alege( ales, ! unul );
 		} );
 		harta.on( 'idle', asazaSemnele );
 		harta.on( 'sourcedata', function ( e ) {
@@ -447,7 +590,17 @@
 		Promise.all( gpxuri.concat( incarcaMaplibre() ) ).then( construieste ).catch( mesaj );
 	}
 
+	butoane.forEach( function ( b, i ) {
+		b.insertAdjacentHTML( 'afterbegin', semn( repere[ i ].tip ) );
+		b.setAttribute( 'aria-pressed', 'false' );
+	} );
+
 	lista.addEventListener( 'click', function ( e ) {
+		var b = e.target.closest( 'button' );
+		if ( b ) {
+			arataReper( butoane.indexOf( b ) );
+			return;
+		}
 		var a = e.target.closest( 'a' );
 		if ( a && ! e.ctrlKey && ! e.metaKey && ! e.shiftKey ) {
 			e.preventDefault();

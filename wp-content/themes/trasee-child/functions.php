@@ -40,6 +40,31 @@ function trasee_child_erou() {
 }
 add_action( 'wp_enqueue_scripts', 'trasee_child_erou' );
 
+function trasee_child_antet() {
+	wp_enqueue_script(
+		'trasee-antet',
+		get_theme_file_uri( 'assets/js/antet.js' ),
+		array(),
+		(string) filemtime( get_stylesheet_directory() . '/assets/js/antet.js' ),
+		true
+	);
+}
+add_action( 'wp_enqueue_scripts', 'trasee_child_antet' );
+
+function trasee_child_clase( $clase ) {
+	if ( is_page() ) {
+		$slug    = get_post_field( 'post_name', get_queried_object_id() );
+		$clase[] = 'pagina-' . sanitize_html_class( $slug );
+		if ( in_array( $slug, array( 'masive', 'echipament', 'siguranta', 'marcaje', 'harti-offline-gpx', 'termeni', 'confidentialitate' ), true ) ) {
+			$clase[] = 'trasee-editorial';
+		}
+	} elseif ( is_singular( array( 'post', 'traseu' ) ) ) {
+		$clase[] = 'trasee-editorial';
+	}
+	return $clase;
+}
+add_filter( 'body_class', 'trasee_child_clase' );
+
 function trasee_child_preincarca_font() {
 	printf(
 		'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",

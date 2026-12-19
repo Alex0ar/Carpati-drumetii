@@ -8,7 +8,7 @@ function trasee_sc_descarcare_gpx() {
 	$ghid = home_url( '/harti-offline-gpx/' );
 
 	ob_start();
-	echo '<section class="trasee-descarcare-gpx has-accent-5-background-color has-background" style="margin:2rem 0;padding:1.25rem;border-radius:8px">';
+	echo '<section id="navigare-offline" class="trasee-descarcare-gpx has-accent-5-background-color has-background" style="margin:2rem 0;padding:1.25rem;border-radius:8px">';
 	echo '<h2 class="wp-block-heading" style="margin-top:0">' . esc_html__( 'Navigare offline', 'trasee-core' ) . '</h2>';
 
 	if ( trasee_are_abonament() ) {

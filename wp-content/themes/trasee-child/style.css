@@ -2,7 +2,7 @@
 Theme Name: Trasee Child
 Template: twentytwentyfive
 Description: Temă copil pentru proiectul TIOV: ghid de drumeții în Carpați. Culorile, fonturile și spațierea se setează în theme.json.
-Version: 0.3.0
+Version: 0.4.0
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: trasee-child
@@ -35,12 +35,12 @@ Text Domain: trasee-child
 }
 
 .trasee-header .trasee-logo a,
-.trasee-header .trasee-meniu .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container > li > .wp-block-navigation-item__content {
+.trasee-rapid .wp-block-navigation-item__content {
 	color: #FFFFFF;
 }
 
-.trasee-header .trasee-meniu .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container > li > .wp-block-navigation-item__content:hover,
-.trasee-header .trasee-logo a:hover {
+.trasee-header .trasee-logo a:hover,
+.trasee-rapid .wp-block-navigation-item__content:hover {
 	color: var(--trasee-nisip);
 }
 
@@ -77,72 +77,6 @@ Text Domain: trasee-child
 	width: 1.5em;
 	height: 1.15em;
 	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Ccircle cx='25' cy='6' r='3.2' fill='%23D2A567'/%3E%3Cpath d='M1 23 12 5l6.5 9.5L22.5 9 31 23z' fill='%23FFFFFF'/%3E%3Cpath d='m12 5 3.4 5-1.9-.9-1.5 1.4-1.5-1.4-1.9.9z' fill='%23F0433A'/%3E%3C/svg%3E") no-repeat center / contain;
-}
-
-/* Meniul: pe ecrane înguste și pe tabletă (sub 1100 px) apare ca hamburger. */
-@media (min-width: 600px) and (max-width: 1099px) {
-	.trasee-meniu .wp-block-navigation__responsive-container-open:not(.always-shown) {
-		display: flex;
-	}
-
-	.trasee-meniu .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
-		display: none;
-	}
-}
-
-/* „Acasă” și „Abonament” apar doar în meniul deschis de pe telefon. */
-.trasee-meniu li.wp-block-navigation-item.trasee-doar-mobil {
-	display: none;
-}
-
-.trasee-meniu .is-menu-open li.wp-block-navigation-item.trasee-doar-mobil {
-	display: flex;
-}
-
-/* Meniul deschis: aliniat la stânga, link-uri mari, ușor de atins cu degetul (min. 44 px). */
-.trasee-meniu .wp-block-navigation__responsive-container.is-menu-open,
-.trasee-meniu .is-menu-open .wp-block-navigation__container {
-	--navigation-layout-justification-setting: flex-start;
-	--navigation-layout-justify: flex-start;
-	--navigation-layout-align: flex-start;
-}
-
-.trasee-meniu .wp-block-navigation__responsive-container.is-menu-open {
-	padding-left: var(--wp--preset--spacing--40);
-	padding-right: var(--wp--preset--spacing--40);
-}
-
-.trasee-meniu .is-menu-open .wp-block-navigation__container > .wp-block-navigation-item {
-	font-family: var(--wp--preset--font-family--mona-sans);
-	font-size: var(--wp--preset--font-size--large);
-	font-weight: 600;
-}
-
-.trasee-meniu .is-menu-open .wp-block-navigation-item__content {
-	min-height: 44px;
-	display: flex;
-	align-items: center;
-}
-
-.trasee-meniu .is-menu-open .wp-block-navigation__submenu-container {
-	font-family: var(--wp--preset--font-family--mona-sans);
-	font-size: var(--wp--preset--font-size--medium);
-	font-weight: 400;
-	padding-left: 1rem !important;
-	border-left: 2px solid var(--wp--preset--color--accent-6) !important;
-}
-
-/* Submeniurile pe desktop: card cu colțuri rotunjite. */
-.trasee-meniu .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__submenu-container {
-	border: 1px solid var(--wp--preset--color--accent-6) !important;
-	border-radius: 16px;
-	padding: 0.5rem 0;
-	box-shadow: 0 16px 48px rgb(12 21 28 / 0.22);
-	min-width: 230px !important;
-}
-
-.trasee-meniu .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
-	padding: 0.55rem 1rem !important;
 }
 
 /* Hamburgerul: zonă de atingere de 44 px. */
@@ -296,7 +230,7 @@ main :where(p, li) a:not(.wp-element-button),
 /* ---------- Prima pagina ---------- */
 
 .home main {
-	margin-top: calc(-1 * var(--trasee-antet, 72px)) !important;
+	margin-top: 0 !important;
 }
 
 .home main > *,
@@ -418,46 +352,13 @@ main:has(> .wp-block-group > h1.wp-block-post-title) {
 	margin-top: 0 !important;
 }
 
-main > .wp-block-group.alignfull:has(> h1.wp-block-post-title) {
+main > .wp-block-group.alignfull:not(.trasee-cap):has(> h1.wp-block-post-title) {
 	padding-top: 0 !important;
-}
-
-main > .wp-block-group:not(.trasee-cap) > h1.wp-block-post-title,
-.trasee-cap {
-	position: relative;
-	box-sizing: border-box;
-	display: flex;
-	flex-direction: column;
-	justify-content: flex-end;
-	max-width: none !important;
-	margin-top: 0;
-	padding-inline: var(--trasee-lateral);
-	background: linear-gradient(90deg, rgb(12 21 28 / 0.78), rgb(12 21 28 / 0.1) 75%), linear-gradient(transparent 45%, rgb(12 21 28 / 0.85)), var(--trasee-creasta) 50% 34% / cover, var(--trasee-cer) 50% 20% / cover, var(--wp--preset--color--contrast);
-	color: #FFFFFF;
-}
-
-main > .wp-block-group:not(.trasee-cap) > h1.wp-block-post-title {
-	min-height: clamp(220px, 36vh, 360px);
-	margin-inline: calc(-1 * var(--wp--style--root--padding-left, 0px)) calc(-1 * var(--wp--style--root--padding-right, 0px)) !important;
-	padding-top: 64px;
-	padding-bottom: clamp(28px, 4vw, 48px);
-	font-size: clamp(2.3rem, 5vw, 4.25rem);
-}
-
-main > .wp-block-group:not(.trasee-cap) > h1.wp-block-post-title:has(+ .entry-content > :is(.wp-block-cover, .wp-block-image):first-child) {
-	min-height: 0;
-	padding-top: clamp(40px, 6vw, 72px);
-	background: var(--wp--preset--color--contrast);
-}
-
-main > .wp-block-group:not(.trasee-cap) > h1.wp-block-post-title + .entry-content > .wp-block-cover:first-child {
-	margin-block-start: calc(-1 * var(--wp--style--block-gap, 1.2rem));
 }
 
 /* ---------- Pagina unui traseu ---------- */
 
 .trasee-cap {
-	min-height: clamp(360px, 68vh, 640px);
 	overflow: hidden;
 	isolation: isolate;
 }
@@ -481,13 +382,12 @@ main > .wp-block-group:not(.trasee-cap) > h1.wp-block-post-title + .entry-conten
 	position: absolute;
 	z-index: -1;
 	inset: 0;
-	background: linear-gradient(transparent 30%, rgb(12 21 28 / 0.86));
+	background: linear-gradient(rgb(12 21 28 / 0.72), transparent 26%, transparent 42%, rgb(12 21 28 / 0.86));
 }
 
 .trasee-cap h1 {
 	width: 100%;
 	margin: 0;
-	padding-block: 32px clamp(28px, 4vw, 52px);
 	font-size: clamp(2.2rem, 5vw, 4.25rem);
 }
 
@@ -663,14 +563,6 @@ main .wp-block-cover.alignfull > .wp-block-cover__inner-container {
 	padding-inline: max(var(--wp--style--root--padding-left, 24px), calc((100% - var(--wp--style--global--wide-size, 1200px)) / 2));
 }
 
-.page-template-page-no-title main > .entry-content > .wp-block-cover.alignwide:first-child {
-	width: auto;
-	max-width: none;
-	min-height: clamp(430px, 68vh, 640px) !important;
-	margin-inline: calc(-1 * var(--wp--style--root--padding-left, 0px)) calc(-1 * var(--wp--style--root--padding-right, 0px)) !important;
-	border-radius: 0 !important;
-}
-
 .page-template-page-no-title main > .entry-content > .wp-block-cover:first-child > .wp-block-cover__inner-container {
 	padding-inline: max(var(--wp--style--root--padding-left, 24px), calc((100% - var(--wp--style--global--wide-size, 1200px)) / 2));
 }
@@ -679,7 +571,7 @@ body:not(.home) main {
 	padding-bottom: clamp(48px, 7vw, 96px);
 }
 
-main > .wp-block-group.alignfull:has(> h1.wp-block-post-title) {
+main > .wp-block-group.alignfull:not(.trasee-cap):has(> h1.wp-block-post-title) {
 	padding-bottom: 0 !important;
 }
 
@@ -687,11 +579,6 @@ main .entry-content > * + h2,
 main .entry-content > * + h2.alignwide,
 main > .trasee-descarcare-gpx + h2 {
 	margin-block-start: clamp(2.25rem, 4vw, 3.5rem);
-}
-
-main .entry-content > .wp-block-columns:has(> .wp-block-column > .has-background) {
-	max-width: 1000px;
-	gap: 24px;
 }
 
 main .wp-block-column > .wp-block-group.has-background:only-child {
@@ -702,10 +589,6 @@ main .wp-block-column > .wp-block-group.has-background:only-child {
 main .wp-block-cover.alignfull,
 .page-template-page-no-title main > .entry-content > .wp-block-cover:first-child {
 	padding-inline: 0 !important;
-}
-
-main > .wp-block-group > h1.wp-block-post-title + .entry-content:not(:has(> .wp-block-cover:first-child)) {
-	margin-block-start: clamp(28px, 4vw, 56px) !important;
 }
 
 main .entry-content > .wp-block-cover:first-child + :not(.alignfull) {
@@ -816,6 +699,989 @@ main .fluentform .ff-el-form-control {
 	border: 1px solid #8A979F;
 	border-radius: 14px;
 	font-family: inherit;
+}
+
+/* ---------- Meniul pe tot ecranul ---------- */
+
+:root {
+	--trasee-antet: 76px;
+	--p-creasta: var(--trasee-creasta) 50% 30% / cover, var(--trasee-cer) 50% 20% / cover;
+	--p-drumet: url("../../uploads/2026/11/p2-abonament-hero.webp") 50% 40% / cover;
+	--p-grup: url("../../uploads/2026/11/p2-ture-ghidate-grup.webp") 50% 60% / cover;
+	--p-cerb: url("../../uploads/2026/12/p4-valea-cerbului-final-1.webp") 50% 50% / cover;
+	--p-bucura: url("../../uploads/2026/12/lacul-bucura-retezat.webp") 50% 50% / cover;
+	--p-pelegii: url("../../uploads/2026/12/p4-trasee-poiana-pelegii-bucura.webp") 50% 50% / cover;
+	--p-masive: url("../../uploads/2026/12/p3-masive-panorama.webp") 50% 50% / cover;
+	--p-telefon: url("../../uploads/2026/12/p3-harti-offline-mockup.webp") 60% 50% / cover;
+	--p-ceata: url("../../uploads/2026/11/p5-siguranta-ceata.webp") 50% 45% / cover;
+	--p-echipament: url("../../uploads/2026/11/p5-echipament-flatlay.webp") 50% 50% / cover;
+	--p-cabana: url("../../uploads/2026/12/p5-cabana-curmatura-1536x1152.jpg") 50% 60% / cover;
+	--p-toaca: url("../../uploads/2026/12/p5-varful-toaca-1536x1152.jpg") 50% 50% / cover;
+}
+
+body {
+	--trasee-inalt: clamp(480px, 82svh, 860px);
+}
+
+.trasee-header {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-height: var(--trasee-antet);
+}
+
+.trasee-header > * {
+	width: 100%;
+}
+
+.wp-site-blocks:has(.trasee-erou, .trasee-cap, main > .wp-block-group > h1.wp-block-post-title, main > .entry-content > .wp-block-cover:first-child) > header {
+	margin-bottom: calc(-1 * var(--trasee-antet));
+}
+
+.wp-site-blocks:has(.trasee-erou, .trasee-cap, main > .wp-block-group > h1.wp-block-post-title, main > .entry-content > .wp-block-cover:first-child) > main {
+	margin-top: 0 !important;
+}
+
+.trasee-rapid {
+	font-weight: 600;
+}
+
+.trasee-meniu .wp-block-navigation__responsive-container-open {
+	padding: 0 4px;
+	color: #FFFFFF;
+	font: 700 1.05rem / 1 var(--wp--preset--font-family--mona-sans);
+	cursor: pointer;
+}
+
+.trasee-meniu .wp-block-navigation__responsive-container-open::before {
+	content: "Meniu";
+}
+
+.trasee-meniu .wp-block-navigation__responsive-container-open svg {
+	display: none;
+}
+
+.trasee-meniu .wp-block-navigation__responsive-container-open:hover {
+	color: var(--trasee-nisip);
+}
+
+.trasee-meniu .wp-block-navigation__responsive-container.is-menu-open {
+	--poza: var(--p-creasta);
+	--navigation-layout-justification-setting: flex-start;
+	--navigation-layout-justify: flex-start;
+	--navigation-layout-align: flex-start;
+	padding: 0;
+	background: linear-gradient(90deg, rgb(12 21 28 / 0.97) 25%, rgb(12 21 28 / 0.72) 62%, rgb(12 21 28 / 0.4)), var(--poza), #0C151C !important;
+	color: #FFFFFF !important;
+	overflow-y: auto;
+}
+
+.trasee-meniu .is-menu-open[data-poza="trasee"] { --poza: var(--p-bucura) !important; }
+.trasee-meniu .is-menu-open[data-poza="harta"] { --poza: var(--p-pelegii) !important; }
+.trasee-meniu .is-menu-open[data-poza="masive"] { --poza: var(--p-masive) !important; }
+.trasee-meniu .is-menu-open[data-poza="cabane-cazare"] { --poza: var(--p-cabana) !important; }
+.trasee-meniu .is-menu-open[data-poza="jurnal"] { --poza: var(--p-cerb) !important; }
+.trasee-meniu .is-menu-open[data-poza="ture-ghidate"] { --poza: var(--p-grup) !important; }
+.trasee-meniu .is-menu-open[data-poza="abonament"],
+.trasee-meniu .is-menu-open[data-poza="planificator"] { --poza: var(--p-drumet) !important; }
+.trasee-meniu .is-menu-open[data-poza="echipament"] { --poza: var(--p-echipament) !important; }
+.trasee-meniu .is-menu-open[data-poza="siguranta"] { --poza: var(--p-ceata) !important; }
+.trasee-meniu .is-menu-open[data-poza="harti-offline-gpx"] { --poza: var(--p-telefon) !important; }
+.trasee-meniu .is-menu-open[data-poza="marcaje"] { --poza: var(--p-toaca) !important; }
+
+.trasee-meniu .is-menu-open .wp-block-navigation__responsive-close {
+	max-width: none;
+	min-height: 100%;
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__responsive-dialog {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-height: 100svh;
+	margin: 0;
+	padding: 24px var(--trasee-lateral) 40px;
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__responsive-container-close {
+	position: fixed;
+	z-index: 3;
+	top: calc(var(--wp-admin--admin-bar--height, 0px) + 14px);
+	right: max(20px, var(--trasee-lateral));
+	min-width: 48px;
+	min-height: 48px;
+	display: grid;
+	place-items: center;
+	padding: 0;
+	border-radius: 50%;
+	background: #FFFFFF;
+	color: #0C151C;
+	cursor: pointer;
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__responsive-container-content {
+	width: 100%;
+	padding: 0 !important;
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__container {
+	display: grid !important;
+	grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr) minmax(0, 0.7fr);
+	grid-template-rows: repeat(8, auto) 1fr;
+	align-items: start;
+	gap: 0 40px !important;
+	width: 100%;
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__container > li {
+	grid-column: 1;
+	display: block !important;
+	align-self: start !important;
+	width: auto;
+	text-align: left;
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__container > li.has-child {
+	grid-column: 2;
+	grid-row: 1 / -1;
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__container > li.has-child ~ li.has-child {
+	grid-column: 3;
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation-item__content {
+	display: flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 !important;
+	color: #FFFFFF !important;
+	text-decoration: none;
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__container > li:not(.has-child) > .wp-block-navigation-item__content {
+	font-size: clamp(1.9rem, min(4.6vw, 7.4svh), 4rem);
+	font-weight: 800;
+	white-space: nowrap;
+	letter-spacing: -0.03em;
+	line-height: 1.18;
+	transition: color 0.2s, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.trasee-meniu .is-menu-open a.wp-block-navigation-item__content:hover,
+.trasee-meniu .is-menu-open a.wp-block-navigation-item__content:focus-visible,
+.trasee-meniu .is-menu-open a[aria-current="page"] {
+	color: var(--trasee-nisip) !important;
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__container > li:not(.has-child) > a:hover {
+	transform: translateX(14px);
+}
+
+.trasee-meniu .is-menu-open li.has-child > button.wp-block-navigation-item__content {
+	min-height: 60px;
+	color: #C3CED5 !important;
+	font-size: 1.05rem;
+	font-weight: 500;
+	pointer-events: none;
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__submenu-icon {
+	display: none;
+}
+
+.trasee-meniu .is-menu-open .wp-block-navigation__submenu-container {
+	display: flex !important;
+	align-items: flex-start !important;
+	width: auto !important;
+	gap: 2px !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	font-size: 1.25rem;
+	font-weight: 650;
+}
+
+@media (max-width: 899px) {
+	.trasee-rapid {
+		display: none !important;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__responsive-dialog {
+		justify-content: flex-start;
+		padding-top: 72px;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container {
+		grid-template-columns: max-content minmax(0, 1fr);
+		grid-template-rows: none;
+		gap: 0 28px !important;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li:not(.has-child) {
+		grid-column: 1 / -1;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li.has-child,
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li.has-child ~ li.has-child {
+		grid-row: auto;
+		grid-column: auto;
+		margin-top: 18px;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__submenu-container {
+		font-size: 0.98rem;
+		white-space: nowrap;
+	}
+}
+
+/* ---------- Deschiderea paginilor ---------- */
+
+.pagina-jurnal,
+.single-post {
+	--poza: var(--p-cerb);
+}
+
+.pagina-planificator {
+	--poza: var(--p-drumet);
+}
+
+.pagina-contact {
+	--poza: var(--p-bucura);
+}
+
+.pagina-marcaje {
+	--poza: var(--p-toaca);
+}
+
+.pagina-harta {
+	--poza: var(--p-pelegii);
+}
+
+main > .wp-block-group:not(.trasee-cap):has(> h1.wp-block-post-title) {
+	position: relative;
+	margin-top: 0;
+}
+
+main > .wp-block-group:not(.trasee-cap) > h1.wp-block-post-title,
+.trasee-cap {
+	position: relative;
+	z-index: 1;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	max-width: none !important;
+	height: var(--trasee-inalt);
+	margin-top: 0;
+	padding: calc(var(--trasee-antet) + 24px) var(--trasee-lateral) clamp(56px, 7vw, 88px);
+	background: linear-gradient(rgb(12 21 28 / 0.72), transparent 26%, transparent 42%, rgb(12 21 28 / 0.82)), var(--poza, var(--p-creasta)), var(--wp--preset--color--contrast);
+	color: #FFFFFF;
+}
+
+main > .wp-block-group:not(.trasee-cap) > h1.wp-block-post-title {
+	margin-inline: calc(-1 * var(--wp--style--root--padding-left, 0px)) calc(-1 * var(--wp--style--root--padding-right, 0px)) !important;
+}
+
+main > .wp-block-group > h1.wp-block-post-title,
+.trasee-cap h1,
+.page-template-page-no-title main > .entry-content > .wp-block-cover:first-child :is(h1, h2) {
+	font-size: clamp(2.5rem, 7.4vw, 6.75rem) !important;
+	font-weight: 800;
+	letter-spacing: -0.035em;
+	line-height: 0.98;
+}
+
+:is(.single-post, .pagina-siguranta) main > .wp-block-group > h1.wp-block-post-title,
+.trasee-cap h1 {
+	font-size: clamp(2.2rem, 5.6vw, 5.25rem) !important;
+}
+
+body:is(.pagina-termeni, .pagina-confidentialitate, .pagina-login, .pagina-membership-account, .pagina-membership-checkout, .pagina-membership-levels, .pmpro-checkout, .pmpro-account, .pmpro-levels) {
+	--trasee-inalt: clamp(300px, 46svh, 460px);
+}
+
+/* Fotografia din pagina devine fundalul titlului. */
+main > .wp-block-group:has(> .entry-content > .wp-block-image:nth-child(-n+3)) > h1.wp-block-post-title {
+	background: linear-gradient(rgb(12 21 28 / 0.72), transparent 26%, transparent 42%, rgb(12 21 28 / 0.82));
+	pointer-events: none;
+}
+
+main > .wp-block-group > h1 + .entry-content > .wp-block-image:nth-child(-n+3) {
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: block !important;
+	width: 100% !important;
+	max-width: none !important;
+	height: var(--trasee-inalt);
+	margin: 0 !important;
+}
+
+main > .wp-block-group > h1 + .entry-content > .wp-block-image:nth-child(-n+3) img {
+	width: 100% !important;
+	height: 100% !important;
+	border-radius: 0 !important;
+	object-fit: cover;
+	aspect-ratio: auto !important;
+}
+
+main > .wp-block-group > h1 + .entry-content > .wp-block-image:nth-child(-n+3) figcaption {
+	position: absolute;
+	z-index: 2;
+	right: max(var(--wp--style--root--padding-left, 24px), calc((100% - var(--wp--style--global--wide-size, 1200px)) / 2));
+	bottom: 14px;
+	left: max(var(--wp--style--root--padding-left, 24px), calc((100% - var(--wp--style--global--wide-size, 1200px)) / 2));
+	display: block;
+	margin: 0;
+	padding: 0;
+	color: #DDE4E8;
+	font-size: 0.8rem;
+	font-weight: 450;
+	line-height: 1.35;
+	text-align: left;
+}
+
+main > .wp-block-group > h1 + .entry-content > .wp-block-image figcaption :is(a, strong) {
+	color: inherit;
+	font-weight: inherit;
+}
+
+main > .wp-block-group > h1.wp-block-post-title:has(+ .entry-content > .wp-block-cover:first-child) {
+	position: absolute !important;
+	top: 0;
+	right: 0;
+	left: 0;
+	height: auto !important;
+	margin-inline: 0 !important;
+	padding-inline: max(var(--wp--style--root--padding-left, 24px), calc((100% - var(--wp--style--global--wide-size, 1200px)) / 2));
+	padding-bottom: 0 !important;
+	background: none !important;
+	pointer-events: none;
+}
+
+main > .wp-block-group > h1 + .entry-content > .wp-block-cover:first-child,
+.page-template-page-no-title main > .entry-content > .wp-block-cover:first-child {
+	width: auto;
+	max-width: none;
+	min-height: var(--trasee-inalt) !important;
+	margin-block: 0 !important;
+	margin-inline: calc(-1 * var(--wp--style--root--padding-left, 0px)) calc(-1 * var(--wp--style--root--padding-right, 0px)) !important;
+	border-radius: 0 !important;
+}
+
+main > .wp-block-group > h1 + .entry-content {
+	margin-block-start: 0 !important;
+}
+
+main > .wp-block-group > h1 + .entry-content > :not(.wp-block-image, .wp-block-cover, .alignfull):first-child,
+main > .wp-block-group > h1 + .entry-content > .wp-block-image:first-child + *,
+main > .wp-block-group > h1 + .wp-block-group {
+	margin-block-start: clamp(44px, 6vw, 88px) !important;
+}
+
+/* ---------- Text pe toata latimea ---------- */
+
+main > .wp-block-group > .entry-content > p:first-of-type,
+.single-traseu main > .entry-content > p:first-of-type {
+	font-size: clamp(1.35rem, 2.3vw, 2rem) !important;
+	font-weight: 550;
+	letter-spacing: -0.015em;
+	line-height: 1.35;
+	text-wrap: pretty;
+}
+
+main > .wp-block-group > h1 + .entry-content > :not(.alignfull, .wp-block-cover, .wp-block-image) {
+	max-width: var(--wp--style--global--wide-size, 1200px);
+}
+
+body:not(.trasee-editorial) main > .wp-block-group > .entry-content > p {
+	box-sizing: border-box;
+	padding-right: max(0px, 100% - 58rem);
+}
+
+.trasee-editorial main .entry-content {
+	box-sizing: border-box;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+	max-width: none !important;
+	padding-inline: var(--trasee-lateral);
+}
+
+.trasee-editorial main .entry-content > * {
+	grid-column: 2;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none !important;
+	margin: 0 0 1.1rem !important;
+	font-size: 1.15rem;
+}
+
+.trasee-editorial main .entry-content > h2 {
+	grid-column: 1;
+	margin: 0 !important;
+	padding: clamp(28px, 3.4vw, 48px) 32px clamp(28px, 3.4vw, 48px) 0;
+	border-top: 1px solid var(--wp--preset--color--accent-6);
+	font-size: clamp(1.9rem, 3.4vw, 3.25rem);
+	font-weight: 750;
+	letter-spacing: -0.03em;
+	line-height: 1.04;
+}
+
+.trasee-editorial main .entry-content > h2 + * {
+	padding-top: clamp(30px, 3.6vw, 52px);
+	border-top: 1px solid var(--wp--preset--color--accent-6);
+}
+
+.trasee-editorial main .entry-content > p:first-child {
+	grid-column: 1 / -1;
+	max-width: 30em !important;
+	margin: clamp(44px, 6vw, 88px) 0 clamp(36px, 5vw, 72px) !important;
+}
+
+.trasee-editorial main .entry-content > h2:first-child,
+.trasee-editorial main .entry-content > h2:first-child + * {
+	margin-top: clamp(20px, 4vw, 56px) !important;
+	border-top-color: transparent;
+}
+
+.trasee-editorial main .entry-content > :is(ul, ol) {
+	padding-left: 1.3em;
+}
+
+.trasee-editorial main .entry-content > .trasee-callout {
+	margin-block: 24px !important;
+	padding: 28px 32px;
+}
+
+.trasee-editorial main .entry-content > h2:has(+ * + :not(h2, .wp-block-image)) {
+	grid-row: span 2;
+}
+
+.pagina-masive main .entry-content > h2 {
+	font-size: clamp(2.6rem, 5.4vw, 5rem);
+}
+
+.pagina-masive main .entry-content > ul {
+	margin: 8px 0 clamp(32px, 4vw, 56px) !important;
+	padding: 0;
+	list-style: none;
+}
+
+.pagina-masive main .entry-content > ul a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	min-height: 64px;
+	margin-bottom: 8px;
+	padding: 8px 24px;
+	border-radius: 18px;
+	background: var(--wp--preset--color--accent-5);
+	color: var(--wp--preset--color--contrast);
+	font-weight: 700;
+	text-decoration: none;
+	transition: background-color 0.25s, color 0.25s;
+}
+
+.pagina-masive main .entry-content > ul a::after {
+	content: "";
+	flex: none;
+	width: 9px;
+	height: 9px;
+	border: solid currentColor;
+	border-width: 2.5px 2.5px 0 0;
+	transform: rotate(45deg);
+}
+
+.pagina-masive main .entry-content > ul a:hover {
+	background: var(--wp--preset--color--contrast);
+	color: #FFFFFF;
+}
+
+.pagina-marcaje main .entry-content > p:has(svg) {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px 32px;
+	font-weight: 600;
+}
+
+.pagina-marcaje main .entry-content > p span {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 12px;
+	margin: 0 !important;
+}
+
+.pagina-marcaje main .entry-content > p svg {
+	width: 64px !important;
+	height: 64px !important;
+	margin: 0 !important;
+}
+
+/* ---------- Pagina unui traseu ---------- */
+
+main dl.trasee-fisa {
+	grid-template-columns: repeat(auto-fit, minmax(min(11rem, 42%), 1fr));
+	max-width: none !important;
+	margin: 0 calc(-1 * var(--wp--style--root--padding-right, 0px)) 0 calc(-1 * var(--wp--style--root--padding-left, 0px)) !important;
+	padding: clamp(28px, 4vw, 52px) var(--trasee-lateral);
+	border-radius: 0;
+	background: var(--wp--preset--color--contrast);
+	color: #FFFFFF;
+}
+
+main .trasee-fisa dt {
+	color: #A9B7C0;
+}
+
+.single-traseu main > .trasee-3d {
+	margin-block: -1px 0;
+}
+
+.single-traseu main > .entry-content {
+	margin-block: 0;
+	margin-inline: calc(-1 * var(--wp--style--root--padding-left, 0px)) calc(-1 * var(--wp--style--root--padding-right, 0px)) !important;
+}
+
+.single-traseu main > :is(.trasee-harta-bloc, .trasee-descarcare-gpx, h2, p) {
+	max-width: var(--wp--style--global--wide-size, 1200px) !important;
+}
+
+main section.trasee-descarcare-gpx {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: flex-end;
+	min-height: min(60svh, 480px);
+	padding: clamp(28px, 5vw, 64px) !important;
+	background: linear-gradient(90deg, rgb(12 21 28 / 0.88), rgb(12 21 28 / 0.3)), var(--p-telefon), #0C151C !important;
+	scroll-margin-top: 96px;
+}
+
+main .trasee-descarcare-gpx > * {
+	max-width: 32rem;
+	margin: 0 0 18px !important;
+}
+
+main .trasee-descarcare-gpx h2 {
+	font-size: clamp(2.2rem, 4.6vw, 4rem);
+}
+
+/* ---------- Carduri cu fotografie ---------- */
+
+main .trasee-catalog .trasee-grila {
+	grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
+	gap: 20px;
+}
+
+.home .entry-content .is-layout-grid:has(a[href*="/traseu/"]) {
+	grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr)) !important;
+	gap: 20px;
+}
+
+main .trasee-catalog .trasee-card,
+.home .entry-content .trasee-card:has(a[href*="/traseu/"]) {
+	position: relative;
+	isolation: isolate;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	justify-content: flex-end;
+	min-height: clamp(380px, 36vw, 500px);
+	padding: 28px !important;
+	overflow: hidden;
+	border: 0 !important;
+	background: linear-gradient(transparent 35%, rgb(12 21 28 / 0.88)), var(--poza, var(--p-creasta)) !important;
+	color: #FFFFFF !important;
+}
+
+main .trasee-catalog .trasee-card[hidden] {
+	display: none;
+}
+
+main .trasee-catalog .trasee-card:not(:has(.trasee-card-imagine))::before {
+	display: none;
+}
+
+main .trasee-catalog .trasee-card-imagine {
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+}
+
+main .trasee-catalog .trasee-card-imagine::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(transparent 30%, rgb(12 21 28 / 0.9));
+}
+
+main .trasee-catalog .trasee-card-imagine img {
+	width: 100%;
+	height: 100%;
+	border-radius: 0;
+	transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+main .trasee-catalog .trasee-card:hover .trasee-card-imagine img {
+	transform: scale(1.04);
+}
+
+main .trasee-catalog .trasee-card-continut {
+	flex: none;
+	flex-flow: row wrap;
+	gap: 4px 18px;
+	padding: 0;
+}
+
+main .trasee-catalog .trasee-card-continut > h3,
+main .trasee-catalog .trasee-card-link {
+	flex: 1 0 100%;
+}
+
+main .trasee-catalog .trasee-card h3,
+.home .entry-content .trasee-card:has(a[href*="/traseu/"]) h3 {
+	margin: 0 0 6px;
+	color: #FFFFFF;
+	font-size: clamp(1.5rem, 2.1vw, 1.95rem) !important;
+	letter-spacing: -0.025em;
+	line-height: 1.08;
+}
+
+main .trasee-catalog .trasee-card h3 a::after,
+.home .entry-content .trasee-card a[href*="/traseu/"]::after {
+	content: "";
+	position: absolute;
+	z-index: 1;
+	inset: 0;
+}
+
+main .trasee-catalog .trasee-card h3 a:hover {
+	color: #FFFFFF;
+}
+
+main .trasee-catalog .trasee-card-continut p {
+	margin: 0;
+	color: #DDE4E8;
+}
+
+main .trasee-catalog .trasee-card-link,
+.home .entry-content .trasee-card a[href*="/traseu/"] {
+	padding-top: 12px;
+	color: #FFFFFF;
+	text-underline-offset: 0.25em;
+}
+
+.home .entry-content .trasee-card:has(a[href*="/traseu/"]) p {
+	color: #DDE4E8 !important;
+}
+
+.home .trasee-card:has(a[href*="busteni"]) {
+	--poza: var(--p-cerb);
+}
+
+.home .trasee-card:has(a[href*="pietrele"]) {
+	--poza: var(--p-bucura);
+}
+
+.home .trasee-card:has(a[href*="zarnesti"]) {
+	--poza: var(--p-cabana);
+}
+
+.pagina-cabane-cazare main .wp-block-columns {
+	gap: 20px;
+	padding-inline: 0 !important;
+}
+
+.pagina-cabane-cazare main .trasee-card {
+	box-sizing: border-box;
+	height: 100%;
+	overflow: hidden;
+	border: 0 !important;
+	background: var(--wp--preset--color--accent-5) !important;
+}
+
+.pagina-cabane-cazare main .trasee-card > figure:first-child {
+	align-self: stretch;
+	width: auto;
+	max-width: none;
+	margin: calc(-1 * var(--wp--preset--spacing--40)) calc(-1 * var(--wp--preset--spacing--40)) 10px !important;
+}
+
+.pagina-cabane-cazare main .trasee-card figure img {
+	width: 100% !important;
+	height: clamp(260px, 30vw, 420px) !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	object-fit: cover;
+}
+
+.pagina-cabane-cazare main .trasee-card h4 {
+	font-size: clamp(1.5rem, 2.3vw, 2.1rem) !important;
+	letter-spacing: -0.025em;
+}
+
+.pagina-cabane-cazare main .trasee-card p {
+	font-size: 1rem !important;
+}
+
+/* ---------- Abonamente ---------- */
+
+.pagina-abonament main .entry-content > h2 {
+	font-size: clamp(2.1rem, 4.6vw, 4rem);
+	letter-spacing: -0.03em;
+}
+
+.pagina-abonament main .entry-content > .wp-block-columns {
+	gap: 20px;
+	margin-block: 20px 0;
+}
+
+.pagina-abonament main .wp-block-column > .has-background {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	padding: clamp(24px, 3vw, 44px) !important;
+}
+
+.pagina-abonament main .wp-block-column > .has-background > * {
+	max-width: none;
+	margin-inline: 0 !important;
+}
+
+.pagina-abonament main .wp-block-column h3 {
+	font-size: 1.3rem;
+}
+
+.pagina-abonament main .wp-block-column h3 + p {
+	margin-block: 4px 12px;
+	line-height: 1.3;
+}
+
+.pagina-abonament main .wp-block-column h3 + p strong {
+	font-size: clamp(2rem, 3.8vw, 3.4rem);
+	font-weight: 800;
+	letter-spacing: -0.035em;
+	line-height: 1.1;
+}
+
+.pagina-abonament main .wp-block-column .wp-block-buttons {
+	margin-top: auto;
+	padding-top: 20px;
+}
+
+.pagina-abonament main .entry-content > .wp-block-columns + .wp-block-columns > :first-child > .has-background {
+	background: linear-gradient(rgb(12 21 28 / 0.72), rgb(12 21 28 / 0.9)), var(--p-creasta) !important;
+	color: #FFFFFF;
+}
+
+.pagina-abonament main .wp-block-columns + .wp-block-columns > :first-child .wp-block-button__link {
+	background: #FFFFFF;
+	color: var(--wp--preset--color--contrast);
+}
+
+.pagina-abonament main .wp-block-details {
+	padding: 1.1rem 0;
+	font-size: 1.2rem;
+}
+
+/* ---------- Ture, jurnal, planificator, harta, contact ---------- */
+
+body:is(.pagina-ture-ghidate, .pagina-jurnal, .pagina-planificator, .pagina-harta, .pagina-abonament) main > .wp-block-group > .entry-content > p:first-of-type + * {
+	margin-block-start: clamp(32px, 4vw, 56px);
+}
+
+.pagina-despre-noi main .is-layout-grid {
+	grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)) !important;
+}
+
+.pagina-cabane-cazare main .entry-content > h3 {
+	margin-block: clamp(36px, 4.5vw, 64px) 20px;
+	font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+	letter-spacing: -0.025em;
+}
+
+.single-post main > .wp-block-group > h1 + .wp-block-group {
+	max-width: var(--wp--style--global--wide-size, 1200px);
+	margin-bottom: 0 !important;
+}
+
+.pagina-ture-ghidate main .entry-content > .has-background {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+	gap: 20px 48px;
+	margin-block: 20px 0;
+	padding: clamp(24px, 4vw, 56px) !important;
+}
+
+.pagina-ture-ghidate main .entry-content > .has-background > * {
+	max-width: none;
+	margin: 0 !important;
+}
+
+.pagina-ture-ghidate main .entry-content > .has-background > h3 {
+	font-size: clamp(1.8rem, 3.4vw, 3.1rem);
+	font-weight: 750;
+	letter-spacing: -0.03em;
+	line-height: 1.04;
+}
+
+.pagina-ture-ghidate main .entry-content > .has-background > ul {
+	grid-row: 1 / span 2;
+	grid-column: 2;
+	padding: 0;
+	list-style: none;
+}
+
+.pagina-ture-ghidate main .entry-content > .has-background > .wp-block-buttons {
+	align-self: end;
+}
+
+.pagina-jurnal main .wp-block-latest-posts {
+	padding: 0;
+}
+
+.pagina-jurnal main .wp-block-latest-posts > li {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+	gap: 8px 48px;
+	padding: clamp(28px, 4vw, 56px) 0;
+}
+
+.pagina-jurnal main .wp-block-latest-posts__post-title {
+	grid-row: 1 / span 2;
+	font-size: clamp(1.7rem, 3.6vw, 3.25rem);
+	letter-spacing: -0.03em;
+	line-height: 1.04;
+}
+
+.pagina-jurnal main .wp-block-latest-posts__post-title::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.pagina-planificator main .trasee-planificator form {
+	margin-bottom: clamp(40px, 6vw, 80px);
+	padding: clamp(24px, 4vw, 56px);
+	border-radius: var(--trasee-raza);
+	background: var(--wp--preset--color--contrast);
+	color: #FFFFFF;
+}
+
+.pagina-planificator main .trasee-planificator form:not([hidden]) {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	align-items: end;
+	gap: 20px;
+}
+
+.pagina-planificator main .trasee-planificator form > * {
+	margin: 0;
+}
+
+.pagina-planificator main .trasee-planificator form > :is(h2, h2 + p, p:last-child) {
+	grid-column: 1 / -1;
+}
+
+.pagina-planificator main .trasee-planificator form input {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	margin-top: 8px;
+	border: 0;
+	color: var(--wp--preset--color--contrast);
+}
+
+.pagina-planificator main .trasee-planificator form button {
+	min-height: 56px;
+	background: #FFFFFF;
+	color: var(--wp--preset--color--contrast);
+}
+
+.pagina-planificator main .trasee-planificator form output {
+	font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+}
+
+.pagina-planificator main .trasee-planificator li label {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	min-height: 48px;
+	font-size: 1.1rem;
+	cursor: pointer;
+}
+
+.pagina-planificator main .trasee-planificator li input {
+	flex: none;
+	width: 24px;
+	height: 24px;
+}
+
+.pagina-harta main .trasee-harta-toate {
+	height: max(70svh, 480px) !important;
+}
+
+.pagina-contact main .entry-content > .wp-block-group {
+	padding-block: clamp(44px, 6vw, 88px) 0 !important;
+}
+
+.pagina-contact main .wp-block-columns {
+	gap: clamp(32px, 6vw, 96px);
+}
+
+@media (max-width: 781px) {
+	.trasee-editorial main .entry-content {
+		display: block;
+	}
+
+	.trasee-editorial main .entry-content > h2 {
+		padding: 28px 0 12px;
+	}
+
+	.trasee-editorial main .entry-content > h2 + * {
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	.pagina-ture-ghidate main .entry-content > .has-background,
+	.pagina-jurnal main .wp-block-latest-posts > li,
+	.pagina-planificator main .trasee-planificator form:not([hidden]) {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.pagina-confidentialitate main > .wp-block-group > h1.wp-block-post-title {
+		font-size: clamp(1.8rem, 9.6vw, 3.4rem) !important;
+	}
+
+	.pagina-ture-ghidate main .entry-content > .has-background > .wp-block-buttons {
+		align-self: flex-start;
+	}
+
+	main > .wp-block-group:has(> .entry-content > .wp-block-image:nth-child(-n+3)) > h1.wp-block-post-title {
+		padding-bottom: 84px;
+	}
+
+	.pagina-harti-offline-gpx main .entry-content > .wp-block-image img {
+		object-position: 66% 50%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	main .trasee-catalog .trasee-card-imagine img,
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li > a {
+		transition: none !important;
+	}
 }
 
 /* ---------- Subsol ---------- */
