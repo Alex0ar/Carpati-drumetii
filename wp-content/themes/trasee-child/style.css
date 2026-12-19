@@ -2680,3 +2680,10 @@ body:has(.trasee-meniu .is-menu-open) .cmplz-manage-consent {
 		display: none;
 	}
 }
+
+/* Linkurile din submeniu pornesc toate de la stânga (WordPress le centra pe cele scurte). */
+.trasee-meniu .is-menu-open .wp-block-navigation__submenu-container > li {
+	align-items: flex-start !important;
+	justify-content: flex-start !important;
+	text-align: left;
+}
