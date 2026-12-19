@@ -1900,6 +1900,7 @@ dl.trasee-fisa.trasee-fisa dd {
 	content: "";
 	grid-column: 1;
 	grid-row: 1 / 8;
+	align-self: stretch !important;
 	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M2.6 7.1 C6.9 9.5 21.9 16.7 28.6 21.4 C35.3 26.2 45.6 31.0 42.6 35.7 C39.6 40.5 12.3 45.2 10.6 50.0 C8.9 54.8 26.9 59.5 32.6 64.3 C38.3 69.0 46.9 73.8 44.6 78.6 C42.3 83.3 22.9 90.5 18.6 92.9' fill='none' stroke='%23D2A567' stroke-width='3' stroke-dasharray='2 10' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
 	pointer-events: none;
 }
@@ -1917,7 +1918,9 @@ dl.trasee-fisa.trasee-fisa dd {
 	position: relative;
 	z-index: 1;
 	display: flex !important;
-	align-items: center;
+	flex-direction: row !important;
+	align-items: center !important;
+	justify-content: flex-start !important;
 	gap: 18px;
 	grid-column: 1 !important;
 	counter-increment: oprire;
