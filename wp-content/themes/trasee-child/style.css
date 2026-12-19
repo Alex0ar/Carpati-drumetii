@@ -2639,3 +2639,44 @@ body:has(.trasee-meniu .is-menu-open) .cmplz-manage-consent {
 		font-size: 0.8rem;
 	}
 }
+
+/* Când e logat, WordPress mută meniul sub bara de admin: înălțimea scade cu bara. */
+.trasee-meniu .is-menu-open .wp-block-navigation__responsive-dialog {
+	min-height: calc(100svh - var(--wp-admin--admin-bar--height, 0px));
+}
+
+@media (max-width: 899px) {
+	.trasee-meniu .is-menu-open .wp-block-navigation__responsive-dialog {
+		padding-top: 58px;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__responsive-container-content::before {
+		line-height: 1.2;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li:not(.has-child) {
+		padding-block: 0;
+		min-height: 34px;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li:not(.has-child)::before {
+		width: 30px;
+		height: 30px;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li.has-child:nth-child(9),
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li.has-child:nth-child(10) {
+		margin-top: 10px !important;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+		min-height: 30px;
+	}
+}
+
+/* Pe telefoanele scunde, linia cu urgențele (aflată și în subsol) nu mai apare în meniu. */
+@media (max-width: 899px) and (max-height: 720px) {
+	.trasee-meniu .is-menu-open .wp-block-navigation__container::after {
+		display: none;
+	}
+}
