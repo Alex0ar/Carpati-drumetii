@@ -41,7 +41,7 @@ function trasee_child_erou() {
 add_action( 'wp_enqueue_scripts', 'trasee_child_erou' );
 
 /**
- * Paginile interioare: benzi pe toată lățimea și imagini cu forme (assets/js/sectiuni.js).
+ * Imaginile din pagini primesc forme: arcadă, frunză, organică, ovală (assets/js/sectiuni.js).
  * Schimbă doar afișarea, nu și conținutul paginilor.
  */
 function trasee_child_sectiuni() {
