@@ -536,3 +536,110 @@
 	}
 }
 
+
+/* ---------- Pagina Hartă: toate traseele colorate, filtru pe masiv, cabane (P1) ---------- */
+
+.trasee-3d-pagina .trasee-3d-alegere li::before {
+	display: none;
+}
+
+.trasee-3d-pagina .trasee-3d-alegere li[hidden] {
+	display: none;
+}
+
+/* Bulina din listă are culoarea traseului de pe hartă. */
+.trasee-3d-pagina .trasee-3d-alegere a::before {
+	content: "";
+	flex: none;
+	width: 12px;
+	height: 12px;
+	margin-right: 14px;
+	border-radius: 50%;
+	background: var(--culoare, var(--rosu));
+	box-shadow: 0 0 0 2px rgb(12 21 28 / 0.6);
+}
+
+.trasee-3d-pagina .trasee-3d-alegere a[aria-current] {
+	transform: translateX(10px);
+}
+
+.trasee-3d-pagina .trasee-3d-alegere a[aria-current]::before {
+	width: 16px;
+	height: 16px;
+	margin-right: 12px;
+	box-shadow: 0 0 0 3px #FFFFFF;
+}
+
+.trasee-3d-unelte {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 22px;
+	margin: 0 0 clamp(12px, 2vh, 22px);
+	pointer-events: auto;
+}
+
+.trasee-3d-unelte label {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 44px;
+	font-size: 0.95rem;
+	font-weight: 600;
+}
+
+.trasee-3d-unelte select {
+	min-height: 44px;
+	padding: 0 14px;
+	border: 1px solid rgb(255 255 255 / 0.35);
+	border-radius: 99px;
+	background: rgb(12 21 28 / 0.7);
+	color: #FFFFFF;
+	font: inherit;
+	cursor: pointer;
+}
+
+.trasee-3d-unelte input {
+	width: 20px;
+	height: 20px;
+	margin: 0;
+	accent-color: var(--rosu);
+}
+
+.trasee-3d-popup .maplibregl-popup-content {
+	padding: 12px 16px;
+	border-radius: 14px;
+	color: var(--wp--preset--color--contrast, #0C151C);
+	font: inherit;
+	font-size: 0.95rem;
+	line-height: 1.4;
+}
+
+.trasee-3d-popup .maplibregl-popup-close-button {
+	width: 32px;
+	height: 32px;
+	font-size: 20px;
+}
+
+@media (max-width: 900px) {
+	.trasee-3d-unelte {
+		padding: 0 var(--margine);
+	}
+
+	.trasee-3d-pagina .trasee-3d-alegere a::before {
+		width: 10px;
+		height: 10px;
+		margin-right: 8px;
+	}
+
+	.trasee-3d-pagina .trasee-3d-alegere a[aria-current] {
+		transform: none;
+	}
+
+	.trasee-3d-pagina .trasee-3d-alegere a[aria-current]::before {
+		width: 10px;
+		height: 10px;
+		margin-right: 8px;
+		box-shadow: 0 0 0 2px var(--noapte);
+	}
+}

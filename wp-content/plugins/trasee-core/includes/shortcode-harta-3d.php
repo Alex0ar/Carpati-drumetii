@@ -13,8 +13,12 @@ function trasee_repere( $slug ) {
 }
 
 function trasee_sc_harta_3d( $atts = array() ) {
-	$atts  = shortcode_atts( array( 'mod' => 'toate' ), $atts, 'harta_3d' );
-	$unul  = 'traseu' === $atts['mod'];
+	$atts   = shortcode_atts( array( 'mod' => 'toate' ), $atts, 'harta_3d' );
+	$unul   = 'traseu' === $atts['mod'];
+	// [harta_3d mod="harta"]: pagina Hartă, cu toate traseele colorate, filtru pe masiv și cabane (P1).
+	$pagina = 'harta' === $atts['mod'];
+	$culori = array( '#F0433A', '#F2B134', '#3FA7F5', '#B57BFF', '#2FD3A5', '#FF7AB6', '#9BE15D', '#FF8A3D', '#FFFFFF' );
+	$masive = array();
 	$criterii = array(
 		'post_type'   => 'traseu',
 		'post_status' => 'publish',
@@ -69,6 +73,25 @@ function trasee_sc_harta_3d( $atts = array() ) {
 			continue;
 		}
 
+		if ( $pagina ) {
+			$termeni         = get_the_terms( $postare->ID, 'masiv' );
+			$masiv           = ( $termeni && ! is_wp_error( $termeni ) ) ? $termeni[0] : null;
+			$date['culoare'] = $culori[ count( $trasee ) % count( $culori ) ];
+			$date['masiv']   = $masiv ? $masiv->slug : '';
+			if ( $masiv ) {
+				$masive[ $masiv->slug ] = html_entity_decode( $masiv->name, ENT_QUOTES, 'UTF-8' );
+			}
+			$trasee[] = $date;
+			$lista   .= sprintf(
+				'<li data-masiv="%3$s" style="--culoare:%4$s"><a href="%1$s">%2$s</a></li>',
+				esc_url( get_permalink( $postare ) ),
+				esc_html( $scurt ),
+				esc_attr( $date['masiv'] ),
+				esc_attr( $date['culoare'] )
+			);
+			continue;
+		}
+
 		$trasee[] = $date;
 		$lista   .= sprintf( '<li><a href="%1$s">%2$s</a></li>', esc_url( get_permalink( $postare ) ), esc_html( $scurt ) );
 	}
@@ -80,10 +103,27 @@ function trasee_sc_harta_3d( $atts = array() ) {
 	wp_enqueue_style( 'trasee-harta-3d' );
 	wp_enqueue_script( 'trasee-harta-3d' );
 
+	// Pe pagina Hartă: filtrul pe masiv și stratul de cabane, deasupra listei.
+	$unelte = '';
+	$cabane = '';
+	if ( $pagina ) {
+		asort( $masive );
+		$optiuni = '<option value="">Toate masivele</option>';
+		foreach ( $masive as $slug => $nume ) {
+			$optiuni .= sprintf( '<option value="%1$s">%2$s</option>', esc_attr( $slug ), esc_html( $nume ) );
+		}
+		$unelte = '<div class="trasee-3d-unelte"><label><span>Masiv</span><select>' . $optiuni . '</select></label>'
+			. '<label class="trasee-3d-bifa"><input type="checkbox" checked> Cabane</label></div>';
+		$cabane = sprintf(
+			' data-cabane="%s"',
+			esc_url( add_query_arg( 'v', (string) filemtime( TRASEE_CORE_DIR . 'data/cabane.geojson' ), TRASEE_CORE_URL . 'data/cabane.geojson' ) )
+		);
+	}
+
 	return sprintf(
-		'<section class="trasee-3d alignfull%4$s" id="unde-urci" data-trasee="%1$s">'
+		'<section class="trasee-3d alignfull%4$s" id="unde-urci" data-trasee="%1$s"%7$s>'
 		. '<div class="trasee-3d-harta"></div>'
-		. '<div class="trasee-3d-alegere"><h2>%5$s</h2><ul>%2$s</ul></div>'
+		. '<div class="trasee-3d-alegere"><h2>%5$s</h2>%8$s<ul>%2$s</ul></div>'
 		. '<div class="trasee-3d-fisa" hidden>'
 		. '<dl aria-live="polite"><div><dt>distanță</dt><dd data-rol="km"></dd></div><div><dt>urcare</dt><dd data-rol="urcare"></dd></div><div><dt>durată</dt><dd data-rol="ore"></dd></div></dl>'
 		. '<div class="trasee-3d-profil"><svg aria-hidden="true"><path class="arie"/><path class="linie"/><path class="parcurs"/><circle r="7"/></svg><input type="range" min="0" max="90" step="0.1" value="90" aria-label="Plimbă-te pe traseu"></div>'
@@ -93,9 +133,11 @@ function trasee_sc_harta_3d( $atts = array() ) {
 		esc_attr( wp_json_encode( $trasee ) ),
 		$lista,
 		esc_url( $trasee[0]['url'] ),
-		$unul ? ' trasee-3d-unul' : '',
-		$unul ? ( $lista ? 'Ce vezi pe drum' : 'Traseul în 3D' ) : 'Unde urci?',
-		$unul ? 'Ia traseul cu tine' : 'Vezi traseul'
+		$unul ? ' trasee-3d-unul' : ( $pagina ? ' trasee-3d-pagina' : '' ),
+		$unul ? ( $lista ? 'Ce vezi pe drum' : 'Traseul în 3D' ) : ( $pagina ? 'Toate traseele' : 'Unde urci?' ),
+		$unul ? 'Ia traseul cu tine' : 'Vezi traseul',
+		$cabane,
+		$unelte
 	);
 }
 add_shortcode( 'harta_3d', 'trasee_sc_harta_3d' );

@@ -1784,3 +1784,22 @@ main .trasee-card figure.wp-block-image img,
 		box-shadow: 12px 12px 0 var(--trasee-umbra, var(--trasee-nisip));
 	}
 }
+
+/* Meniul: fără chenar în jurul elementului ales sau apăsat. Cu tastatura, elementul ales devine nisipiu. */
+.trasee-meniu :is(a, button):focus,
+.trasee-meniu :is(a, button):focus-visible,
+.wp-block-navigation__responsive-container :is(a, button):focus,
+.wp-block-navigation__responsive-container :is(a, button):focus-visible {
+	outline: none !important;
+	box-shadow: none !important;
+}
+
+.trasee-meniu a.wp-block-navigation-item__content:focus-visible,
+.wp-block-navigation__responsive-container a.wp-block-navigation-item__content:focus-visible {
+	color: var(--trasee-nisip) !important;
+}
+
+.trasee-meniu button:focus-visible,
+.wp-block-navigation__responsive-container button:focus-visible {
+	opacity: 0.7;
+}

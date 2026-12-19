@@ -20,6 +20,10 @@
 	var linkuri = Array.prototype.slice.call( lista.querySelectorAll( 'a' ) );
 	var butoane = Array.prototype.slice.call( lista.querySelectorAll( 'button' ) );
 	var unul = bloc.classList.contains( 'trasee-3d-unul' );
+	// Pagina Hartă: toate traseele colorate, filtru pe masiv și cabane (P1).
+	var pagina = bloc.classList.contains( 'trasee-3d-pagina' );
+	var filtru = $( '.trasee-3d-unelte select' );
+	var bifaCabane = $( '.trasee-3d-unelte input' );
 	var repere = ( unul && trasee[ 0 ].repere ) || [];
 	var puncteRepere = [];
 	var reperAles = -1;
@@ -188,6 +192,9 @@
 			}
 		} );
 		$( '.trasee-3d-fisa a' ).href = t.url;
+		if ( gata && pagina && t.culoare ) {
+			harta.setPaintProperty( 'parcurs', 'line-color', t.culoare );
+		}
 		$( '[data-rol=km]' ).textContent = numar( t.km, 1 ) + ' km';
 		$( '[data-rol=urcare]' ).textContent = numar( t.urcare ) + ' m';
 		$( '[data-rol=ore]' ).textContent = numar( t.ore, 1 ) + ( 1 === t.ore ? ' oră' : ' ore' );
@@ -462,7 +469,7 @@
 		var toate = [];
 		trasee.forEach( function ( t, i ) {
 			if ( t.puncte ) {
-				toate.push( linie( plat( t.puncte ), { i: i } ) );
+				toate.push( linie( plat( t.puncte ), { i: i, culoare: t.culoare || '#FFFFFF', masiv: t.masiv || '' } ) );
 			}
 		} );
 
@@ -473,7 +480,8 @@
 				umbre: Object.assign( {}, relief, { attribution: '' } ),
 				toate: { type: 'geojson', data: { type: 'FeatureCollection', features: toate } },
 				intreg: { type: 'geojson', data: linie( [] ) },
-				parcurs: { type: 'geojson', data: linie( [] ) }
+				parcurs: { type: 'geojson', data: linie( [] ) },
+				cabane: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }
 			},
 			terrain: { source: 'relief', exaggeration: 1.35 },
 			sky: { 'sky-color': '#12253C', 'horizon-color': '#D09A78', 'fog-color': '#6E5D58', 'fog-ground-blend': 0.75, 'horizon-fog-blend': 0.6, 'sky-horizon-blend': 0.7, 'atmosphere-blend': 0 },
@@ -481,7 +489,11 @@
 				{ id: 'fond', type: 'background', paint: { 'background-color': '#4C6247' } },
 				{ id: 'culori', type: 'color-relief', source: 'umbre', paint: { 'color-relief-color': [ 'interpolate', [ 'linear' ], [ 'elevation' ], 300, '#2B4438', 800, '#3F5F45', 1200, '#6B7B4C', 1550, '#A08F55', 1850, '#CDA463', 2150, '#E6C48C', 2400, '#F5E6C8', 2560, '#FFFFFF' ] } },
 				{ id: 'umbra', type: 'hillshade', source: 'umbre', paint: { 'hillshade-exaggeration': 0.62, 'hillshade-shadow-color': '#08121A', 'hillshade-highlight-color': '#FFE2BC', 'hillshade-accent-color': '#1A2620', 'hillshade-illumination-direction': 290, 'hillshade-illumination-anchor': 'map' } },
-				{ id: 'celelalte', type: 'line', source: 'toate', layout: rotund, paint: { 'line-color': '#FFFFFF', 'line-width': 3, 'line-opacity': 0.55 } },
+				{ id: 'contur', type: 'line', source: 'toate', layout: rotund, paint: { 'line-color': '#0C151C', 'line-width': pagina ? 8 : 0, 'line-opacity': 0.5 } },
+				{ id: 'celelalte', type: 'line', source: 'toate', layout: rotund, paint: pagina ?
+					{ 'line-color': [ 'get', 'culoare' ], 'line-width': 4.5, 'line-opacity': 0.95 } :
+					{ 'line-color': '#FFFFFF', 'line-width': 3, 'line-opacity': 0.55 } },
+				{ id: 'cabane', type: 'circle', source: 'cabane', paint: { 'circle-radius': 5, 'circle-color': '#FFFFFF', 'circle-stroke-color': '#0C151C', 'circle-stroke-width': 2, 'circle-pitch-alignment': 'map' } },
 				{ id: 'intreg', type: 'line', source: 'intreg', layout: rotund, paint: { 'line-color': '#0C151C', 'line-width': 9, 'line-opacity': 0.55 } },
 				{ id: 'parcurs', type: 'line', source: 'parcurs', layout: rotund, paint: { 'line-color': '#F0433A', 'line-width': 5.5 } }
 			]
@@ -531,6 +543,9 @@
 				pregatesteRepere();
 			}
 			alege( ales, ! unul );
+			if ( pagina ) {
+				pregatestePagina();
+			}
 		} );
 		harta.on( 'idle', asazaSemnele );
 		harta.on( 'sourcedata', function ( e ) {
@@ -550,6 +565,68 @@
 		harta.on( 'mouseleave', 'celelalte', function () {
 			harta.getCanvas().style.cursor = '';
 		} );
+	}
+
+	// Cabanele (din data/cabane.geojson), doar pe pagina Hartă.
+	function pregatestePagina() {
+		if ( bloc.dataset.cabane ) {
+			window.fetch( bloc.dataset.cabane ).then( function ( r ) {
+				return r.json();
+			} ).then( function ( date ) {
+				harta.getSource( 'cabane' ).setData( date );
+			} ).catch( function () {} );
+		}
+		harta.on( 'click', 'cabane', function ( e ) {
+			var f = e.features[ 0 ];
+			var cutie = document.createElement( 'div' );
+			var nume = document.createElement( 'strong' );
+			nume.textContent = f.properties.name || 'Cabană';
+			cutie.appendChild( nume );
+			if ( f.properties.phone ) {
+				var tel = document.createElement( 'a' );
+				tel.href = 'tel:' + String( f.properties.phone ).replace( /\s+/g, '' );
+				tel.textContent = f.properties.phone;
+				cutie.appendChild( document.createElement( 'br' ) );
+				cutie.appendChild( tel );
+			}
+			new window.maplibregl.Popup( { className: 'trasee-3d-popup' } ).setLngLat( f.geometry.coordinates ).setDOMContent( cutie ).addTo( harta );
+		} );
+		[ 'mouseenter', 'mouseleave' ].forEach( function ( n ) {
+			harta.on( n, 'cabane', function () {
+				harta.getCanvas().style.cursor = 'mouseenter' === n ? 'pointer' : '';
+			} );
+		} );
+		if ( bifaCabane ) {
+			bifaCabane.addEventListener( 'change', function () {
+				harta.setLayoutProperty( 'cabane', 'visibility', bifaCabane.checked ? 'visible' : 'none' );
+			} );
+		}
+		filtreaza();
+	}
+
+	// Filtrul pe masiv: ascunde traseele din alte masive, din listă și de pe hartă.
+	function filtreaza() {
+		var masiv = filtru ? filtru.value : '';
+		var primul = -1;
+		linkuri.forEach( function ( a, i ) {
+			var vizibil = ! masiv || trasee[ i ].masiv === masiv;
+			a.parentElement.hidden = ! vizibil;
+			if ( vizibil && primul < 0 ) {
+				primul = i;
+			}
+		} );
+		if ( gata ) {
+			var conditie = masiv ? [ '==', [ 'get', 'masiv' ], masiv ] : null;
+			harta.setFilter( 'celelalte', conditie );
+			harta.setFilter( 'contur', conditie );
+		}
+		if ( primul >= 0 && masiv && trasee[ ales ].masiv !== masiv ) {
+			alege( primul );
+		}
+	}
+
+	if ( filtru ) {
+		filtru.addEventListener( 'change', filtreaza );
 	}
 
 	function incarcaMaplibre() {
