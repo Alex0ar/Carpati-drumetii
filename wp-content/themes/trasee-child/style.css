@@ -1890,7 +1890,7 @@ dl.trasee-fisa.trasee-fisa dd {
 .trasee-meniu .is-menu-open .wp-block-navigation__container {
 	position: relative;
 	grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr) !important;
-	grid-template-rows: none !important;
+	grid-template-rows: repeat(7, minmax(min-content, 1fr)) !important;
 	gap: 0 clamp(32px, 5vw, 80px) !important;
 	counter-reset: oprire;
 }
@@ -2054,24 +2054,50 @@ dl.trasee-fisa.trasee-fisa dd {
 		margin-top: 22px;
 	}
 
-	.trasee-meniu .is-menu-open .wp-block-navigation__container > li.has-child:nth-child(9) {
-		grid-column: 1 !important;
-		grid-row: 9 !important;
+	.trasee-meniu .is-menu-open .wp-block-navigation__container {
+		grid-template-rows: none !important;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li:not(.has-child) {
+		padding-block: 5px;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li:not(.has-child)::before {
+		width: 38px;
+		height: 38px;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container::before {
+		margin: 20px 0 20px 18px;
+	}
+
+	/* Sfaturi și Despre, una sub alta, ca linkurile lungi să încapă pe ecran. */
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li.has-child:nth-child(9),
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li.has-child:nth-child(10) {
+		grid-column: 1 / -1 !important;
 		margin-top: 22px;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__container > li.has-child:nth-child(9) {
+		grid-row: 9 !important;
 	}
 
 	.trasee-meniu .is-menu-open .wp-block-navigation__container > li.has-child:nth-child(10) {
-		grid-column: 2 !important;
-		grid-row: 9 !important;
-		margin-top: 22px;
+		grid-row: 10 !important;
+	}
+
+	.trasee-meniu .is-menu-open .wp-block-navigation__submenu-container {
+		white-space: normal !important;
 	}
 
 	.trasee-meniu .is-menu-open li.has-child:nth-child(10) .wp-block-navigation__submenu-container {
-		flex-direction: column !important;
+		flex-direction: row !important;
+		flex-wrap: wrap;
+		gap: 0 20px !important;
 	}
 
 	.trasee-meniu .is-menu-open .wp-block-navigation__container::after {
-		grid-row: 10;
+		grid-row: 11;
 	}
 }
 
@@ -2079,4 +2105,3 @@ dl.trasee-fisa.trasee-fisa dd {
 	transition: background-color 0.25s, box-shadow 0.25s;
 }
 
-/* Reurcat după deploy-ul care l-a lăsat gol. */
