@@ -2687,3 +2687,217 @@ body:has(.trasee-meniu .is-menu-open) .cmplz-manage-consent {
 	justify-content: flex-start !important;
 	text-align: left;
 }
+
+/* ---------- Catalogul de trasee: filtre și carduri (P1) ---------- */
+
+main .trasee-catalog .trasee-filtre {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 14px;
+	margin-bottom: 10px;
+	padding: clamp(16px, 2.4vw, 24px);
+	border-radius: var(--trasee-raza);
+	background: var(--wp--preset--color--accent-5, #EEF2F5);
+}
+
+main .trasee-catalog .trasee-filtre label {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+	color: #4A5862;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+main .trasee-catalog .trasee-filtre select {
+	width: 100%;
+	min-height: 50px;
+	color: #0C151C;
+	font-size: 1rem;
+	font-weight: 500;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+main .trasee-catalog .trasee-rezultate {
+	margin: 0 0 18px;
+	color: #4A5862;
+	font-size: 0.9rem;
+}
+
+/* Cardul: poza pe tot cardul, fără arcadă și fără fundalul din colțuri. */
+main .trasee-catalog .trasee-card {
+	border-radius: var(--trasee-raza) !important;
+	background: #0C151C !important;
+}
+
+main .trasee-catalog .trasee-card .trasee-card-imagine img,
+main .trasee-catalog .trasee-card .trasee-card-imagine {
+	border-radius: 0 !important;
+}
+
+main .trasee-catalog .trasee-card .trasee-card-imagine img {
+	object-fit: cover;
+}
+
+main .trasee-catalog .trasee-card .trasee-card-imagine::after {
+	background: linear-gradient(rgb(12 21 28 / 0.25), transparent 28%, transparent 40%, rgb(12 21 28 / 0.92) 82%);
+}
+
+main .trasee-catalog .trasee-card-continut {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+main .trasee-catalog .trasee-card h3 {
+	margin: 0;
+}
+
+main .trasee-catalog .trasee-card-continut > h3,
+main .trasee-catalog .trasee-card-link {
+	flex: none;
+}
+
+/* Etichetele: masivul și dificultatea. */
+main .trasee-catalog p.trasee-card-etichete {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+}
+
+.trasee-card-etichete span {
+	padding: 5px 12px;
+	border-radius: 99px;
+	background: rgb(255 255 255 / 0.18);
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+	color: #FFFFFF;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+}
+
+.trasee-card-etichete .trasee-dificultate--usor { background: #2F8F5B; }
+.trasee-card-etichete .trasee-dificultate--mediu { background: #C98A2E; }
+.trasee-card-etichete .trasee-dificultate--dificil { background: var(--trasee-rosu, #D63B2F); }
+
+/* Distanța și durata, ca cifre mari una lângă alta. */
+main .trasee-catalog .trasee-card-date {
+	display: flex;
+	gap: 28px;
+	margin: 0;
+	padding: 12px 0 0;
+	border-top: 1px solid rgb(255 255 255 / 0.22);
+	align-self: stretch;
+}
+
+.trasee-card-date dt {
+	color: #B8C4CB;
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.trasee-card-date dd {
+	margin: 2px 0 0;
+	color: #FFFFFF;
+	font-size: 1.2rem;
+	font-weight: 800;
+}
+
+main .trasee-catalog .trasee-card .trasee-card-link {
+	position: relative;
+	z-index: 2;
+	display: inline-flex;
+	gap: 8px;
+	margin-top: 4px;
+	padding: 10px 20px;
+	border-radius: 99px;
+	background: #FFFFFF;
+	color: #0C151C;
+	font-size: 0.95rem;
+	font-weight: 700;
+	text-decoration: none;
+	transition: background 0.2s;
+}
+
+main .trasee-catalog .trasee-card .trasee-card-link:hover {
+	background: var(--trasee-nisip);
+}
+
+@media (max-width: 700px) {
+	main .trasee-catalog .trasee-filtre {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 12px;
+	}
+
+	main .trasee-catalog .trasee-filtre label:first-child {
+		grid-column: 1 / -1;
+	}
+
+	main .trasee-catalog .trasee-filtre select {
+		min-height: 46px;
+		padding: 0 0.8rem;
+		font-size: 0.95rem;
+	}
+
+	main .trasee-catalog .trasee-grila {
+		gap: 18px !important;
+	}
+
+	main .trasee-catalog .trasee-card {
+		min-height: 400px;
+		padding: 22px !important;
+	}
+
+	main .trasee-catalog .trasee-card h3 {
+		font-size: 1.45rem !important;
+	}
+}
+
+/* Bara de sus pe telefon, puțin mai joasă. */
+@media (max-width: 781px) {
+	:root {
+		--trasee-antet: 54px;
+	}
+
+	.trasee-header.trasee-header {
+		padding-top: 6px !important;
+		padding-bottom: 6px !important;
+	}
+}
+
+/* Despre noi: lista de sarcini din cardul fiecărui membru. */
+main .trasee-card ul.trasee-echipa-sarcini {
+	display: grid;
+	gap: 8px;
+	margin: 14px 0 0;
+	padding: 14px 0 0;
+	border-top: 1px solid rgb(12 21 28 / 0.12);
+	list-style: none;
+	font-size: 0.92rem;
+	line-height: 1.45;
+}
+
+main .trasee-card ul.trasee-echipa-sarcini li {
+	position: relative;
+	padding-left: 22px;
+}
+
+main .trasee-card ul.trasee-echipa-sarcini li::before {
+	content: "";
+	position: absolute;
+	top: 0.5em;
+	left: 2px;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--trasee-nisip, #D2A567);
+}

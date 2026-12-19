@@ -166,30 +166,34 @@ function trasee_sc_catalog_trasee( $atts ) {
 
 					<div class="trasee-card-continut">
 
+						<?php // Masivul și dificultatea apar ca etichete deasupra titlului. ?>
+						<p class="trasee-card-etichete">
+							<?php if ( $masiv_nume !== '' ) : ?>
+								<span class="trasee-card-masiv"><?php echo esc_html( $masiv_nume ); ?></span>
+							<?php endif; ?>
+							<?php if ( $dificultate_nume !== '' ) : ?>
+								<span class="trasee-card-dificultate trasee-dificultate--<?php echo esc_attr( $dificultate_slug ); ?>"><?php echo esc_html( $dificultate_nume ); ?></span>
+							<?php endif; ?>
+						</p>
+
 						<h3>
 							<a href="<?php echo esc_url( get_permalink( $post_id ) ); ?>">
 								<?php echo esc_html( get_the_title( $post_id ) ); ?>
 							</a>
 						</h3>
 
-						<?php if ( $masiv_nume !== '' ) : ?>
-							<p>Masiv: <?php echo esc_html( $masiv_nume ); ?></p>
-						<?php endif; ?>
-
-						<?php if ( $dificultate_nume !== '' ) : ?>
-							<p>Dificultate: <?php echo esc_html( $dificultate_nume ); ?></p>
-						<?php endif; ?>
-
-						<?php if ( is_numeric( $distanta ) ) : ?>
-							<p>Distanță: <?php echo esc_html( $distanta ); ?> km</p>
-						<?php endif; ?>
-
-						<?php if ( is_numeric( $durata ) ) : ?>
-							<p>Durată: <?php echo esc_html( $durata ); ?> ore</p>
-						<?php endif; ?>
+						<?php // Distanța și durata, una lângă alta. ?>
+						<dl class="trasee-card-date">
+							<?php if ( is_numeric( $distanta ) ) : ?>
+								<div><dt>Distanță</dt><dd><?php echo esc_html( $distanta ); ?> km</dd></div>
+							<?php endif; ?>
+							<?php if ( is_numeric( $durata ) ) : ?>
+								<div><dt>Durată</dt><dd><?php echo esc_html( $durata ); ?> ore</dd></div>
+							<?php endif; ?>
+						</dl>
 
 						<a class="trasee-card-link" href="<?php echo esc_url( get_permalink( $post_id ) ); ?>">
-							Vezi traseul
+							Vezi traseul <span aria-hidden="true">→</span>
 						</a>
 
 					</div>
