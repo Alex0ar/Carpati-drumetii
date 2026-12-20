@@ -39,6 +39,11 @@ function trasee_core_inregistreaza_resurse() {
 	wp_register_script( 'trasee-planificator', TRASEE_CORE_URL . 'assets/js/planificator.js', array( 'trasee-meteo' ), (string) filemtime( TRASEE_CORE_DIR . 'assets/js/planificator.js' ), true );
 	wp_register_style( 'trasee-planificator', TRASEE_CORE_URL . 'assets/css/planificator.css', array(), (string) filemtime( TRASEE_CORE_DIR . 'assets/css/planificator.css' ) );
 
+	// Marcaje (P1): scena 3D (Three.js se încarcă din script, doar când e nevoie) și mini-testul.
+	wp_register_script( 'trasee-marcaje-3d', TRASEE_CORE_URL . 'assets/js/marcaje-3d.js', array(), (string) filemtime( TRASEE_CORE_DIR . 'assets/js/marcaje-3d.js' ), true );
+	wp_register_script( 'trasee-marcaje-test', TRASEE_CORE_URL . 'assets/js/marcaje-test.js', array(), (string) filemtime( TRASEE_CORE_DIR . 'assets/js/marcaje-test.js' ), true );
+	wp_register_style( 'trasee-marcaje', TRASEE_CORE_URL . 'assets/css/marcaje.css', array(), (string) filemtime( TRASEE_CORE_DIR . 'assets/css/marcaje.css' ) );
+
 	wp_register_style( 'trasee-core', TRASEE_CORE_URL . 'assets/css/trasee-core.css', array(), $v );
 }
 add_action( 'init', 'trasee_core_inregistreaza_resurse' );

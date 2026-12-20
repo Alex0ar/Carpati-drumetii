@@ -1,0 +1,346 @@
+/*
+ * Ghid marcaje (P1): scena 3D, alegerile și mini-testul.
+ */
+
+.trasee-marcaje-3d,
+.trasee-marcaje-test {
+	--m-inchis: #0C151C;
+	--m-nisip: var(--trasee-nisip, #D2A567);
+	--m-gri: #4A5862;
+	--m-deschis: var(--wp--preset--color--accent-5, #EEF2F5);
+	--m-raza: var(--trasee-raza, 22px);
+	margin-block: clamp(40px, 6vw, 80px);
+}
+
+.trasee-marcaje-eticheta {
+	margin: 0 0 6px;
+	color: #85561B;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+/* Scena și panoul */
+
+.trasee-marcaje-3d {
+	display: grid;
+	gap: clamp(20px, 3vw, 40px);
+	align-items: center;
+}
+
+@media (min-width: 900px) {
+	.trasee-marcaje-3d {
+		grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+	}
+}
+
+.trasee-marcaje-scena {
+	position: relative;
+	overflow: hidden;
+	aspect-ratio: 4 / 3;
+	border-radius: var(--m-raza);
+	background:
+		linear-gradient(180deg, #c9d6df 0%, #dfe6ea 55%, #7d8a5a 56%, #6b7744 100%);
+	box-shadow: 0 30px 60px -32px rgb(12 21 28 / 0.6);
+	touch-action: pan-y;
+}
+
+@media (max-width: 899px) {
+	.trasee-marcaje-scena {
+		aspect-ratio: 1 / 1;
+	}
+}
+
+.trasee-marcaje-scena canvas {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100% !important;
+	height: 100% !important;
+	cursor: grab;
+	outline: none;
+}
+
+.trasee-marcaje-scena canvas:active {
+	cursor: grabbing;
+}
+
+.trasee-marcaje-scena canvas:focus-visible {
+	box-shadow: inset 0 0 0 3px var(--m-nisip);
+}
+
+/* Varianta plană: marcajul mare, vopsit pe o „stâncă”. Rămâne dacă 3D-ul nu pornește. */
+.trasee-marcaje-plan {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+}
+
+.trasee-marcaje-plan svg {
+	width: min(42%, 180px);
+	height: auto;
+	filter: drop-shadow(0 14px 18px rgb(12 21 28 / 0.35));
+}
+
+.trasee-marcaje-scena.is-3d .trasee-marcaje-plan {
+	display: none;
+}
+
+.trasee-marcaje-indiciu {
+	position: absolute;
+	left: 50%;
+	bottom: 14px;
+	margin: 0;
+	padding: 6px 14px;
+	border-radius: 99px;
+	background: rgb(12 21 28 / 0.7);
+	color: #FFFFFF;
+	font-size: 0.82rem;
+	font-weight: 600;
+	pointer-events: none;
+	transform: translateX(-50%);
+}
+
+.trasee-marcaje-panou h2 {
+	margin: 0 0 12px;
+	font-size: clamp(1.8rem, 3vw, 2.6rem);
+	letter-spacing: -0.03em;
+	line-height: 1.05;
+}
+
+.trasee-marcaje-panou > p {
+	color: var(--m-gri);
+}
+
+.trasee-marcaje-alegere {
+	margin: 18px 0 0;
+	padding: 0;
+	border: 0;
+}
+
+.trasee-marcaje-alegere legend {
+	margin-bottom: 8px;
+	color: var(--m-gri);
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.trasee-marcaje-alegere label {
+	position: relative;
+	display: inline-block;
+	margin: 0 6px 8px 0;
+	cursor: pointer;
+}
+
+.trasee-marcaje-alegere input {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+}
+
+.trasee-marcaje-alegere span {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 0 16px 0 8px;
+	border: 1px solid #C9D2D8;
+	border-radius: 99px;
+	background: #FFFFFF;
+	font-weight: 600;
+	transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.trasee-marcaje-alegere--culori span {
+	padding-left: 12px;
+}
+
+.trasee-marcaje-alegere span svg {
+	flex: none;
+	border-radius: 4px;
+}
+
+.trasee-marcaje-alegere i {
+	display: inline-block;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.6);
+}
+
+.trasee-marcaje-alegere input:checked + span {
+	border-color: var(--m-inchis);
+	background: var(--m-inchis);
+	color: #FFFFFF;
+}
+
+.trasee-marcaje-alegere input:focus-visible + span {
+	outline: 2px solid var(--m-nisip);
+	outline-offset: 2px;
+}
+
+.trasee-marcaje-sens {
+	margin-top: 18px;
+	padding: 18px 20px;
+	border-left: 3px solid var(--m-nisip);
+	border-radius: 0 16px 16px 0;
+	background: var(--m-deschis);
+}
+
+.trasee-marcaje-sens h3 {
+	margin: 0 0 4px;
+	font-size: 1.35rem;
+}
+
+.trasee-marcaje-sens p {
+	margin: 0;
+}
+
+.trasee-marcaje-mic {
+	margin-top: 8px !important;
+	color: var(--m-gri);
+	font-size: 0.9rem;
+}
+
+/* Mini-testul */
+
+.trasee-marcaje-test h2 {
+	margin: 0 0 20px;
+	font-size: clamp(1.8rem, 3vw, 2.6rem);
+	letter-spacing: -0.03em;
+}
+
+.trasee-marcaje-intrebari {
+	display: grid;
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.trasee-marcaje-intrebare {
+	display: grid;
+	gap: 18px;
+	align-items: center;
+	padding: clamp(16px, 2.4vw, 24px);
+	border-radius: var(--m-raza);
+	background: var(--m-deschis);
+	transition: box-shadow 0.3s;
+}
+
+@media (min-width: 760px) {
+	.trasee-marcaje-intrebare {
+		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+	}
+}
+
+.trasee-marcaje-intrebare.is-bine {
+	box-shadow: inset 0 0 0 2px #3E9A70;
+}
+
+.trasee-marcaje-intrebare.is-gresit {
+	box-shadow: inset 0 0 0 2px #C9473F;
+}
+
+.trasee-marcaje-desen svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 14px;
+}
+
+.trasee-marcaje-situatie {
+	margin: 0 0 12px;
+	font-size: 1.1rem;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.trasee-marcaje-situatie span {
+	display: block;
+	margin-bottom: 4px;
+	color: var(--m-gri);
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+}
+
+.trasee-marcaje-variante {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.trasee-marcaje-variante button {
+	min-height: 44px;
+	padding: 0 18px;
+	border: 1px solid #C9D2D8;
+	border-radius: 99px;
+	background: #FFFFFF;
+	color: var(--m-inchis);
+	font-size: 0.95rem;
+	font-weight: 600;
+	text-align: left;
+	cursor: pointer;
+	transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.trasee-marcaje-variante button:hover:not(:disabled) {
+	border-color: var(--m-inchis);
+}
+
+.trasee-marcaje-variante button:disabled {
+	cursor: default;
+	opacity: 0.55;
+}
+
+.trasee-marcaje-variante button.is-corect {
+	border-color: #3E9A70;
+	background: #3E9A70;
+	color: #FFFFFF;
+	opacity: 1;
+}
+
+.trasee-marcaje-variante button.is-gresit {
+	border-color: #C9473F;
+	background: #C9473F;
+	color: #FFFFFF;
+	opacity: 1;
+}
+
+.trasee-marcaje-raspuns {
+	margin-top: 12px;
+}
+
+.trasee-marcaje-raspuns summary {
+	color: var(--m-gri);
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.trasee-marcaje-test.is-js .trasee-marcaje-raspuns:not([open]) {
+	display: none;
+}
+
+.trasee-marcaje-raspuns p {
+	margin: 6px 0 0;
+}
+
+.trasee-marcaje-scor {
+	margin-top: 16px;
+	font-size: 1.15rem;
+	font-weight: 700;
+}
+
+/* Pe paginile „editoriale” (titlul în stânga, textul în dreapta), secțiunile interactive
+ * ocupă toată lățimea, ca scena și testul să aibă loc. */
+.trasee-editorial main .entry-content > :is(.trasee-marcaje-3d, .trasee-marcaje-test) {
+	grid-column: 1 / -1;
+	margin-block: clamp(40px, 6vw, 80px) !important;
+	font-size: 1rem;
+}

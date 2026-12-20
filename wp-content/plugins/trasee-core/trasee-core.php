@@ -37,4 +37,5 @@ require_once TRASEE_CORE_DIR . 'includes/shortcode-catalog-trasee.php';     // P
 require_once TRASEE_CORE_DIR . 'includes/shortcode-fisa-traseu.php';        // P4.
 require_once TRASEE_CORE_DIR . 'includes/shortcode-descarcare-gpx.php';     // P2.
 require_once TRASEE_CORE_DIR . 'includes/shortcode-planificator-tura.php';  // P5.
+require_once TRASEE_CORE_DIR . 'includes/shortcode-marcaje.php';            // P1: [marcaje_3d], [marcaje_test].
 
