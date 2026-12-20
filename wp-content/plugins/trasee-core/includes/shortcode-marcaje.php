@@ -153,15 +153,15 @@ function trasee_marcaje_intrebari() {
 				array( 'Creasta', 'banda', 'rosu', 'stanga' ),
 				array( 'Izvor', 'punct', 'rosu', 'dreapta' ),
 			),
-			'variante'  => array( 'Urmez punctul roșu', 'Urmez banda roșie', 'Oricare, au aceeași culoare' ),
-			'corect'    => 1,
+			'variante'  => array( 'Urmez banda roșie', 'Urmez punctul roșu', 'Oricare, au aceeași culoare' ),
+			'corect'    => 0,
 			'explicatie' => 'Banda marchează traseul principal. Aceeași culoare nu înseamnă același traseu: forma contează.',
 		),
 		array(
 			'situatie'  => 'Mergi de 10 minute și nu ai mai văzut niciun marcaj. Ceața se îndesește.',
 			'sageti'    => array(),
-			'variante'  => array( 'Continui, sigur apare unul', 'Te întorci la ultimul marcaj văzut', 'Tai drumul direct spre vale' ),
-			'corect'    => 1,
+			'variante'  => array( 'Continui, sigur apare unul', 'Tai drumul direct spre vale', 'Te întorci la ultimul marcaj văzut' ),
+			'corect'    => 2,
 			'explicatie' => 'Te întorci la ultimul semn sigur și verifici poziția pe hartă. Scurtăturile în ceață sunt cea mai des întâlnită greșeală.',
 		),
 	);
@@ -175,8 +175,8 @@ function trasee_marcaje_intrebari() {
  */
 function trasee_indicator_svg( $sageti ) {
 	if ( ! $sageti ) {
-		// Ceața: un decor fără semne.
-		return '<svg viewBox="0 0 360 180" role="img" aria-label="Potecă în ceață, fără marcaje"><defs><linearGradient id="trasee-ceata" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd6db"/><stop offset="1" stop-color="#eef1f3"/></linearGradient></defs><rect width="360" height="180" fill="url(#trasee-ceata)"/><path d="M0 150 C80 120 170 160 360 128 V180 H0z" fill="#b9c2c8"/><path d="M150 180 C160 150 170 130 190 110" stroke="#8b949a" stroke-width="10" fill="none" stroke-linecap="round" opacity=".6"/><g fill="#fff" opacity=".75"><ellipse cx="80" cy="90" rx="90" ry="22"/><ellipse cx="250" cy="70" rx="110" ry="26"/></g></svg>';
+		// Ceața: o potecă printre brazi, fără semne.
+		return '<svg viewBox="0 0 360 180" role="img" aria-label="Potecă printre brazi care se pierde în ceață, fără niciun marcaj"><defs><linearGradient id="trasee-ceata-cer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3ced5"/><stop offset="1" stop-color="#eef2f4"/></linearGradient><linearGradient id="trasee-ceata-strat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7f8" stop-opacity="0"/><stop offset=".5" stop-color="#f4f7f8" stop-opacity=".92"/><stop offset="1" stop-color="#f4f7f8" stop-opacity="0"/></linearGradient></defs><rect width="360" height="180" rx="14" fill="url(#trasee-ceata-cer)"/><path d="M0 92 L58 50 L96 74 L150 30 L206 76 L252 52 L310 84 L360 62 V130 H0z" fill="#b3c0c8"/><path d="M18.9 107 h2.1 V112 h-2.1z M20 64 L26 86 H14z M20 76 L28 99 H12z M20 87 L30 109 H10z" fill="#93a5a8"/><path d="M47.1 108 h1.8 V112 h-1.8z M48 72 L53 90 H43z M48 82 L55 101 H41z M48 91 L56 109 H40z" fill="#93a5a8"/><path d="M74.9 107 h2.3 V112 h-2.3z M76 60 L82 84 H70z M76 72 L85 97 H67z M76 85 L86 108 H66z" fill="#93a5a8"/><path d="M111.2 108 h1.7 V112 h-1.7z M112 74 L117 91 H107z M112 83 L118 101 H106z M112 92 L120 109 H104z" fill="#93a5a8"/><path d="M139.0 108 h1.9 V112 h-1.9z M140 68 L145 88 H135z M140 79 L147 100 H133z M140 89 L149 109 H131z" fill="#93a5a8"/><path d="M221.1 108 h1.8 V112 h-1.8z M222 70 L227 89 H217z M222 80 L229 100 H215z M222 90 L230 109 H214z" fill="#93a5a8"/><path d="M248.9 107 h2.2 V112 h-2.2z M250 62 L256 85 H244z M250 74 L258 98 H242z M250 86 L260 108 H240z" fill="#93a5a8"/><path d="M283.1 108 h1.8 V112 h-1.8z M284 72 L289 90 H279z M284 82 L291 101 H277z M284 91 L292 109 H276z" fill="#93a5a8"/><path d="M310.8 107 h2.4 V112 h-2.4z M312 58 L319 83 H305z M312 71 L321 97 H303z M312 84 L323 108 H301z" fill="#93a5a8"/><path d="M341.0 108 h1.9 V112 h-1.9z M342 68 L347 88 H337z M342 79 L349 100 H335z M342 89 L351 109 H333z" fill="#93a5a8"/><rect y="66" width="360" height="62" fill="url(#trasee-ceata-strat)"/><path d="M0 124 C70 108 130 112 182 110 C240 108 300 112 360 122 V180 H0z" fill="#8fa08d"/><path d="M112 180 C140 158 206 152 202 136 C199 124 172 124 178 110 L185 110 C184 121 222 122 226 136 C231 154 196 160 190 180z" fill="#d9c7a2"/><path d="M90.5 131 h2.9 V138 h-2.9z M92 72 L100 102 H84z M92 88 L103 120 H81z M92 104 L105 133 H79z" fill="#55706a"/><path d="M266.4 133 h3.2 V140 h-3.2z M268 68 L277 101 H259z M268 85 L280 120 H256z M268 103 L282 135 H254z" fill="#55706a"/><path d="M123.0 125 h2.0 V130 h-2.0z M124 84 L130 105 H118z M124 95 L132 117 H116z M124 106 L133 127 H115z" fill="#55706a"/><rect y="92" width="360" height="52" fill="url(#trasee-ceata-strat)"/><path d="M31.4 164 h5.2 V176 h-5.2z M34 58 L49 112 H19z M34 86 L53 143 H15z M34 115 L58 168 H10z" fill="#213f3a"/><path d="M319.2 165 h5.6 V178 h-5.6z M322 50 L338 109 H306z M322 81 L343 142 H301z M322 111 L348 169 H296z" fill="#213f3a"/><path d="M72.4 171 h3.3 V178 h-3.3z M74 104 L83 138 H65z M74 122 L86 157 H62z M74 140 L89 173 H59z" fill="#213f3a"/></svg>';
 	}
 	// Stâlpul e la x = 180; textul săgeții din stânga se aliniază la dreapta, ca să nu treacă peste stâlp.
 	$svg  = '<svg viewBox="0 0 360 180" role="img" aria-label="Stâlp indicator cu două săgeți: ' . esc_attr( implode( ', ', wp_list_pluck( $sageti, 0 ) ) ) . '">';

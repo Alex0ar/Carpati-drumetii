@@ -13,6 +13,9 @@
 	var VARF = 487 / 1440;
 	var PROPORTIE = 1920 / 1440;
 	var asteapta = false;
+	var creasta = erou.querySelectorAll( '.trasee-erou-strat' )[ 1 ];
+	var tinta = { x: 0, y: 0 };
+	var acum = { x: 0, y: 0 };
 
 	function aseaza() {
 		var latime = erou.clientWidth;
@@ -28,17 +31,40 @@
 
 	function deruleaza() {
 		asteapta = false;
-		if ( ! linistit && window.scrollY < window.innerHeight ) {
-			titlu.style.transform = 'translateY(' + window.scrollY * 0.5 + 'px)';
+		if ( linistit || window.scrollY >= erou.clientHeight ) {
+			return;
+		}
+		acum.x += ( tinta.x - acum.x ) * 0.09;
+		acum.y += ( tinta.y - acum.y ) * 0.09;
+		titlu.style.transform = 'translate3d(' + acum.x * -16 + 'px,' + ( window.scrollY * 0.92 + acum.y * -8 ) + 'px,0)';
+		if ( creasta ) {
+			creasta.style.transform = 'translate3d(' + acum.x * 12 + 'px,' + acum.y * 5 + 'px,0) scale(1.03)';
+		}
+		if ( Math.abs( tinta.x - acum.x ) + Math.abs( tinta.y - acum.y ) > 0.002 ) {
+			cere();
 		}
 	}
 
-	window.addEventListener( 'scroll', function () {
+	function cere() {
 		if ( ! asteapta ) {
 			asteapta = true;
 			window.requestAnimationFrame( deruleaza );
 		}
-	}, { passive: true } );
+	}
+
+	window.addEventListener( 'scroll', cere, { passive: true } );
+	if ( ! linistit && window.matchMedia( '(hover: hover) and (pointer: fine)' ).matches ) {
+		erou.addEventListener( 'pointermove', function ( e ) {
+			tinta.x = e.clientX / window.innerWidth * 2 - 1;
+			tinta.y = e.clientY / window.innerHeight * 2 - 1;
+			cere();
+		} );
+		erou.addEventListener( 'pointerleave', function () {
+			tinta.x = 0;
+			tinta.y = 0;
+			cere();
+		} );
+	}
 	window.addEventListener( 'resize', aseaza );
 
 	aseaza();

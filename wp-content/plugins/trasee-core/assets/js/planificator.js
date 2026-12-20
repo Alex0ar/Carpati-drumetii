@@ -22,7 +22,9 @@
 	const KCAL_PE_ORA = 250;
 
 	function durata( minute ) {
-		return Math.floor( minute / 60 ) + ' h ' + ( minute % 60 ) + ' min';
+		const ore = Math.floor( minute / 60 );
+		const rest = minute % 60;
+		return [ ore ? ore + ' h' : '', rest || ! ore ? rest + ' min' : '' ].filter( Boolean ).join( ' ' );
 	}
 
 	function nr( valoare ) {

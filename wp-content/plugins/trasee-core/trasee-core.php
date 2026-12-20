@@ -40,4 +40,6 @@ require_once TRASEE_CORE_DIR . 'includes/shortcode-planificator-tura.php';  // P
 require_once TRASEE_CORE_DIR . 'includes/shortcode-marcaje.php';            // P1: [marcaje_3d], [marcaje_test].
 require_once TRASEE_CORE_DIR . 'includes/shortcode-echipament.php';         // P1: [rucsac_interactiv], [straturi].
 require_once TRASEE_CORE_DIR . 'includes/shortcode-meteo-traseu.php';      // P1: [meteo_traseu].
-
+if ( is_readable( TRASEE_CORE_DIR . 'includes/asezare-sectiuni.php' ) ) {
+	require_once TRASEE_CORE_DIR . 'includes/asezare-sectiuni.php';
+}

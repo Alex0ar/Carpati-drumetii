@@ -395,3 +395,7 @@
 		max-width: 170px;
 	}
 }
+
+.entry-content:has(.trasee-rucsac-x.is-js) .trasee-lista-simpla {
+	display: none;
+}
