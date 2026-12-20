@@ -205,3 +205,5 @@ function trasee_sc_straturi() {
 	return ob_get_clean();
 }
 add_shortcode( 'straturi', 'trasee_sc_straturi' );
+
+// Reurcat: primul deploy l-a lăsat gol pe server (InfinityFree).

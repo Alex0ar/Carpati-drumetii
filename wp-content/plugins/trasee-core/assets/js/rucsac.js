@@ -149,3 +149,5 @@
 		arata( 1 );
 	} );
 }() );
+
+// Reurcat: primul deploy l-a lăsat gol pe server (InfinityFree).
