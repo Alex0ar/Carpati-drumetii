@@ -359,7 +359,7 @@
 			'<strong>' + esc( Math.round( z.min ) ) + '° / ' + esc( Math.round( z.max ) ) + '°</strong>' +
 			'<em>' + esc( window.TraseeMeteo.descriere( z.cod ) ) + '</em>' +
 			'<small>Se simte ca ' + esc( Math.round( z.resimtitMin ) ) + '° · vânt ' + esc( Math.round( z.vant ) ) + ' km/h, rafale ' + esc( Math.round( z.rafale ) ) + ' · ' +
-			( z.zapada > 0 ? esc( Math.round( z.zapada ) ) + ' cm zăpadă' : esc( Math.round( z.precipitatii * 10 ) / 10 ) + ' mm' ) + '</small>' +
+			( z.zapada >= 0.5 ? esc( Math.round( z.zapada ) ) + ' cm zăpadă' : z.zapada > 0 ? 'urme de zăpadă' : esc( nr( z.precipitatii ) ) + ' mm' ) + '</small>' +
 			'</div>';
 	}
 

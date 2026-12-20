@@ -35,8 +35,11 @@
 	}
 
 	function precipitatii( z ) {
-		if ( z.zapada > 0 ) {
+		if ( z.zapada >= 0.5 ) {
 			return r( z.zapada ) + ' cm zăpadă';
+		}
+		if ( z.zapada > 0 ) {
+			return 'urme de zăpadă';
 		}
 		if ( z.precipitatii > 0 ) {
 			return ( Math.round( z.precipitatii * 10 ) / 10 ).toLocaleString( 'ro-RO' ) + ' mm';
