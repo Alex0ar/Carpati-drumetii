@@ -37,6 +37,8 @@ function trasee_core_inregistreaza_resurse() {
 	// Prognoza Open-Meteo (P1): folosită de planificator și de [meteo_traseu].
 	wp_register_script( 'trasee-meteo', TRASEE_CORE_URL . 'assets/js/meteo.js', array(), (string) filemtime( TRASEE_CORE_DIR . 'assets/js/meteo.js' ), true );
 	wp_register_script( 'trasee-planificator', TRASEE_CORE_URL . 'assets/js/planificator.js', array( 'trasee-meteo' ), (string) filemtime( TRASEE_CORE_DIR . 'assets/js/planificator.js' ), true );
+	wp_register_script( 'trasee-meteo-traseu', TRASEE_CORE_URL . 'assets/js/meteo-traseu.js', array( 'trasee-meteo' ), (string) filemtime( TRASEE_CORE_DIR . 'assets/js/meteo-traseu.js' ), true );
+	wp_register_style( 'trasee-meteo', TRASEE_CORE_URL . 'assets/css/meteo.css', array(), (string) filemtime( TRASEE_CORE_DIR . 'assets/css/meteo.css' ) );
 	wp_register_style( 'trasee-planificator', TRASEE_CORE_URL . 'assets/css/planificator.css', array(), (string) filemtime( TRASEE_CORE_DIR . 'assets/css/planificator.css' ) );
 
 	// Marcaje (P1): scena 3D (Three.js se încarcă din script, doar când e nevoie) și mini-testul.

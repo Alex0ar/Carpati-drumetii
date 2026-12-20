@@ -1,0 +1,214 @@
+/*
+ * [meteo_traseu] (P1): vremea pe pagina traseului.
+ */
+
+.trasee-meteo {
+	--v-inchis: #0C151C;
+	--v-nisip: var(--trasee-nisip, #D2A567);
+	--v-gri: #4A5862;
+	--v-raza: var(--trasee-raza, 22px);
+	box-sizing: border-box;
+	margin-block: clamp(32px, 5vw, 64px) !important;
+	padding: clamp(20px, 3.4vw, 40px);
+	border-radius: var(--v-raza);
+	background: var(--wp--preset--color--accent-5, #EEF2F5);
+	color: var(--v-inchis);
+}
+
+.trasee-meteo-cap {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	justify-content: space-between;
+	gap: 14px 24px;
+	margin-bottom: 20px;
+}
+
+.trasee-meteo-eticheta {
+	margin: 0 0 4px;
+	color: #85561B;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.trasee-meteo h2 {
+	margin: 0;
+	font-size: clamp(1.6rem, 3vw, 2.4rem);
+	letter-spacing: -0.03em;
+	line-height: 1.05;
+}
+
+.trasee-meteo-verdict {
+	display: grid;
+	gap: 2px;
+	margin: 0;
+	padding: 10px 16px;
+	border-radius: 14px;
+	font-size: 0.92rem;
+}
+
+.trasee-meteo-verdict strong {
+	font-size: 1.05rem;
+}
+
+.trasee-meteo-verdict--bine { background: #DDEFE4; color: #1E5A3A; }
+.trasee-meteo-verdict--atentie { background: #F4E5CC; color: #6B4A1F; }
+.trasee-meteo-verdict--amana { background: #F6D9D6; color: #7D211B; }
+
+.trasee-meteo-acum {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
+}
+
+@media (max-width: 640px) {
+	.trasee-meteo-acum {
+		grid-template-columns: 1fr;
+	}
+}
+
+.trasee-meteo-punct {
+	padding: clamp(16px, 2.4vw, 24px);
+	border-radius: 18px;
+	background: #FFFFFF;
+}
+
+.trasee-meteo-punct:last-child {
+	background: var(--v-inchis);
+	color: #FFFFFF;
+}
+
+.trasee-meteo-loc {
+	margin: 0;
+	color: var(--v-gri);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.trasee-meteo-punct:last-child .trasee-meteo-loc,
+.trasee-meteo-punct:last-child dt {
+	color: #9FB0BB;
+}
+
+.trasee-meteo-temp {
+	margin: 6px 0 0;
+	font-size: clamp(2.6rem, 5vw, 3.6rem);
+	font-weight: 800;
+	letter-spacing: -0.04em;
+	line-height: 1;
+}
+
+.trasee-meteo-stare {
+	margin: 2px 0 14px;
+	font-weight: 600;
+}
+
+.trasee-meteo-punct dl {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px 14px;
+	margin: 0;
+}
+
+.trasee-meteo-punct dt {
+	color: var(--v-gri);
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+
+.trasee-meteo-punct dd {
+	margin: 0;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.trasee-meteo-tabel {
+	overflow-x: auto;
+	margin-top: 14px;
+	border-radius: 18px;
+	background: #FFFFFF;
+}
+
+.trasee-meteo-tabel table {
+	width: 100%;
+	min-width: 660px;
+	border-collapse: collapse;
+	font-size: 0.92rem;
+}
+
+.trasee-meteo-tabel caption {
+	padding: 14px 16px 4px;
+	font-weight: 800;
+	text-align: left;
+}
+
+.trasee-meteo-tabel :is(th, td) {
+	padding: 10px 16px;
+	border-bottom: 1px solid #E2E8EC;
+	text-align: left;
+	vertical-align: top;
+	font-variant-numeric: tabular-nums;
+}
+
+.trasee-meteo-tabel thead th {
+	color: var(--v-gri);
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.trasee-meteo-tabel tbody tr:last-child :is(th, td) {
+	border-bottom: 0;
+}
+
+.trasee-meteo-tabel small {
+	display: block;
+	color: var(--v-gri);
+	font-size: 0.78rem;
+	font-weight: 400;
+}
+
+.trasee-meteo-pastila {
+	display: inline-block;
+	padding: 3px 10px;
+	border-radius: 99px;
+	font-size: 0.8rem;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.trasee-meteo-pastila--bine { background: #DDEFE4; color: #1E5A3A; }
+.trasee-meteo-pastila--atentie { background: #F4E5CC; color: #6B4A1F; }
+.trasee-meteo-pastila--amana { background: #F6D9D6; color: #7D211B; }
+
+.trasee-meteo-actualizat,
+.trasee-meteo-nota {
+	margin: 12px 0 0;
+	color: var(--v-gri);
+	font-size: 0.85rem;
+}
+
+.trasee-meteo-nota a {
+	color: inherit;
+}
+
+.trasee-meteo-plan {
+	display: inline-block;
+	margin-left: 4px;
+	color: var(--v-inchis) !important;
+	font-weight: 700;
+}
+
+.trasee-meteo-asteapta,
+.trasee-meteo-eroare {
+	margin: 0;
+	padding: 22px;
+	border-radius: 18px;
+	background: #FFFFFF;
+}
