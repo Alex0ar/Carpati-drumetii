@@ -1,0 +1,397 @@
+/*
+ * Echipament (P1): rucsacul interactiv și cele 3 straturi.
+ */
+
+.trasee-rucsac-x,
+.trasee-straturi {
+	--r-inchis: #0C151C;
+	--r-nisip: var(--trasee-nisip, #D2A567);
+	--r-gri: #4A5862;
+	--r-raza: var(--trasee-raza, 22px);
+}
+
+/* Pe pagina editorială, secțiunile ocupă toată lățimea. */
+.trasee-editorial main .entry-content > :is(.trasee-rucsac-x, .trasee-straturi) {
+	grid-column: 1 / -1;
+	margin-block: clamp(24px, 4vw, 56px) !important;
+	font-size: 1rem;
+}
+
+/* ---------- Rucsacul ---------- */
+
+.trasee-rucsac-x {
+	padding: clamp(22px, 4vw, 52px);
+	border-radius: var(--r-raza);
+	background:
+		radial-gradient(90% 70% at 0% 0%, rgb(210 165 103 / 0.16), transparent 60%),
+		var(--r-inchis);
+	color: #FFFFFF;
+}
+
+.trasee-rucsac-x-eticheta {
+	margin: 0 0 6px;
+	color: var(--r-nisip);
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.trasee-rucsac-x h2 {
+	margin: 0 0 18px;
+	color: #FFFFFF;
+	font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+	letter-spacing: -0.03em;
+}
+
+.trasee-rucsac-x-alegeri {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px 28px;
+}
+
+.trasee-rucsac-x-alegeri fieldset {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.trasee-rucsac-x-alegeri legend {
+	margin-bottom: 8px;
+	color: #9FB0BB;
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.trasee-rucsac-x-alegeri label {
+	position: relative;
+	display: inline-block;
+	margin: 0 4px 6px 0;
+	cursor: pointer;
+}
+
+.trasee-rucsac-x-alegeri input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+}
+
+.trasee-rucsac-x-alegeri span {
+	display: inline-flex;
+	align-items: center;
+	min-height: 42px;
+	padding: 0 16px;
+	border: 1px solid rgb(255 255 255 / 0.28);
+	border-radius: 99px;
+	font-size: 0.95rem;
+	font-weight: 600;
+	transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.trasee-rucsac-x-alegeri input:checked + span {
+	border-color: #FFFFFF;
+	background: #FFFFFF;
+	color: var(--r-inchis);
+}
+
+.trasee-rucsac-x-alegeri input:focus-visible + span {
+	outline: 2px solid var(--r-nisip);
+	outline-offset: 2px;
+}
+
+.trasee-rucsac-x-corp {
+	display: grid;
+	gap: clamp(20px, 3vw, 40px);
+	margin-top: clamp(22px, 3vw, 36px);
+}
+
+@media (min-width: 900px) {
+	.trasee-rucsac-x-corp {
+		grid-template-columns: minmax(220px, 0.7fr) minmax(0, 2fr);
+		align-items: start;
+	}
+
+	.trasee-rucsac-x-desen {
+		position: sticky;
+		top: calc(var(--trasee-antet, 62px) + 24px);
+	}
+}
+
+.trasee-rucsac-x-desen {
+	margin: 0;
+	text-align: center;
+}
+
+.trasee-rucsac-x-desen svg {
+	width: 100%;
+	max-width: 280px;
+	height: auto;
+}
+
+@media (max-width: 899px) {
+	.trasee-rucsac-x-desen svg {
+		max-width: 200px;
+	}
+}
+
+.trasee-rucsac-x-desen .z rect {
+	fill: rgb(210 165 103 / calc(0.1 + var(--umplut, 0) * 0.8));
+	stroke: rgb(255 255 255 / 0.18);
+	stroke-width: 1.5;
+	transition: fill 0.4s, stroke 0.2s, opacity 0.3s;
+}
+
+.trasee-rucsac-x-desen .z text {
+	fill: #FFFFFF;
+	font-size: 14px;
+	font-weight: 700;
+	text-anchor: middle;
+	letter-spacing: 0.04em;
+}
+
+.trasee-rucsac-x-desen .z.is-goala {
+	opacity: 0.3;
+}
+
+.trasee-rucsac-x-desen .z.is-plina text {
+	fill: var(--r-inchis);
+}
+
+.trasee-rucsac-x-desen .z.is-activa rect {
+	stroke: var(--r-nisip);
+	stroke-width: 3;
+}
+
+.trasee-rucsac-x-desen figcaption {
+	margin-top: 10px;
+}
+
+.trasee-rucsac-x-desen figcaption strong {
+	display: block;
+	font-size: 2rem;
+	font-weight: 800;
+	letter-spacing: -0.03em;
+}
+
+.trasee-rucsac-x-desen figcaption span {
+	color: #9FB0BB;
+	font-size: 0.85rem;
+}
+
+.trasee-rucsac-x-zone {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+	gap: 12px;
+}
+
+.trasee-rucsac-x-zona {
+	padding: 16px 18px;
+	border-radius: 16px;
+	background: rgb(255 255 255 / 0.06);
+	transition: background 0.2s;
+}
+
+.trasee-rucsac-x-zona:hover {
+	background: rgb(255 255 255 / 0.1);
+}
+
+.trasee-rucsac-x-zona h3 {
+	display: flex;
+	justify-content: space-between;
+	margin: 0;
+	color: #FFFFFF;
+	font-size: 1.05rem;
+}
+
+.trasee-rucsac-x-zona h3 span {
+	color: var(--r-nisip);
+	font-size: 0.85rem;
+}
+
+.trasee-rucsac-x-zona > p {
+	margin: 2px 0 10px;
+	color: #9FB0BB;
+	font-size: 0.85rem;
+}
+
+.trasee-rucsac-x-zona ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.trasee-rucsac-x-zona label {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 40px;
+	font-size: 0.97rem;
+	cursor: pointer;
+}
+
+.trasee-rucsac-x-zona input {
+	flex: none;
+	width: 20px;
+	height: 20px;
+	accent-color: var(--r-nisip);
+}
+
+.trasee-rucsac-x-zona input:checked + span {
+	color: #9FB0BB;
+	text-decoration: line-through;
+}
+
+.trasee-rucsac-x-plan {
+	margin: clamp(20px, 3vw, 32px) 0 0;
+	padding-top: 18px;
+	border-top: 1px solid rgb(255 255 255 / 0.14);
+	color: #C9D4DA;
+}
+
+.trasee-rucsac-x-plan a {
+	color: var(--r-nisip);
+	font-weight: 700;
+}
+
+/* ---------- Cele 3 straturi ---------- */
+
+.trasee-straturi {
+	display: grid;
+	gap: clamp(18px, 3vw, 40px);
+	align-items: center;
+	padding: clamp(20px, 3vw, 36px);
+	border-radius: var(--r-raza);
+	background: var(--wp--preset--color--accent-5, #EEF2F5);
+}
+
+@media (min-width: 760px) {
+	.trasee-straturi {
+		grid-template-columns: minmax(180px, 0.8fr) minmax(0, 1.6fr);
+	}
+}
+
+.trasee-straturi-desen {
+	margin: 0;
+}
+
+.trasee-straturi-desen svg {
+	display: block;
+	width: 100%;
+	max-width: 260px;
+	height: auto;
+	margin-inline: auto;
+}
+
+.trasee-straturi-desen .s0 { fill: #D8C3A5; }
+.trasee-straturi-desen .s1 { fill: #6F9F93; }
+.trasee-straturi-desen .s2 { fill: var(--r-nisip); }
+.trasee-straturi-desen .s3 { fill: #1F3B4D; }
+
+.trasee-straturi-desen :is(.e1, .e2, .e3) {
+	fill: #FFFFFF;
+	font-size: 15px;
+	font-weight: 800;
+	text-anchor: middle;
+}
+
+.trasee-straturi-desen :is(.s1, .s2, .s3, .e1, .e2, .e3) {
+	transform-box: fill-box;
+	transform-origin: center;
+	transition: opacity 0.45s, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.trasee-straturi.is-js[data-nivel="1"] :is(.s2, .s3, .e2, .e3),
+.trasee-straturi.is-js[data-nivel="2"] :is(.s3, .e3) {
+	opacity: 0;
+	transform: scale(0.94);
+}
+
+.trasee-straturi-pasi {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.trasee-straturi-pasi button {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	width: 100%;
+	min-height: 56px;
+	padding: 8px 14px;
+	border: 0;
+	border-radius: 14px;
+	background: #FFFFFF;
+	color: var(--r-inchis);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	transition: background 0.2s, color 0.2s;
+}
+
+.trasee-straturi-pasi button strong {
+	display: block;
+	font-size: 1.05rem;
+}
+
+.trasee-straturi-pasi button em {
+	display: block;
+	color: var(--r-gri);
+	font-size: 0.9rem;
+	font-style: normal;
+}
+
+.trasee-straturi-nr {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	background: var(--wp--preset--color--accent-5, #EEF2F5);
+	font-weight: 800;
+}
+
+.trasee-straturi-pasi li:nth-child(1) .trasee-straturi-nr { box-shadow: inset 0 0 0 3px #6F9F93; }
+.trasee-straturi-pasi li:nth-child(2) .trasee-straturi-nr { box-shadow: inset 0 0 0 3px var(--r-nisip); }
+.trasee-straturi-pasi li:nth-child(3) .trasee-straturi-nr { box-shadow: inset 0 0 0 3px #1F3B4D; }
+
+.trasee-straturi-pasi li.is-activ button {
+	background: var(--r-inchis);
+	color: #FFFFFF;
+}
+
+.trasee-straturi-pasi li.is-activ button em {
+	color: #B8C4CB;
+}
+
+.trasee-straturi-pasi li.is-activ .trasee-straturi-nr {
+	background: #FFFFFF;
+	color: var(--r-inchis);
+}
+
+.trasee-straturi-pasi p {
+	margin: 8px 4px 6px 62px;
+	font-size: 0.97rem;
+}
+
+.trasee-straturi.is-js .trasee-straturi-pasi li:not(.is-activ) p {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.trasee-straturi-desen * {
+		transition: none !important;
+	}
+}
+
+@media (max-width: 759px) {
+	.trasee-straturi-desen svg {
+		max-width: 170px;
+	}
+}

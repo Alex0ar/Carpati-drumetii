@@ -44,6 +44,10 @@ function trasee_core_inregistreaza_resurse() {
 	wp_register_script( 'trasee-marcaje-test', TRASEE_CORE_URL . 'assets/js/marcaje-test.js', array(), (string) filemtime( TRASEE_CORE_DIR . 'assets/js/marcaje-test.js' ), true );
 	wp_register_style( 'trasee-marcaje', TRASEE_CORE_URL . 'assets/css/marcaje.css', array(), (string) filemtime( TRASEE_CORE_DIR . 'assets/css/marcaje.css' ) );
 
+	// Echipament (P1): rucsacul interactiv și cele 3 straturi.
+	wp_register_script( 'trasee-rucsac', TRASEE_CORE_URL . 'assets/js/rucsac.js', array(), (string) filemtime( TRASEE_CORE_DIR . 'assets/js/rucsac.js' ), true );
+	wp_register_style( 'trasee-rucsac', TRASEE_CORE_URL . 'assets/css/rucsac.css', array(), (string) filemtime( TRASEE_CORE_DIR . 'assets/css/rucsac.css' ) );
+
 	wp_register_style( 'trasee-core', TRASEE_CORE_URL . 'assets/css/trasee-core.css', array(), $v );
 }
 add_action( 'init', 'trasee_core_inregistreaza_resurse' );
