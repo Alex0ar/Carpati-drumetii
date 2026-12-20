@@ -23,6 +23,7 @@ define( 'TRASEE_CORE_URL', plugin_dir_url( __FILE__ ) );
 
 // Comune (P1).
 require_once TRASEE_CORE_DIR . 'includes/helpers.php';
+require_once TRASEE_CORE_DIR . 'includes/trasee-date.php';                   // P1: datele traseelor (doar gpx_public).
 require_once TRASEE_CORE_DIR . 'includes/assets.php';
 require_once TRASEE_CORE_DIR . 'includes/gpx-upload.php';
 require_once TRASEE_CORE_DIR . 'includes/traduceri-pmpro.php';

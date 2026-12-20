@@ -34,7 +34,10 @@ function trasee_core_inregistreaza_resurse() {
 	wp_register_style( 'trasee-harta-3d', TRASEE_CORE_URL . 'assets/css/harta-3d.css', array(), (string) filemtime( TRASEE_CORE_DIR . 'assets/css/harta-3d.css' ) );
 	wp_register_script( 'trasee-harta-3d', TRASEE_CORE_URL . 'assets/js/harta-3d.js', array(), (string) filemtime( TRASEE_CORE_DIR . 'assets/js/harta-3d.js' ), true );
 	wp_register_script( 'trasee-catalog', TRASEE_CORE_URL . 'assets/js/catalog.js', array(), $v, true );
-	wp_register_script( 'trasee-planificator', TRASEE_CORE_URL . 'assets/js/planificator.js', array(), $v, true );
+	// Prognoza Open-Meteo (P1): folosită de planificator și de [meteo_traseu].
+	wp_register_script( 'trasee-meteo', TRASEE_CORE_URL . 'assets/js/meteo.js', array(), (string) filemtime( TRASEE_CORE_DIR . 'assets/js/meteo.js' ), true );
+	wp_register_script( 'trasee-planificator', TRASEE_CORE_URL . 'assets/js/planificator.js', array( 'trasee-meteo' ), (string) filemtime( TRASEE_CORE_DIR . 'assets/js/planificator.js' ), true );
+	wp_register_style( 'trasee-planificator', TRASEE_CORE_URL . 'assets/css/planificator.css', array(), (string) filemtime( TRASEE_CORE_DIR . 'assets/css/planificator.css' ) );
 
 	wp_register_style( 'trasee-core', TRASEE_CORE_URL . 'assets/css/trasee-core.css', array(), $v );
 }

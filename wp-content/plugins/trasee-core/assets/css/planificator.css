@@ -1,0 +1,484 @@
+/*
+ * Planificatorul de tură (P5, extins de P1).
+ * Culorile: închis #0C151C, nisip #D2A567, ca pe prima pagină.
+ */
+
+.trasee-planificator {
+	--plan-inchis: #0C151C;
+	--plan-nisip: var(--trasee-nisip, #D2A567);
+	--plan-gri: #4A5862;
+	--plan-deschis: var(--wp--preset--color--accent-5, #EEF2F5);
+	--plan-raza: var(--trasee-raza, 22px);
+}
+
+.trasee-plan {
+	display: grid;
+	gap: clamp(20px, 3vw, 36px);
+	align-items: start;
+	margin-bottom: clamp(40px, 6vw, 72px);
+}
+
+@media (min-width: 960px) {
+	.trasee-plan {
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+	}
+
+	.trasee-plan-rezultat {
+		position: sticky;
+		top: calc(var(--trasee-antet, 62px) + 24px);
+	}
+}
+
+/* Formularul */
+
+.trasee-plan-formular > h2 {
+	margin: 0 0 8px;
+}
+
+.trasee-plan-formular > p:first-of-type {
+	margin-top: 0;
+	color: var(--plan-gri);
+}
+
+.trasee-planificator .trasee-plan-grup {
+	margin: 0 0 14px;
+	padding: clamp(18px, 2.4vw, 26px);
+	border: 0;
+	border-radius: var(--plan-raza);
+	background: var(--plan-deschis);
+}
+
+.trasee-planificator .trasee-plan-grup legend {
+	float: left;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	margin-bottom: 14px;
+	font-size: 1.1rem;
+	font-weight: 800;
+}
+
+.trasee-plan-grup legend span {
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	background: var(--plan-inchis);
+	color: #FFFFFF;
+	font-size: 0.8rem;
+}
+
+.trasee-plan-grup legend + * {
+	clear: both;
+}
+
+.trasee-plan-rand {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+	gap: 12px;
+}
+
+.trasee-plan-camp {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 0 0 12px;
+}
+
+.trasee-plan-rand .trasee-plan-camp {
+	margin: 0;
+}
+
+.trasee-plan-camp label {
+	color: var(--plan-gri);
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.trasee-planificator :is(input:not([type="checkbox"]):not([type="radio"]), select) {
+	width: 100%;
+	min-height: 48px;
+	padding: 0 0.9rem;
+	border: 1px solid #C9D2D8;
+	border-radius: 14px;
+	background: #FFFFFF;
+	color: var(--plan-inchis);
+	font-size: 1rem;
+}
+
+.trasee-planificator :is(input, select):focus-visible {
+	outline: 2px solid var(--plan-nisip);
+	outline-offset: 2px;
+}
+
+/* Butoanele segmentate: sensul și ritmul */
+
+.trasee-plan-segmente {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-top: 14px;
+	padding: 4px;
+	border-radius: 99px;
+	background: #FFFFFF;
+	box-shadow: inset 0 0 0 1px #C9D2D8;
+}
+
+.trasee-plan-segmente label {
+	position: relative;
+	cursor: pointer;
+}
+
+.trasee-plan-segmente input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.trasee-plan-segmente span {
+	display: inline-flex;
+	align-items: center;
+	min-height: 40px;
+	padding: 0 18px;
+	border-radius: 99px;
+	font-size: 0.95rem;
+	font-weight: 600;
+	transition: background 0.2s, color 0.2s;
+}
+
+.trasee-plan-segmente input:checked + span {
+	background: var(--plan-inchis);
+	color: #FFFFFF;
+}
+
+.trasee-plan-segmente input:focus-visible + span {
+	outline: 2px solid var(--plan-nisip);
+	outline-offset: 2px;
+}
+
+.trasee-plan-link {
+	margin: 12px 0 0;
+	font-size: 0.95rem;
+}
+
+.trasee-plan-formular button[type="submit"] {
+	width: 100%;
+	min-height: 54px !important;
+	border-radius: 99px;
+	font-weight: 700;
+}
+
+.trasee-plan-formular output {
+	color: var(--plan-gri);
+	font-size: 0.95rem;
+}
+
+/* Panoul cu rezultatul */
+
+.trasee-plan-rezultat {
+	padding: clamp(22px, 3vw, 34px);
+	border-radius: var(--plan-raza);
+	background:
+		radial-gradient(120% 80% at 100% 0%, rgb(210 165 103 / 0.18), transparent 60%),
+		var(--plan-inchis);
+	color: #FFFFFF;
+	box-shadow: 0 30px 60px -30px rgb(12 21 28 / 0.7);
+}
+
+.trasee-plan-rezultat a {
+	color: var(--plan-nisip);
+}
+
+.trasee-plan-eticheta {
+	margin: 0 0 14px;
+	color: var(--plan-nisip);
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.trasee-plan-cifre {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 14px;
+}
+
+.trasee-plan-cifre span,
+.trasee-plan-hrana span,
+.trasee-plan-punct > span {
+	display: block;
+	color: #9FB0BB;
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.trasee-plan-cifre strong {
+	display: block;
+	margin-top: 4px;
+	font-size: clamp(1.4rem, 2.4vw, 2rem);
+	font-weight: 800;
+	letter-spacing: -0.03em;
+	line-height: 1.05;
+}
+
+.trasee-plan-cifre .trasee-plan-sosire strong {
+	color: var(--plan-nisip);
+	font-size: clamp(2rem, 3.6vw, 2.9rem);
+}
+
+.trasee-plan-detaliu {
+	margin: 14px 0 18px;
+	padding-bottom: 18px;
+	border-bottom: 1px solid rgb(255 255 255 / 0.14);
+	color: #C9D4DA;
+	font-size: 0.9rem;
+}
+
+.trasee-plan-alerta {
+	margin: 0 0 18px;
+	padding: 12px 16px;
+	border-left: 3px solid var(--plan-nisip);
+	border-radius: 0 12px 12px 0;
+	background: rgb(210 165 103 / 0.12);
+	font-size: 0.95rem;
+}
+
+.trasee-plan-alerta--rosu {
+	border-color: #E5534B;
+	background: rgb(229 83 75 / 0.16);
+}
+
+.trasee-plan-alerta--bine {
+	border-color: #4FB286;
+	background: rgb(79 178 134 / 0.12);
+}
+
+.trasee-plan-meteo h3 {
+	margin: 0 0 10px;
+	color: #FFFFFF;
+	font-size: 1.05rem;
+}
+
+.trasee-plan-verdict {
+	display: inline-block;
+	margin: 0 0 12px;
+	padding: 6px 14px;
+	border-radius: 99px;
+	font-size: 0.9rem;
+}
+
+.trasee-plan-verdict--bine { background: rgb(79 178 134 / 0.22); }
+.trasee-plan-verdict--atentie { background: rgb(210 165 103 / 0.28); }
+.trasee-plan-verdict--amana { background: rgb(229 83 75 / 0.3); }
+
+.trasee-plan-puncte {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+}
+
+.trasee-plan-punct {
+	padding: 14px;
+	border-radius: 16px;
+	background: rgb(255 255 255 / 0.06);
+}
+
+.trasee-plan-punct strong {
+	display: block;
+	margin: 4px 0 2px;
+	font-size: 1.5rem;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+}
+
+.trasee-plan-punct em {
+	display: block;
+	font-style: normal;
+	font-weight: 600;
+}
+
+.trasee-plan-punct small {
+	display: block;
+	margin-top: 6px;
+	color: #B8C4CB;
+	font-size: 0.82rem;
+	line-height: 1.4;
+}
+
+.trasee-plan-mic {
+	margin: 12px 0 0;
+	color: #9FB0BB;
+	font-size: 0.8rem;
+	white-space: pre-line;
+}
+
+.trasee-plan-asteapta {
+	color: #B8C4CB;
+}
+
+.trasee-plan-hrana {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+	margin: 18px 0;
+	padding-top: 18px;
+	border-top: 1px solid rgb(255 255 255 / 0.14);
+}
+
+.trasee-plan-hrana strong {
+	display: block;
+	margin-top: 4px;
+	font-size: 1.5rem;
+	font-weight: 800;
+}
+
+.trasee-plan-hrana small {
+	color: #B8C4CB;
+	font-size: 0.82rem;
+}
+
+.trasee-plan-butoane {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.trasee-plan-butoane button {
+	min-height: 44px;
+	padding: 0 18px;
+	border: 1px solid rgb(255 255 255 / 0.35);
+	border-radius: 99px;
+	background: transparent;
+	color: #FFFFFF;
+	font-size: 0.9rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background 0.2s, color 0.2s;
+}
+
+.trasee-plan-butoane button:first-child,
+.trasee-plan-butoane button:hover {
+	border-color: #FFFFFF;
+	background: #FFFFFF;
+	color: var(--plan-inchis);
+}
+
+@media (max-width: 520px) {
+	.trasee-plan-cifre {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.trasee-plan-cifre .trasee-plan-sosire {
+		grid-column: 1 / -1;
+		order: -1;
+	}
+
+	.trasee-plan-puncte,
+	.trasee-plan-hrana {
+		grid-template-columns: 1fr;
+	}
+
+	.trasee-plan-segmente {
+		display: flex;
+	}
+
+	.trasee-plan-segmente label {
+		flex: 1;
+	}
+
+	.trasee-plan-segmente span {
+		justify-content: center;
+		width: 100%;
+		padding: 0 10px;
+	}
+}
+
+/* Printul: doar planul și listele. */
+@media print {
+	.wp-site-blocks > header,
+	.wp-site-blocks > footer,
+	.trasee-plan-formular,
+	.trasee-plan-butoane,
+	#cmplz-cookiebanner-container,
+	.cmplz-manage-consent {
+		display: none !important;
+	}
+
+	.trasee-plan {
+		display: block;
+	}
+
+	.trasee-plan-rezultat {
+		position: static;
+		background: #FFFFFF !important;
+		color: #000000 !important;
+		box-shadow: none;
+		border: 1px solid #999999;
+	}
+
+	.trasee-plan-rezultat * {
+		color: #000000 !important;
+	}
+}
+
+/* Stilurile temei pentru formularul vechi (Florentina, style.css) rămân; aici le suprascriem
+ * doar pentru formularul nou, care are trei grupe și panoul de rezultat alături. */
+.pagina-planificator main .trasee-planificator form.trasee-plan-formular,
+.pagina-planificator main .trasee-planificator form.trasee-plan-formular:not([hidden]) {
+	display: block;
+	margin-bottom: 0;
+	padding: 0;
+	border-radius: 0;
+	background: none;
+	color: inherit;
+}
+
+.pagina-planificator main .trasee-planificator form.trasee-plan-formular > * {
+	margin-bottom: 14px;
+}
+
+.pagina-planificator main .trasee-planificator form.trasee-plan-formular input:not([type="radio"]) {
+	margin-top: 0;
+	border: 1px solid #C9D2D8;
+}
+
+.pagina-planificator main .trasee-planificator form.trasee-plan-formular button[type="submit"] {
+	background: #0C151C;
+	color: #FFFFFF;
+}
+
+.pagina-planificator main .trasee-planificator form.trasee-plan-formular button[type="submit"]:hover {
+	background: var(--plan-nisip);
+	color: #0C151C;
+}
+
+.pagina-planificator main .trasee-planificator form.trasee-plan-formular output {
+	display: block;
+	font-size: 0.95rem;
+	font-weight: 500;
+	letter-spacing: 0;
+}
+
+.pagina-planificator main .trasee-planificator .trasee-plan-segmente label {
+	min-height: 0;
+	font-size: inherit;
+}
+
+@media (max-width: 781px) {
+	.pagina-planificator main .trasee-planificator form.trasee-plan-formular:not([hidden]) {
+		display: block;
+	}
+}
+
+.pagina-planificator main .trasee-planificator .trasee-plan-segmente input {
+	width: 1px;
+	height: 1px;
+	margin: 0;
+}
